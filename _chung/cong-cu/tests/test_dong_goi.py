@@ -491,3 +491,21 @@ def test_tham_so_nen_linux_duoc_truyen_vao_dong_goi(repo, tmp_path, monkeypatch,
     monkeypatch.setattr(dg, "dong_goi", lambda _repo, *args: dong_goi_goc(repo, *args))
     assert dg.main(["--engine", MA, "--ra", str(tmp_path / "ra"), "--nhan", "DEMO", "--nen", "linux"]) == 0
     assert f"{MA}-1.0.0-linux_x86_64.zip" in capsys.readouterr().out
+
+
+def test_cho_phep_phong_kem_giay_phep(repo, tmp_path):
+    p = duong_goi(repo) / MA / "phong"
+    p.mkdir()
+    (p / "DEMO-Sans.ttf").write_bytes(b"DEMO font")
+    (p / "OFL.txt").write_bytes(b"DEMO license")
+    tao_moc(repo)
+    ds = xuat(repo, tmp_path / "ra")
+    with zipfile.ZipFile(tmp_path / "ra" / ds[0]["tep_zip"]) as z:
+        assert z.read(f"{MA}/{MA}/phong/DEMO-Sans.ttf") == b"DEMO font"
+
+
+def test_phong_sai_cho_van_bi_chan(repo, tmp_path):
+    (duong_goi(repo) / MA / "phong.ttf").write_bytes(b"DEMO font")
+    tao_moc(repo)
+    with pytest.raises(dg.LoiDongGoi):
+        xuat(repo, tmp_path / "ra")

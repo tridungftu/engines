@@ -1,6 +1,6 @@
-# Đọc XML, kiểm kê ZIP và bảng kê XLSX — HD-7
+# Đọc XML, kiểm kê ZIP, bảng kê XLSX và bản xem PDF
 
-Gói SDK 2.2.0, phiên bản 1.0.1; `hoa_don.doc_xml@2` nhận một XML, `hoa_don.doc_zip@1` nhận ZIP; cả hai trả `truong` và tham chiếu JSON chi tiết. `hoa_don.bang_ke_xlsx@1` nhận kết quả bước đọc để tạo XLSX. Bộ đọc strict chỉ hỗ trợ profile `DEMO_M2_XML_QD1271_FIELDS_V1`. Đã kiểm bằng Core giả (CoreGia), chưa nghiệm thu Core thật/quyền kho tệp hoặc Excel app.
+Gói SDK 2.2.0, phiên bản 1.1.0; `hoa_don.doc_xml@2` nhận một XML, `hoa_don.doc_zip@1` nhận ZIP; cả hai trả `truong` và tham chiếu JSON chi tiết. `hoa_don.bang_ke_xlsx@1` nhận kết quả bước đọc để tạo XLSX. `hoa_don.dung_pdf@1` nhận XML/ZIP để dựng bản xem khi được gọi. Bộ đọc strict chỉ hỗ trợ profile `DEMO_M2_XML_QD1271_FIELDS_V1`. Đã kiểm bằng Core giả (CoreGia), chưa nghiệm thu Core thật/quyền kho tệp hoặc Excel app.
 
 ## Dữ liệu vào và ra
 
@@ -39,7 +39,7 @@ XML không cần cấu hình. Không đọc cấu hình ở import/khởi độn
 
 ## ZIP qua SDK — HD-6
 
-`hoa_don.doc_zip@1` nhận `tep`, MIME `application/zip` hoặc `application/x-zip-compressed`, tối đa 64 MiB, thời hạn 600 giây, hủy được; `tham_so: []`, không loại riêng. Handler đọc qua `viec.mo_tep`, kiểm bytes thực (kể cả metadata sai/luồng khối ngắn), truyền kiểm hủy qua từng entry/chunk, kiểm hủy trước upload và trả. `e_hoa_don.zip.doc_zip` tái dùng lõi HD-5 trong RAM. Báo cáo `hoa-don-goi-chi-tiet.json` được tải bằng `viec.tai_tep_ra` rồi mới trả 13 trường tĩnh §2.4; giữ nguyên `tep_zip`, băm bytes ZIP thực. Schema `contract/bao_cao_zip.schema.json` phiên bản 1. Khai báo và handler `doc_xml@2` giữ nguyên.
+`hoa_don.doc_zip@1` nhận `tep`, MIME `application/zip` hoặc `application/x-zip-compressed`, tối đa 20 MiB, thời hạn 600 giây, hủy được; `tham_so: []`, không loại riêng. Handler đọc qua `viec.mo_tep`, kiểm bytes thực (kể cả metadata sai/luồng khối ngắn), truyền kiểm hủy qua từng entry/chunk, kiểm hủy trước upload và trả. `e_hoa_don.zip.doc_zip` tái dùng lõi HD-5 trong RAM. Báo cáo `hoa-don-goi-chi-tiet.json` được tải bằng `viec.tai_tep_ra` rồi mới trả 13 trường tĩnh §2.4; giữ nguyên `tep_zip`, băm bytes ZIP thực. Schema `contract/bao_cao_zip.schema.json` phiên bản 1. Khai báo và handler `doc_xml@2` giữ nguyên.
 
 Trường ZIP: `tep_zip`, `chi_tiet_nguon` (`tep`); `so_tep`, `so_doc_duoc`, `so_loi`, `so_khong_ho_tro`, `so_trung_noi_dung` (`so`); `da_doc_het`, `can_kiem_tra` (`co_khong`); `canh_bao`, `bam_dau_vao`, `nguon_doc`, `phien_ban_engine` (`van_ban`). `nguon_doc=zip_xml_strict`. Không tạo tham chiếu kho tệp cho entry, không gọi engine khác hoặc nhận vào nghiệp vụ. SDK báo `XONG` chỉ nghĩa là đã trả báo cáo; lỗi/hủy/mất lease/upload thất bại không thành `XONG`, lỗi cục bộ không dùng `ChuaRo`.
 
@@ -71,7 +71,7 @@ Fixture nhỏ `demo/hoa-don-DEMO.xml` hoàn toàn giả: hóa đơn `0000123`, n
 
 ## Phạm vi bàn giao
 
-Đăng ký `hoa_don.doc_xml@2`, `hoa_don.doc_zip@1`, `hoa_don.bang_ke_xlsx@1`. Lead/Core quản lý phiên bản và chuyển quy trình XML `@1` sang `@2`; giữ bản cũ tại `ma-nguon/`. HD-7 bổ sung XLSX; HD-8 còn kiểm cài sạch ZIP/XLSX. PDF/portal/Cloud/tải cổng thuế vẫn ngoài phạm vi. Không sửa hoặc lưu trữ lại mã tham chiếu. Đã kiểm bằng Core giả (CoreGia); bằng chứng kiểm Windows trong VIEC/CHANGELOG, chưa suy thành Linux hoặc nghiệm thu Core thật.
+Đăng ký `hoa_don.doc_xml@2`, `hoa_don.doc_zip@1`, `hoa_don.bang_ke_xlsx@1`, `hoa_don.dung_pdf@1`. Lead/Core quản lý phiên bản và chuyển quy trình XML `@1` sang `@2`; giữ bản cũ tại `ma-nguon/`. HD-7 bổ sung XLSX; DL-4 thêm bản xem PDF theo yêu cầu. Portal/Cloud/tải cổng thuế vẫn ngoài phạm vi engine. Không sửa hoặc lưu trữ lại mã tham chiếu. Đã kiểm bằng Core giả (CoreGia); bằng chứng kiểm Windows trong VIEC/CHANGELOG, chưa suy thành Linux hoặc nghiệm thu Core thật.
 
 DEMO ZIP `demo/goi-hon-hop-DEMO.zip` gồm 6 entry theo thứ tự central directory: XML tốt, thư mục, XML hỏng, PDF, hai XML trùng tên (một bản trùng bytes XML đầu, một bản khác số hóa đơn). Báo cáo giữ 5 tệp/1 thư mục, 3 đọc được/1 lỗi/1 chưa hỗ trợ/1 trùng nội dung; `da_doc_het=false`, `can_kiem_tra=true`. `tests/test_hd_6.py` đối chiếu toàn JSON với oracle literal tự dựng từ XML DEMO, không lấy kết quả parser làm đáp án; kiểm hai đường SDK bộ nhớ/HTTP, ACK, hủy, lease, upload, canary và API riêng zipfile.
 
@@ -90,6 +90,24 @@ XLSX có hai sheet `Hoa don`, `Kiem ke tep`, inline string/format text `@`, styl
 
 Trần: JSON 20 MiB (20.971.520 byte; metadata và bytes thực), 1.000 dòng hóa đơn/1.000 entry gồm thư mục, 16.000 ký tự/cell, XLSX 32 MiB, 600 giây; vượt trả `HD_BANG_KE_VUOT_GIOI_HAN`, không upload phần cắt. Vì báo cáo JSON đầu ra của bước đọc có thể tới 32 MiB, báo cáo trên 20 MiB chưa thể đưa vào bước bảng kê qua kênh SDK hiện tại. Xử lý và upload bytes hoàn toàn RAM, không JSON/XLSX/cấu hình/sổ/cache trên máy, không cần ngăn/màn riêng.
 
-SDK 2.2.0 chưa cấp fixture tệp lồng trong `truong`: bốn Chạy thử DEMO đang khai chỉ phủ XML/ZIP. XLSX kiểm qua pytest với CoreGia.them_tep và kết quả đọc thật; không ID giả. Đã kiểm bằng Core giả (CoreGia); chưa kiểm Core thật, quyền kho tệp hoặc Excel app; chưa chạy Linux. Nguồn/quyền CD-096 A1, SHA thực và khác biệt cột tại NGUON.md HD-7.
+SDK 2.2.0 chưa cấp fixture tệp lồng trong `truong`: năm Chạy thử DEMO đang khai phủ XML/ZIP và bản xem PDF DL-4. XLSX kiểm qua pytest với CoreGia.them_tep và kết quả đọc thật; không ID giả. Đã kiểm bằng Core giả (CoreGia); chưa kiểm Core thật, quyền kho tệp hoặc Excel app; chưa chạy Linux. Nguồn/quyền CD-096 A1, SHA thực và khác biệt cột tại NGUON.md HD-7.
 
 K? t? kh?ng h?p l? trong XML c?a XLSX ???c m? h?a d?ng `_xHHHH_`: Excel gi?i m?; b? ??c kh?c c? th? th?y nguy?n chu?i. Tr?n 16.000 k? t? t?nh tr?n chu?i g?c tr??c m? h?a.
+
+## Dựng PDF — DL-4
+
+`hoa_don.dung_pdf@1` nhận `tep`, trả trực tiếp `{"loai":"tep","tep":…}` sau khi `viec.tai_tep_ra` thành công. Không có tham số hoặc cấu hình; chỉ dựng khi năng lực này được gọi, không dựng trong ba năng lực đọc/bảng kê cũ. XML trả một PDF `<mẫu số><ký hiệu>-<số>.pdf`; ZIP trả `ban-xem-hoa-don.zip` gồm một PDF cho mỗi XML dựng được và `danh-sach.json`.
+
+MIME XML như `doc_xml@2` (`application/xml`, `text/xml`); MIME ZIP như `doc_zip@1` (`application/zip`, `application/x-zip-compressed`). Phiếu khai trần chung 20 MiB cho hợp hai loại; engine kiểm riêng XML 16 MiB, ZIP 20 MiB bằng bytes thực, kể cả luồng khối ngắn. Giữ các trần ZIP: 1.000 entry kể cả thư mục, 16 MiB/entry, tổng giải nén 128 MiB, tỉ lệ 1.000:1, 1.000 dòng/XML; 600 giây và kiểm hủy xuyên suốt. Không giải nén ra đĩa.
+
+Bản A4 có dải **“BẢN DỰNG TỪ XML — KHÔNG CÓ GIÁ TRỊ PHÁP LÝ”** trên mọi trang, thông tin hóa đơn, bên bán/mua, bảy cột hàng hóa, tổng/đơn vị tiền/tiền bằng chữ, mã tra cứu và mã CQT khi có. Lặp tiêu đề bảng khi sang trang, tiếp dòng dài không cắt nội dung; số trang và SHA-256 XML nguyên byte ở chân mỗi trang. Không chữ ký số, logo hay mẫu nhà cung cấp. Cùng XML cho cùng byte PDF; ZIP cũng tất định, thời gian entry cố định 1980-01-01. Không đọc đồng hồ hoặc ghi CreationDate/ModDate.
+
+Tái dùng gate và bộ đọc `hoa_don_xml`/`doc`; dùng **lexeme** của field DTO cho cả số lượng/đơn giá/tổng, không đổi Decimal sang float, bỏ số 0 đầu, làm tròn hoặc tính lại tổng. Field thiếu/trùng/mixed content và cha trùng để trống. Nhánh lấy trường bản xem dùng chính cây đã được parser đọc một lần và `_field`; không thay DTO, semantic envelope hay đầu ra đọc cũ. Bổ sung đúng các đường dẫn tường minh: `NDHDon/{NBan,NMua}/{Ten,DChi}`, `NDHDon/TToan/TgTTTBChu`, `TTChung/{MTCuu,MaTraCuu}`, `HDon/MCCQT`. Đây vẫn là phạm vi profile strict hiện có, không suy diễn trường khác.
+
+Bộ ghi `pdf_toi_thieu.py` chỉ stdlib: PDF 1.7, TrueType đầy đủ nhúng dưới Type0/CIDFontType2 Identity-H, CIDToGIDMap, ToUnicode UTF-16, cmap 4/12, độ rộng từ hmtx, zlib, xref/trailer tính bằng offset byte. Noto Sans Regular/Bold 2.008 và SIL OFL 1.1 đóng trong `e_hoa_don/phong/`, tổng hai phông 1.144.948 byte (< 2 MiB); URL/commit/SHA ở NGUON. Runtime không thêm dependency hoặc `wheels/`, không dùng phông hệ điều hành. Ký tự ngoài phông bị từ chối bằng `HD_PDF_KY_TU_CHUA_HO_TRO`, không thay bằng ô vuông.
+
+Tên PDF chỉ dùng ASCII chữ/số/`_-`, chặn tên thiết bị Windows; trùng tên thêm `-2`, `-3` theo thứ tự nguồn. Tên dài hơn 150 ký tự rút riêng tên tệp bằng hậu tố SHA-256, nội dung trong PDF vẫn nguyên nguồn. JSON phiên bản 1 có `bam_zip` và `danh_sach_tep[]`: `thu_tu`, `tep_nguon`, `bam_xml` (SHA-256 bytes đọc đủ/CRC đúng; null nếu lỗi đọc), `ten_pdf`, `trang_thai` (`dung_duoc`/`loi_doc`), `ma_loi`. Giữ từng entry, cả bản trùng, thư mục, tên không an toàn và định dạng chưa hỗ trợ. XML hỏng không làm dừng tệp tốt; gói không có PDF vẫn trả đầy đủ kiểm kê lỗi. `XONG` nghĩa là đã trả bản xem/kiểm kê, không xác nhận mọi tệp đã dựng được.
+
+Trần vận hành DL-4: 16.000 ký tự/trường trình bày, 500 trang/PDF, 32 MiB/PDF hoặc ZIP đầu ra, tổng PDF chưa nén trong ZIP 128 MiB. Vượt trần từ chối toàn việc bằng `HD_PDF_VUOT_GIOI_HAN`, không upload tập con; trần nguồn giữ mã lỗi XML/ZIP cũ. Các trần này chưa hiệu chỉnh bằng corpus thật. Tất cả xử lý/upload trong RAM, không cấu hình/sổ/cache dữ liệu hoặc tệp tạm bền trên máy.
+
+Mẫu mới dùng nguyên `demo/hoa-don-DEMO.xml` (các trường tên/địa chỉ/tiền bằng chữ vắng nên để trống). Bản PDF và PNG trang 1 để lead xem nằm ở `e_hoa_don/docs/anh-dl-4/`, ngoài gói runtime. Test kiểm xref/Length/trailer, giải nén ToUnicode độc lập và trích chữ tiếng Việt bằng PDFium nếu có (pdfminer là nhánh dự phòng), không thêm các công cụ này vào runtime. Đã kiểm bằng Core giả (CoreGia).

@@ -2,10 +2,13 @@
 
 Trạng thái dùng một trong: **Chờ làm / Đang làm / Chờ Anh / Chờ Core / Xong** (ghi ngày và bằng chứng).
 
+**Cập nhật 30/11/2026 — DL-4:** Anh đã duyệt dựng PDF khi được gọi theo phiếu module Download hóa đơn §4.1. Mở riêng `hoa_don.dung_pdf@1` trong gói 1.1.0; các ghi chú PDF “để sau” phía dưới là lịch sử. Phần tải và danh mục engine do lead phụ trách, không sửa trong lát này.
+
 Các dòng 0–5 giữ dấu vết phiếu cũ. **Cập nhật 15/11/2026:** Anh đã chốt Q1–Q3: XML mốc 1; mở ZIP + bảng kê XLSX, PDF/tải cổng thuế để sau. HD-5/HD-6 đã hoàn tất lõi và cổng SDK ZIP trong RAM; HD-7 đã bổ sung XLSX trong RAM, HD-8 còn kiểm cài sạch ZIP/XLSX. Đã kiểm bằng Core giả (CoreGia), chưa nghiệm thu Core thật/quyền kho tệp hoặc Excel app. Các ghi chú “ZIP/bảng kê chờ Anh” và cấu hình/sổ JSON trên đĩa trong lịch sử bên dưới được thay bởi quyết định 15/11 và `GIAO-CODEX-DOT-2.md` §2: không lưu gì trên máy engine.
 
 | # | Việc | Mã yêu cầu | Trạng thái | Ghi chú |
 |---|---|---|---|---|
+| DL-4 | Dựng bản xem PDF từ XML/ZIP bằng stdlib, có kiểm kê lỗi | Anh duyệt 30/11/2026, phiếu module §4.1 | Xong — 30/11/2026 | SDK 5/5; pytest 703 passed, 0 skipped; kiểm độc lập ĐẠT. Đã kiểm bằng Core giả (CoreGia). PR: chờ lead mở |
 | 0 | Đọc `_chung\docs\YEU-CAU-CHUNG-ENGINE.md` và `docs\YEU-CAU-VA-HIEN-TRANG.md`; lập kế hoạch lát có giờ ước tính; trình Anh | — | Chờ làm | Kế hoạch phải đối chiếu 3 yêu cầu bắt buộc |
 | 1 | Xin Anh **quyết định cuối** cho phiếu (9 lát, 29 giờ công ước tính) | — | Chờ Anh |  |
 | 2 | G3-GOI-25: nguồn Node bảng kê trong gói | HD-2 | Chờ Anh | Quyền chép nguồn |
@@ -388,3 +391,43 @@ Bằng chứng tìm mã: `git grep -n -e '/var/lib' -e 'os.name' -e 'goc is None
 Lệch khỏi phiếu / quyết định tạm đã dùng: **không**. Chỉ bổ sung danh mục sinh tự động theo AGENTS.md khi nâng manifest. Không sửa Core/SDK, không commit/push. Đã kiểm bằng Core giả (CoreGia); chưa kiểm Ubuntu/WSL, cấu hình ở `/var/lib` thật hoặc Core thật.
 
 Thời gian thực tế: **16:14–16:32:30 ngày 28/11/2026 (UTC+07), 0.308 giờ**, so với **0,5–1 giờ ước tính**. PR: **chờ lead mở**.
+
+
+## Bàn giao DL-4 — 30/11/2026 — PR: chờ lead mở
+
+Kết luận: **Đạt** trong phạm vi DL-4, gói **1.1.0**; **đã kiểm bằng Core giả (CoreGia)**, chưa nghiệm thu Core thật hoặc chạy interpreter Linux.
+
+Đã làm: thêm hoa_don.dung_pdf@1, tep XML → một PDF, ZIP → một ZIP gồm PDF từng tệp tốt và danh-sach.json ghi nguồn/SHA-256/tên PDF/trạng thái/mã lỗi. Tái dùng bộ đọc strict; bổ sung scalar bản xem trên chính cây đã đọc, không viết bộ đọc XML mới. Giữ nguyên hợp đồng và AST handler ba năng lực cũ; chỉ phiên bản trả về lên 1.1.0 theo phiếu. Đúng năm tệp mã runtime sửa/thêm: __init__.py, chay.py, hoa_don_xml.py, dung_pdf.py, pdf_toi_thieu.py.
+
+PDF A4 1.7, Type0/CIDFontType2 Identity-H, TrueType Noto Sans 2.008 thường/đậm có OFL 1.1, cmap 4/12/hmtx/ToUnicode/CIDToGIDMap, zlib và xref/trailer. Phân trang/lặp tiêu đề bảng và dải không có giá trị pháp lý, SHA XML/số trang trên mọi trang; số nguồn giữ lexeme, không làm tròn/tính lại. Không giờ máy trong PDF; PDF và ZIP tất định. Không dependency/wheels/cấu hình/ngăn/cache dữ liệu/tệp tạm trên máy; không sửa requirements.lock hoặc khoảng SDK. NGUON có URL commit/version/SHA phông, giấy phép nguyên vẹn và bảng băm cuối 24 tệp gói (trừ NGUON), đã đối chiếu lại.
+
+Kết quả kiểm thật trên Windows x64, Python 3.13.14, SDK 2.2.0 (wheel SHA khớp repo), pytest 9.1.1, PDFium 5.13.0; mọi mã thoát 0:
+
+```text
+.venv/Scripts/python -B -m pytest e_hoa_don/tests -q --basetemp=.pytest-tmp
+703 passed in 109.53s (0:01:49); 0 skipped
+
+.venv/Scripts/python -B e_hoa_don/tests/kiem_doc_lap.py
+[ĐẠT] AST/import (kể cả lazy/dynamic), cây gói và tiến trình sạch; đã kiểm bằng Core giả (CoreGia).
+
+.venv/Scripts/python -B -m kho_tri_thuc_sdk.thu e_hoa_don/goi/e_hoa_don
+[ĐẠT] DEMO 0000123 — tiền nguyên
+[ĐẠT] DEMO 0000123 — tiền lẻ exact
+[ĐẠT] DEMO thiếu nguồn — null và cảnh báo
+[ĐẠT] DEMO ZIP hỗn hợp — giữ tệp lỗi và trùng
+[ĐẠT] DEMO dựng bản xem PDF từ XML — không có giá trị pháp lý
+Engine e_hoa_don 1.1.0: mọi ví dụ chạy thử DEMO đều đạt.
+
+git diff --check
+Mã thoát 0, không có lỗi khoảng trắng.
+```
+
+41 test DL-4 kiểm xref/Length/trailer và ToUnicode độc lập, trích chữ tiếng Việt bằng PDFium, số 0 đầu/Decimal ngoài miền/không tính lại tổng, 1.000 dòng và dòng dài nhiều trang, byte tất định/không đồng hồ, ZIP XML hỏng/CRC hỏng/tên trùng/tên nguy hiểm, trần nguồn XML 16 MiB/ZIP 20 MiB/đầu ra, hủy trước/sau upload và upload lỗi. Lượt DL-4 đầu 30/32 xanh: số dài ở cột hẹp bị xuống dòng; đã sửa cỡ chữ số theo độ rộng hmtx và sai số biên float, giữ nguyên assertion chuỗi exact; lượt sau 32/32 xanh. Bổ sung chín ca bảo vệ cuối → 41/41 xanh; bộ toàn engine cuối 703/703 xanh, không skip hoặc bỏ ca cũ.
+
+Tệp để lead xem: docs/anh-dl-4/hoa-don-DEMO.pdf (573.591 byte; SHA-256 4486b2123cef1ad5cfb2a67337810d5eb68fc7a8179adea10ea3571baebc16fd) và docs/anh-dl-4/hoa-don-DEMO-trang-1.png, dựng từ nguyên demo/hoa-don-DEMO.xml (SHA-256 06fe9986063ee65483c7d91880b948a1ab65856d05767508face98695c8d07fe). Đã xem PNG DEMO, mẫu đủ trường, trang giữa bảng và trang cuối dòng dài; không thấy mất chữ/chồng lấn/cắt dòng. Tên/địa chỉ/tiền bằng chữ vắng trong XML DEMO gốc được để trống.
+
+Lệch khỏi phiếu / quyết định tạm đã dùng: **không mở rộng phạm vi**. Chọn tra: tep theo cổng SDK đã có. Chốt trần vận hành DL-4 16.000 ký tự/trường trình bày, 500 trang/PDF, 32 MiB/PDF hoặc ZIP ra, tổng PDF trong ZIP 128 MiB; vượt từ chối toàn việc, không cắt ngầm. Tên tệp dài rút riêng tên bằng hậu tố SHA; nội dung PDF vẫn nguyên nguồn. Các trần chưa đo trên corpus thật. Bộ đọc vẫn trong profile strict hiện hành.
+
+Cần Core / Chờ Anh mới phát sinh: **không**; giữ các nợ Core cũ. **Lead sinh lại danh mục engine cho năng lực mới** theo phân công DL-4; không chạy công cụ sinh hoặc sửa _chung trong worktree này. PR: **chờ lead mở**. Chỉ sửa e_hoa_don trong worktree codex/e_hoa_don-dl-4, không đọc thư mục phần mềm download có dữ liệu thật, không commit/push.
+
+Thời gian thực tế: **22:59:00–23:34:22, 30/11/2026 (UTC+07), 0.590 giờ**, so với **4–6 giờ ước tính** trong phiếu. Mốc bắt đầu theo lead giao; mốc kết thúc là lúc chốt hồ sơ bàn giao.

@@ -93,6 +93,8 @@ def kiem_ten(ten, ma):
         (p.parts[0] == ma and (duoi == ".py" or p.name == "LICENSE"))
         or (len(p.parts) == 3 and p.parts[0] == ma and p.parts[1] == "schemas" and p.name.endswith(".schema.json"))
         or (len(p.parts) == 3 and p.parts[0] == ma and p.parts[1] == "tu_dien" and duoi in {".txt", ".json"})
+        # Phông nhúng (ví dụ PDF dựng của e_hoa_don) kèm tệp giấy phép.
+        or (len(p.parts) == 3 and p.parts[0] == ma and p.parts[1] == "phong" and duoi in {".ttf", ".otf", ".txt"})
         or (len(p.parts) == 2 and p.parts[0] == "wheels" and duoi == ".whl")
         or (p.parts[0] == "contract" and duoi == ".json")
         or (p.parts[0] == "demo" and duoi in

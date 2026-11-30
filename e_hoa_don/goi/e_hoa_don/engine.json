@@ -3,7 +3,7 @@
   "loai": "engine",
   "ma": "e_hoa_don",
   "ten": "Đọc XML hóa đơn",
-  "phien_ban": "1.0.1",
+  "phien_ban": "1.1.0",
   "tuong_thich": {
     "core": ">=2.0.0 <3.0.0",
     "api": "v1",
@@ -285,6 +285,26 @@
       },
       "huy_duoc": true,
       "tham_so": []
+    },
+    {
+      "ma": "hoa_don.dung_pdf@1",
+      "ten": "Dựng bản xem PDF từ XML hóa đơn",
+      "nhan": [
+        "tep"
+      ],
+      "tra": "tep",
+      "gioi_han": {
+        "tep_toi_da_mib": 20,
+        "mime": [
+          "application/xml",
+          "text/xml",
+          "application/zip",
+          "application/x-zip-compressed"
+        ],
+        "thoi_han_giay": 600
+      },
+      "huy_duoc": true,
+      "tham_so": []
     }
   ],
   "loai_du_lieu_rieng": [],
@@ -328,6 +348,15 @@
       "dau_vao": {
         "loai": "tep",
         "tep_demo": "demo/goi-hon-hop-DEMO.zip"
+      },
+      "tham_so": {}
+    },
+    {
+      "nang_luc": "hoa_don.dung_pdf@1",
+      "ten": "DEMO dựng bản xem PDF từ XML — không có giá trị pháp lý",
+      "dau_vao": {
+        "loai": "tep",
+        "tep_demo": "demo/hoa-don-DEMO.xml"
       },
       "tham_so": {}
     }

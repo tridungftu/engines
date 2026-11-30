@@ -6,6 +6,7 @@ from .doc import JSON_TOI_DA_BYTE, doc_xml
 from .hoa_don_xml import MAX_XML_BYTES
 from .zip import CAU_VUOT_TRAN, ZIP_TOI_DA_BYTE, doc_zip
 from .bang_ke import lap_bang_ke
+from .dung_pdf import dung_ban_xem
 
 
 if not callable(getattr(Engine, "_ghi", None)):
@@ -109,6 +110,11 @@ def doc_hoa_don_zip(viec):
 @app.nang_luc("hoa_don.bang_ke_xlsx@1")
 def bang_ke_hoa_don(viec):
     return lap_bang_ke(viec)
+
+
+@app.nang_luc("hoa_don.dung_pdf@1")
+def dung_pdf_hoa_don(viec):
+    return dung_ban_xem(viec)
 
 
 if __name__ == "__main__":

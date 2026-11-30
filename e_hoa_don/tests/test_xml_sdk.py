@@ -47,7 +47,7 @@ def test_demo_du_truong_va_chi_tiet_nguon(xml_demo):
     for ma, so in (("tien_truoc_thue", "1000000"), ("tien_thue", "100000"), ("tong_thanh_toan", "1100000")):
         assert t[ma] == {"so": so, "tien_te": "VND"}
     assert t["so_dong"] == 1 and t["can_kiem_tra"] is True
-    assert t["nguon_doc"] == "xml_strict" and t["phien_ban_engine"] == "e_hoa_don 1.0.1"
+    assert t["nguon_doc"] == "xml_strict" and t["phien_ban_engine"] == "e_hoa_don 1.1.0"
     assert t["tep_xml"] == tep  # tep-1 không phải UUID, không cấp hay upload XML mới.
     assert t["chi_tiet_nguon"]["tep_id"] != tep["tep_id"]
     assert t["chi_tiet_nguon"]["ten"] == "hoa-don-chi-tiet.json"
@@ -202,7 +202,7 @@ def test_upload_that_bai_khong_xong(xml_demo, monkeypatch):
 
 def test_manifest_xml_khong_doi_va_demo_that():
     assert [n["ma"] for n in app.phieu["nang_luc"]] == [
-        "hoa_don.doc_xml@2", "hoa_don.doc_zip@1", "hoa_don.bang_ke_xlsx@1"]
+        "hoa_don.doc_xml@2", "hoa_don.doc_zip@1", "hoa_don.bang_ke_xlsx@1", "hoa_don.dung_pdf@1"]
     nl = app.phieu["nang_luc"][0]
     assert nl["ma"] == "hoa_don.doc_xml@2" and nl["nhan"] == ["tep"] and nl["tra"] == "truong"
     assert nl["tham_so"] == app.phieu["loai_du_lieu_rieng"] == []
@@ -220,15 +220,28 @@ def test_loi_parser_khong_doi_thuat_toan():
         "from kho_tri_thuc.sdk_core.engine_legacy import Issue", "from kho_tri_thuc_sdk.engine_legacy import Issue")
     thuc = (GOI / "e_hoa_don/hoa_don_xml.py").read_text(encoding="utf-8")
     # HD-5 được đổi đúng cổng ZIP và thêm hai hằng số/hai import bảo vệ ZIP.
-    # Mọi DTO, parser XML và thuật toán tiền/nghiệp vụ phải giữ nguyên AST.
+    # DL-4 chỉ thêm nhánh lấy trường bản xem trên cây đã đọc. Sau bỏ đúng
+    # nhánh opt-in và hai helper mới, DTO/thuật toán đọc cũ phải nguyên AST.
     def phan_xml(source):
         tree = ast.parse(source)
         tree.body = [n for n in tree.body if not (
-            isinstance(n, ast.FunctionDef) and n.name == "doc_goi_hoa_don_zip"
+            isinstance(n, ast.FunctionDef) and n.name in {
+                "doc_goi_hoa_don_zip", "_lay_truong_ban_xem", "doc_ban_xem_xml",
+            }
             or isinstance(n, ast.Import) and all(a.name in {"stat", "unicodedata"} for a in n.names)
             or isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id in {
                 "MAX_ZIP_TOTAL_BYTES", "MAX_ZIP_RATIO",
             } for t in n.targets)
         )]
+        for n in tree.body:
+            if isinstance(n, ast.FunctionDef) and n.name == "_doc" and n.args.kwonlyargs:
+                assert [arg.arg for arg in n.args.kwonlyargs] == ["ban_xem"]
+                assert ast.dump(n.args.kw_defaults[0]) == "Constant(value=None)"
+                n.args.kwonlyargs, n.args.kw_defaults = [], []
+                branches = [v for v in n.body if isinstance(v, ast.If)
+                            and ast.dump(v.test) == ast.dump(ast.parse("ban_xem is not None", mode="eval").body)]
+                assert len(branches) == 1
+                assert ast.dump(branches[0].body[0].value.func) == "Name(id='_lay_truong_ban_xem', ctx=Load())"
+                n.body.remove(branches[0])
         return ast.dump(tree)
     assert phan_xml(thuc) == phan_xml(mong_doi)

@@ -876,7 +876,8 @@ def _identity_text(fv: FieldValue | None) -> str | None:
     return s if s.isascii() and all(0x20 <= ord(c) < 0x7F for c in s) else None
 
 
-def _doc(raw: bytes, ctx: InvoiceReadContext | None, ref: XmlRawRef, artifact_name: str | None) -> InvoiceReadResult:
+def _doc(raw: bytes, ctx: InvoiceReadContext | None, ref: XmlRawRef, artifact_name: str | None,
+         *, ban_xem: dict | None = None) -> InvoiceReadResult:
     g = _Ghi(_prefix(ref))
     issues: list[InvoiceIssue] = []
     ly_do: list[str] = []  # candidate_reasons (thứ tự ổn định, không trùng)
@@ -975,6 +976,9 @@ def _doc(raw: bytes, ctx: InvoiceReadContext | None, ref: XmlRawRef, artifact_na
     if len(ds) > 1:
         issues.append(g.issue("STRUCTURE_DUPLICATE", _PATH_NDHDON + "/DSHHDVu")); ld("STRUCTURE_UNSUPPORTED")
         return ket_qua("STRUCTURE_DUPLICATE")
+
+    if ban_xem is not None:
+        _lay_truong_ban_xem(root, tt[0], nd[0], ban_xem)
 
     money = _read_money(tt, nd[0], raw, g)
     relations = _read_relations(tt, raw, g)
@@ -1184,6 +1188,36 @@ def _doc(raw: bytes, ctx: InvoiceReadContext | None, ref: XmlRawRef, artifact_na
 
 
 # ---------------------------------------------------------------------------------------------------------------- public API
+def _lay_truong_ban_xem(root, tt, nd, dich):
+    """DL-4: lấy scalar bằng _field trên chính cây đã đọc; không đổi DTO cũ.
+
+    Chỉ đường dẫn tường minh, không descendant search/alias nhà cung cấp.
+    Cha trùng, scalar trùng hoặc mixed content để trống, không chọn một bản.
+    """
+    for ben in ("NBan", "NMua"):
+        cha = _children(nd, ben)
+        for tag in ("Ten", "DChi"):
+            key = f"{ben}/{tag}"
+            dich[key] = _field(cha if len(cha) == 1 else [], tag, key, f"{_PATH_NDHDON}/{key}")
+    cha = _children(nd, "TToan")
+    dich["TgTTTBChu"] = _field(cha if len(cha) == 1 else [], "TgTTTBChu", "TgTTTBChu",
+                               f"{_PATH_NDHDON}/TToan/TgTTTBChu")
+    for key, cha, tag, path in (
+        ("MCCQT", root, "MCCQT", "/HDon/MCCQT"),
+        ("MTCuu", tt, "MTCuu", f"{_PATH_TTCHUNG}/MTCuu"),
+        ("MaTraCuu", tt, "MaTraCuu", f"{_PATH_TTCHUNG}/MaTraCuu"),
+    ):
+        dich[key] = _field([cha], tag, key, path)
+
+
+def doc_ban_xem_xml(raw: bytes) -> tuple[InvoiceReadResult, dict]:
+    """Cùng bộ đọc strict, bổ sung trường trình bày ngoài hợp đồng DTO cũ."""
+    raw = _bytes(raw, "raw")
+    ban_xem = {}
+    result = _doc(raw, None, XmlRawRef(sha256(raw), len(raw), MEDIA_XML), None, ban_xem=ban_xem)
+    return result, ban_xem
+
+
 def doc_hoa_don_xml(raw: bytes, context: InvoiceReadContext | None = None, *, artifact_name: str | None = None) -> InvoiceReadResult:
     """Đọc MỘT XML (bytes thực). Lỗi nguồn → giữ raw + issues/candidate; chỉ input sai kiểu của caller mới raise DataError."""
     raw = _bytes(raw, "raw")

@@ -1,3 +1,13 @@
+# CHANGELOG — e_hoa_don
+
+## 1.1.0 — DL-4, dựng bản xem PDF từ XML, 30/11/2026
+
+- Thêm `hoa_don.dung_pdf@1`, nhận XML/ZIP, trả `tep` qua `viec.tai_tep_ra`; không tham số/cấu hình hoặc tự dựng trong ba năng lực cũ. ZIP có từng PDF và danh-sach.json ghi nguồn/SHA/tên/trạng thái/mã lỗi; XML hỏng không dừng tệp tốt, tên trùng giữ riêng.
+- PDF A4 1.7 tự ghi bằng stdlib, nhúng Noto Sans Regular/Bold 2.008 (OFL 1.1, 1.144.948 byte), Type0/CIDFontType2 Identity-H, hmtx/cmap 4/12/CIDToGIDMap/ToUnicode, zlib và xref/trailer. Phân trang/lặp tiêu đề bảng, dải không có giá trị pháp lý và chân trang SHA-256/số trang trên mọi trang; giữ nguyên lexeme số, không tính lại tổng, không metadata thời gian máy. XML/PDF và ZIP đầu ra tất định.
+- Bộ đọc strict chỉ thêm nhánh lấy scalar tên/địa chỉ/tiền bằng chữ/mã trên chính cây XML đã phân tích, không thêm bộ đọc XML hoặc đổi DTO/thuật toán đọc cũ. Giữ MIME/trần XML/ZIP và SDK `>=2.2.0 <3.0.0`, không thêm dependency/wheels/ngăn/tệp tạm/cấu hình. Bổ sung trần PDF/ZIP đầu ra 32 MiB, 500 trang/PDF, 16.000 ký tự/trường, tổng PDF trong ZIP 128 MiB; vượt từ chối toàn việc.
+- Đủ năm tệp mã runtime trong lát: __init__.py/chay.py/hoa_don_xml.py/dung_pdf.py/pdf_toi_thieu.py. Cập nhật các oracle phiên bản và kiểm AST hẹp cho nhánh bản xem, vẫn giữ hồi quy ba năng lực cũ. 41 test DL-4: xref/trailer/Length, ToUnicode độc lập/PDFium tiếng Việt, số exact, 1.000 dòng/tiếp dòng dài, CRC/XML lỗi, trùng/tên an toàn, biên nguồn/đầu ra và hủy/upload.
+- PDF DEMO và PNG trang 1 ở `e_hoa_don/docs/anh-dl-4/`, ngoài gói; đã xem thêm trang giữa/cuối bảng và dòng dài. Windows/Python 3.13.14/SDK 2.2.0: SDK **5/5 DEMO ĐẠT**, pytest **703 passed in 109.53s, 0 skipped** (41 ca DL-4), kiểm độc lập **ĐẠT**; mọi mã thoát 0. Trích chữ thật bằng PDFium 5.13.0; PDF DEMO 573.591 byte, SHA-256 `4486b2123cef1ad5cfb2a67337810d5eb68fc7a8179adea10ea3571baebc16fd`. Đã kiểm bằng Core giả (CoreGia); chưa nghiệm thu Core thật hoặc chạy interpreter Linux. Lead sinh danh mục engine theo phân công; không sửa _chung, Core/SDK/engine khác; không commit/push. PR: chờ lead mở.
+
 ## HD-9 — 15/11/2026
 
 ## 1.0.1 — LX-HD, đường cấu hình mặc định trên Linux, 28/11/2026
@@ -8,7 +18,7 @@
 
 Nâng yêu cầu SDK lên 2.2.0; engine không dùng ngăn hoặc cấu hình nên không cần migration. Hạ trần ZIP và JSON bảng kê đầu vào qua `mo_tep` xuống 20 MiB theo trần SDK; giữ trần XLSX và JSON đầu ra 32 MiB. Đúng 20 MiB được chấp nhận; vượt một byte bị từ chối bởi engine hoặc SDK. Đã kiểm bằng Core giả (CoreGia).
 
-# CHANGELOG — e_hoa_don
+
 
 - Kết quả Windows/Python 3.13.14/SDK 2.2.0: SDK 4/4 DEMO ĐẠT; pytest 662 passed in 189.49s, 0 skipped; kiểm độc lập ĐẠT, mọi mã thoát 0. Danh mục engine khớp; lock giữ nguyên. PR: chờ lead mở.
 

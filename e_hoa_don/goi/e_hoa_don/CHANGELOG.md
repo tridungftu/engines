@@ -1,5 +1,11 @@
 # CHANGELOG — e_hoa_don
 
+## 1.1.1 — DL-4B, số và ngày Việt Nam trên PDF, 01/12/2026
+
+- Theo quyết định DL-Q24 của Anh Dũng: chỉ lớp PDF đổi số sang dấu chấm hàng nghìn, dấu phẩy thập phân và ngày ISO hợp lệ (có thể kèm giờ) sang DD/MM/YYYY. Giữ mọi chữ số nguồn, số 0 và dấu âm; chuỗi sai giữ nguyên, không làm tròn hoặc tính lại tổng. Số hóa đơn/MST/ký hiệu/mẫu số/thuế suất giữ nguyên.
+- Không đổi dữ liệu nghiệp vụ trong `truong`, JSON chi tiết, bảng kê hoặc XML; chỉ nâng metadata phiên bản engine lên 1.1.1. Thêm DEMO PDF tiền lẻ sáu chữ số từ XML có sẵn; cập nhật PDF/PNG tại `docs/anh-dl-4/`. Không thêm dependency hoặc sửa Core/SDK/engine khác.
+- Đã kiểm bằng Core giả (CoreGia); kết quả kiểm thật và thời gian bàn giao ở `e_hoa_don/docs/VIEC.md`. Lead cập nhật danh mục engine vì lát này không sửa `_chung/**`. PR: chờ lead mở.
+
 ## 1.1.0 — DL-4, dựng bản xem PDF từ XML, 30/11/2026
 
 - Thêm `hoa_don.dung_pdf@1`, nhận XML/ZIP, trả `tep` qua `viec.tai_tep_ra`; không tham số/cấu hình hoặc tự dựng trong ba năng lực cũ. ZIP có từng PDF và danh-sach.json ghi nguồn/SHA/tên/trạng thái/mã lỗi; XML hỏng không dừng tệp tốt, tên trùng giữ riêng.

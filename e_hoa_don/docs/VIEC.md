@@ -431,3 +431,49 @@ Lệch khỏi phiếu / quyết định tạm đã dùng: **không mở rộng p
 Cần Core / Chờ Anh mới phát sinh: **không**; giữ các nợ Core cũ. **Lead sinh lại danh mục engine cho năng lực mới** theo phân công DL-4; không chạy công cụ sinh hoặc sửa _chung trong worktree này. PR: **chờ lead mở**. Chỉ sửa e_hoa_don trong worktree codex/e_hoa_don-dl-4, không đọc thư mục phần mềm download có dữ liệu thật, không commit/push.
 
 Thời gian thực tế: **22:59:00–23:34:22, 30/11/2026 (UTC+07), 0.590 giờ**, so với **4–6 giờ ước tính** trong phiếu. Mốc bắt đầu theo lead giao; mốc kết thúc là lúc chốt hồ sơ bàn giao.
+
+## Bàn giao DL-4B — 01/12/2026 — PR: chờ lead mở
+
+Kết luận: **Đạt** phạm vi DL-4B, gói **1.1.1**; **đã kiểm bằng Core giả (CoreGia)**. Chưa nghiệm thu Core thật hoặc chạy interpreter Linux.
+
+Đã làm: theo quyết định DL-Q24 của Anh Dũng ngày 01/12, chỉ lớp trình bày PDF đổi số tiền/đơn giá/số lượng/thành tiền/tổng sang dấu chấm hàng nghìn và dấu phẩy thập phân. Thao tác hoàn toàn trên chuỗi lexeme, giữ mọi chữ số thập phân, số 0 đầu/cuối và dấu âm; không float/Decimal/làm tròn hoặc tính lại tổng. Chuỗi ngoài ngữ pháp số thập phân hiện hành giữ nguyên. Ngày ISO hợp lệ, kể cả kèm giờ/offset/Z, hiện DD/MM/YYYY; ngày hoặc giờ sai giữ nguyên. Số hóa đơn/MST/ký hiệu/mẫu số/STT/thuế suất giữ nguyên.
+
+Đúng hai tệp runtime: pdf_toi_thieu.py và __init__.py (ghim phiên bản). Đối chiếu HEAD xác nhận doc.py/zip.py/bang_ke.py/hoa_don_xml.py/dung_pdf.py/chay.py/xlsx_toi_thieu.py, schema, requirements.lock, toàn bộ XML/ZIP DEMO và hợp đồng nang_luc nguyên trạng. Dữ liệu nghiệp vụ trong truong/JSON chi tiết/bảng kê/XML giữ nguyên; metadata phien_ban_engine nâng 1.1.1 theo yêu cầu. Mọi chỗ ghim hiện hành và oracle đã nâng; các mục 1.1.0 còn lại trong CHANGELOG/NGUON/VIEC là lịch sử.
+
+Thêm 35 ca DL-4B vào test_dl_4.py: tiền nguyên/lẻ sáu chữ số/âm/-0/số 0 cuối và đầu/chuỗi lạ/chuỗi khoảng trắng/NaN/Infinity/exponent; ba cột số và ba tổng đều kiểm; ngày hợp lệ/kèm giờ/múi giờ/năm nhuận/ngày sai/giờ sai/chuỗi lạ; mã và thuế suất giữ nguyên. Kiểm DTO không bị sửa và bytes dựng lại tất định; giữ các ca tất định/ZIP/phân trang/hủy/trần cũ. Ca Decimal 20 chữ số thập phân hiện hành vẫn giữ đủ chữ số sau định dạng. Lượt PDF đầu 72 passed/4 failed do assertion đòi PDFium giữ khoảng trắng liên tiếp; đã tách kiểm nguyên chuỗi bằng oracle ToUnicode và kiểm trích chữ PDFium có chuẩn hóa khoảng trắng. Không đổi runtime để vượt test, không bỏ hồi quy.
+
+Thêm ca Chạy thử PDF tiền lẻ từ demo/hoa-don-le-DEMO.xml đã có, không sửa XML. Dựng lại PDF/PNG DEMO nguyên và bổ sung PDF/PNG DEMO lẻ tại docs/anh-dl-4/; đã xem trực quan cả hai PNG: số/ngày đúng, không thấy chồng lấn/mất chữ/cắt nội dung. PDF và PNG là chứng cứ DEMO ngoài gói runtime; phông và dependency không đổi.
+
+Kết quả kiểm thật: Windows x64, Python 3.13.14, SDK 2.2.0 cài offline từ wheel repo (SHA-256 0294ec69148313784e233913d60d402efdede4c14a44ff2fe424344839534984 khớp SHA256SUMS), pytest 9.1.1, PDFium 5.13.0. Dùng venv riêng worktree; pytest/PDFium/Pillow là công cụ đã có qua system-site-packages, không thêm dependency runtime. Mọi mã thoát dưới đây đều 0; không skipped.
+
+```text
+.venv/Scripts/python -X utf8 -B -m pytest e_hoa_don/tests -q --basetemp=.pytest-tmp
+738 passed in 185.88s (0:03:05)
+
+.venv/Scripts/python -X utf8 -B e_hoa_don/tests/kiem_doc_lap.py
+[ĐẠT] AST/import (kể cả lazy/dynamic), cây gói và tiến trình sạch; đã kiểm bằng Core giả (CoreGia).
+
+.venv/Scripts/python -X utf8 -B -m kho_tri_thuc_sdk.thu e_hoa_don/goi/e_hoa_don
+[ĐẠT] DEMO 0000123 — tiền nguyên
+[ĐẠT] DEMO 0000123 — tiền lẻ exact
+[ĐẠT] DEMO thiếu nguồn — null và cảnh báo
+[ĐẠT] DEMO ZIP hỗn hợp — giữ tệp lỗi và trùng
+[ĐẠT] DEMO dựng bản xem PDF từ XML — không có giá trị pháp lý
+[ĐẠT] DEMO PDF tiền lẻ sáu chữ số, ngày Việt Nam — không có giá trị pháp lý
+Engine e_hoa_don 1.1.1: mọi ví dụ chạy thử DEMO đều đạt.
+```
+
+NGUON ghi nguồn sửa và bảng kiểm kê cuối DL-4B cho đủ 24 tệp gói (trừ chính NGUON), SHA bytes thực và chuẩn LF, tính sau mọi thay đổi gói. Không có SQL/ngăn hoặc công cụ sinh kiểm kê riêng, không tạo sql/kiem_ke.json. Kiểm lại bảng băm khớp; gói không bytecode/symlink/wheels. git diff --check đạt.
+
+| Chứng cứ DEMO | Bytes | SHA-256 |
+|---|---:|---|
+| `hoa-don-DEMO-trang-1.png` | 74930 | `57afd4c5216791391f5b85c6f6006735276d10557c3214581a36134c3e49b7df` |
+| `hoa-don-DEMO.pdf` | 573620 | `a12201ac572384ea6271a02fed53a64cc609c5879796d45dc1d117c9942a546a` |
+| `hoa-don-le-DEMO-trang-1.png` | 80373 | `90dca677ab1af0a072915e513d9fafa76ba27eb4bdb42f9f5a14aecdb30e2684` |
+| `hoa-don-le-DEMO.pdf` | 573687 | `687f5ecefbe716b5296c1b161387976fc4ebc9862f26bee75d849344d4eace17` |
+
+Thời gian thực tế (giờ bắt đầu theo lead): **07:55:00–09:09:41, 01/12/2026 (UTC+07), 1.245 giờ**, so với **1 giờ ước tính**. Thời gian đồng hồ gồm khoảng 59 phút chờ một lượt công cụ trả kết quả (3.542 giây theo công cụ), không coi toàn bộ là thời gian xử lý mã.
+
+Lệch khỏi phiếu / quyết định tạm đã dùng: **không**. Không đổi API/SDK/kiến trúc, không thêm dependency. Chỉ sửa e_hoa_don trong worktree codex/e_hoa_don-dl-4b; không sửa engine khác, _chung/** hoặc docs/goi-gui-engine/**; không commit/push.
+
+Cần Core / Chờ Anh mới phát sinh: **không**; giữ các nợ Core cũ. **Lead sinh lại danh mục engine** theo phân công vì engine.json nâng phiên bản/thêm DEMO, lát này bị giới hạn không sửa _chung/**. PR: **chờ lead mở**. Đã kiểm bằng Core giả (CoreGia).

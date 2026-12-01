@@ -443,7 +443,7 @@ def test_manifest_khong_gia_fixture_truong():
     assert cap["gioi_han"] == dict(tep_toi_da_mib=20, mime=[], thoi_han_giay=600)
     assert cap["tham_so"] == [] and cap["huy_duoc"] is True
     assert not any(c["nang_luc"] == NL for c in cong.app.phieu["chay_thu_demo"])
-    assert len(cong.app.phieu["chay_thu_demo"]) == 5
+    assert len(cong.app.phieu["chay_thu_demo"]) == 6
 
 
 @pytest.mark.parametrize("stage", ["schema", "writer"])

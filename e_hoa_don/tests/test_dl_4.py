@@ -1,6 +1,7 @@
 """DEMO DL-4: kiểm PDF độc lập, chữ tiếng Việt, số nguồn, ZIP và cổng SDK."""
 
 import hashlib
+from copy import deepcopy
 import importlib.util
 import io
 import json
@@ -150,8 +151,8 @@ def test_xml_pdf_xref_chu_viet_so_nguon(xml_demo, mime):
     pages = pages_pdf(data)
     assert len(pages) == 1
     for text in ("\n".join(pages), chu_bang_cong_cu(data)):
-        for value in (pdf.DAI_DAU, "0000123", "0100000001", "0100000002", "1100000",
-                      "1000000", "100000", "VND", "2026-10-30", "C26TAA", "Đơn giá",
+        for value in (pdf.DAI_DAU, "0000123", "0100000001", "0100000002", "1.100.000",
+                      "1.000.000", "100.000", "VND", "30/10/2026", "C26TAA", "Đơn giá",
                       "Công ty DEMO Ánh Dương", "Công ty DEMO Bình Minh", "Hà Nội DEMO",
                       "Đà Nẵng DEMO", "Một triệu một trăm nghìn đồng DEMO",
                       "DEMO-0000123", "DEMO-CQT-0001", "DEMO-TRA-CUU", hashlib.sha256(raw).hexdigest()):
@@ -164,11 +165,83 @@ def test_decimal_ngoai_mien_khong_lam_tron_tinh_lai(xml_demo):
            .replace(b">1100000<", b">0009999999.99990000<"))
     _, data = dung.dung_mot_xml(raw)
     text = "\n".join(pages_pdf(data))
-    assert "0009999999.99990000 VND" in text
-    assert "0001000000.12345678901234567890 VND" in text
-    assert "0001.0000000" in text
+    assert "0.009.999.999,99990000 VND" in text
+    assert "0.001.000.000,12345678901234567890 VND" in text
+    assert "0.001,0000000" in text
     # Bộ đọc ngoài chứng minh tổng/tiền dài vẫn giữ chính tả, không qua float.
-    assert "0009999999.99990000" in chu_bang_cong_cu(data)
+    assert "0.009.999.999,99990000" in chu_bang_cong_cu(data)
+
+
+@pytest.mark.parametrize("nguon,hien", [
+    ("1000000", "1.000.000"), ("1000000.123456", "1.000.000,123456"),
+    ("0.5", "0,5"), ("-1000000.123456", "-1.000.000,123456"),
+    ("1000.000000", "1.000,000000"), ("-0.00", "-0,00"), ("0", "0"),
+    ("0001000.0500", "0.001.000,0500"),
+    ("DEMO lạ", "DEMO lạ"), ("1.000,50", "1.000,50"), ("1.2.3", "1.2.3"),
+    ("NaN", "NaN"), ("Infinity", "Infinity"), ("1e6", "1e6"),
+    (" 1000 ", " 1000 "), ("1000.", "1000."), (".5", ".5"), ("", ""),
+])
+def test_dl_4b_so_viet_chi_hien_thi_pdf(xml_demo, nguon, hien, monkeypatch):
+    # Cùng giá trị cho đủ ba cột số và ba tổng; thuế suất vẫn nguyên chuỗi.
+    raw = re.sub(rb"<(SLuong|DGia|ThTien|TgTCThue|TgTThue|TgTTTBSo)>[^<]*</\1>",
+                 lambda m: b"<" + m[1] + b">" + nguon.encode() + b"</" + m[1] + b">", xml_demo)
+    result, bo_sung = doc_ban_xem_xml(raw)
+    truoc = deepcopy((result, bo_sung))
+    rows, ve_bang = [], pdf.BanXem.bang
+
+    def ghi_bang(ve, cac_dong):
+        rows.extend(cac_dong)
+        ve_bang(ve, cac_dong)
+
+    monkeypatch.setattr(pdf.BanXem, "bang", ghi_bang)
+    data = pdf.tao_pdf(result, bo_sung)
+    assert rows[0][3:6] == [hien] * 3
+    assert rows[0][6] == "10%"
+    assert (result, bo_sung) == truoc
+    text = "\n".join(pages_pdf(data))
+    for nhan in ("Tiền trước thuế", "Tiền thuế", "Tổng thanh toán"):
+        assert f"{nhan}: {hien}" in text
+    for text in (text, chu_bang_cong_cu(data)):
+        # Cột số lượng hẹp có thể ngắt dòng, mọi chữ số vẫn phải đủ, đúng thứ tự.
+        assert hien in text.replace("\r", "").replace("\n", "")
+        for nhan in ("Tiền trước thuế", "Tiền thuế", "Tổng thanh toán"):
+            # PDFium gộp các khoảng trắng liên tiếp khi trích chữ.
+            assert " ".join(f"{nhan}: {hien}".split()) in " ".join(text.split())
+        assert "10%" in text
+    assert pdf._so_viet(nguon) == hien
+    assert data == dung.dung_mot_xml(raw)[1]
+
+
+@pytest.mark.parametrize("nguon,hien", [
+    ("2026-10-30", "30/10/2026"),
+    ("2026-10-30T12:34:56", "30/10/2026"),
+    ("2026-10-30 12:34:56+07:00", "30/10/2026"),
+    ("2026-10-30T23:59:59.123456Z", "30/10/2026"),
+    ("2024-02-29", "29/02/2024"), ("0001-01-01", "01/01/0001"),
+    ("2026-02-29", "2026-02-29"), ("2026-13-30", "2026-13-30"),
+    ("2026-10-30T25:00:00", "2026-10-30T25:00:00"),
+    ("2026-10-30 DEMO", "2026-10-30 DEMO"), ("2026-1-3", "2026-1-3"),
+    ("ngày DEMO lạ", "ngày DEMO lạ"), ("30/10/2026", "30/10/2026"), ("", ""),
+])
+def test_dl_4b_ngay_viet_va_chuoi_la(xml_demo, nguon, hien):
+    raw = xml_demo.replace(b"2026-10-30", nguon.encode())
+    _, data = dung.dung_mot_xml(raw)
+    for text in ("\n".join(pages_pdf(data)), chu_bang_cong_cu(data)):
+        assert f"Ngày lập: {hien}" in text
+    assert pdf._ngay_viet(nguon) == hien
+
+
+@pytest.mark.parametrize("thue", ["10%", "KCT", "1000000.123456"])
+def test_dl_4b_dinh_danh_va_thue_suat_giu_nguyen(xml_demo, thue):
+    raw = (xml_demo.replace(b"<KHMSHDon>1</KHMSHDon>", b"<KHMSHDon>0001000</KHMSHDon>")
+           .replace(b"C26TAA", b"0001234567")
+           .replace(b"10%", thue.encode()))
+    _, data = dung.dung_mot_xml(raw)
+    for text in ("\n".join(pages_pdf(data)), chu_bang_cong_cu(data)):
+        assert "Mẫu số: 0001000" in text and "Ký hiệu: 0001234567" in text
+        assert "Số hóa đơn: 0000123" in text
+        assert "MST: 0100000001" in text and "MST: 0100000002" in text
+        assert thue in text.replace("\r", "").replace("\n", "")
 
 
 @pytest.mark.parametrize("fixture", ["hoa-don-DEMO.xml", "hoa-don-le-DEMO.xml", "hoa-don-thieu-DEMO.xml"])
@@ -221,7 +294,7 @@ def test_truong_thieu_mo_ho_khong_bia(xml_demo):
     _, data = dung.dung_mot_xml(raw)
     text = "\n".join(pages_pdf(data))
     assert "Số hóa đơn:     Ngày lập:" in text
-    assert "9999999" not in text and "1100000" not in text
+    assert "9999999" not in text and "1.100.000" not in text
     assert "0100000002" not in text
     assert "Tên: \n" in text
 
@@ -408,12 +481,12 @@ def test_upload_loi_khong_bao_xong_va_luong_khoi_ngan(xml_demo):
 
 def test_manifest_va_demo():
     cap = next(c for c in app.phieu["nang_luc"] if c["ma"] == NL)
-    assert app.phieu["phien_ban"] == "1.1.0"
+    assert app.phieu["phien_ban"] == "1.1.1"
     assert cap["nhan"] == ["tep"] and cap["tra"] == "tep" and cap["tham_so"] == []
     assert cap["gioi_han"] == dict(tep_toi_da_mib=20, mime=[*dung.MIME_XML, *dung.MIME_ZIP], thoi_han_giay=600)
     assert cap["huy_duoc"]
     assert [c["dau_vao"]["tep_demo"] for c in app.phieu["chay_thu_demo"] if c["nang_luc"] == NL] == [
-        "demo/hoa-don-DEMO.xml"]
+        "demo/hoa-don-DEMO.xml", "demo/hoa-don-le-DEMO.xml"]
 
 
 @pytest.mark.parametrize("number", ["CON", "../../DEMO", "Ánh Dương DEMO", "0" * 180])

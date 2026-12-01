@@ -30,11 +30,12 @@ def _so(value):
 
 
 def _so_viet(chu):
-    """Chỉ đổi dấu trình bày số thập phân nguồn, giữ mọi chữ số và dấu âm."""
+    """Bỏ số 0 đầu khi trình bày; giữ dấu âm và mọi chữ số thập phân nguồn."""
     if not re.fullmatch(r"-?[0-9]+(?:\.[0-9]+)?", chu):
         return chu
     dau = "-" if chu.startswith("-") else ""
     nguyen, cham, le = chu[len(dau):].partition(".")
+    nguyen = nguyen.lstrip("0") or "0"
     nhom = [nguyen[max(0, i - 3):i] for i in range(len(nguyen), 0, -3)]
     return dau + ".".join(reversed(nhom)) + ("," + le if cham else "")
 
@@ -413,4 +414,6 @@ def tao_pdf(result, bo_sung, *, kiem_huy=lambda: None):
         value = text(bo_sung.get(tag))
         if value:
             ve.van_ban(label + ": " + value)
+    if result.source_profile_ref == "TCT_TT78_HDON_V1":
+        ve.van_ban("Chưa kiểm chữ ký số; không xác thực chữ ký số.", co=9)
     return ve.xuat(result.raw_ref.native_sha256)

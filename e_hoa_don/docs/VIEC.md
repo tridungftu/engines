@@ -8,6 +8,7 @@ Các dòng 0–5 giữ dấu vết phiếu cũ. **Cập nhật 15/11/2026:** Anh
 
 | # | Việc | Mã yêu cầu | Trạng thái | Ghi chú |
 |---|---|---|---|---|
+| HD-P78 | Đọc XML theo định dạng công bố TT78; sửa số 0 đầu trên PDF | Anh duyệt DL-Q14 và lệnh sửa ngày 01/12/2026 | Xong — 01/12/2026 | Engine 1.2.0; SDK 8/8; pytest 793 passed, 0 skipped; kiểm độc lập ĐẠT. PDF đúng số, giữ byte DEMO cũ; pattern tiền ZIP về bản cũ, chi tiết/XLSX giữ nguồn. Đã kiểm bằng Core giả (CoreGia). Chưa kiểm XSD/chữ ký số/hóa đơn thật. PR: chờ lead mở |
 | DL-4 | Dựng bản xem PDF từ XML/ZIP bằng stdlib, có kiểm kê lỗi | Anh duyệt 30/11/2026, phiếu module §4.1 | Xong — 30/11/2026 | SDK 5/5; pytest 703 passed, 0 skipped; kiểm độc lập ĐẠT. Đã kiểm bằng Core giả (CoreGia). PR: chờ lead mở |
 | 0 | Đọc `_chung\docs\YEU-CAU-CHUNG-ENGINE.md` và `docs\YEU-CAU-VA-HIEN-TRANG.md`; lập kế hoạch lát có giờ ước tính; trình Anh | — | Chờ làm | Kế hoạch phải đối chiếu 3 yêu cầu bắt buộc |
 | 1 | Xin Anh **quyết định cuối** cho phiếu (9 lát, 29 giờ công ước tính) | — | Chờ Anh |  |
@@ -56,6 +57,7 @@ Lệch khỏi phiếu / quyết định tạm đã dùng: không mở rộng san
 Cần Core / Chờ Anh mới phát sinh: fixture DEMO tệp lồng trong truong (ghi chi tiết ở mục Cần Core); không chặn hoàn tất tài liệu. Không hỏi lại Q1–Q3 hoặc quyền nội bộ A1. Chưa chạy Linux/Core thật/Excel app; không dùng tài khoản/cổng thuế hay nguồn ngoài worktree.
 
 ## Cần Core (chuyển lead Core qua Anh)
+- **HD-P78 — 01/12/2026:** không phát sinh cửa Core/SDK mới. Giữ nợ context/quyền kho tệp/fixture chuỗi XLSX và hook nhật ký cũ; chỉ đã kiểm bằng Core giả (CoreGia). Cần lead sinh lại danh mục engine cho module vì manifest tăng 1.2.0/thêm DEMO; theo phạm vi lát này không sửa `_chung/**` và không chạy generator ghi vào đó. Chưa tải được XSD công bố, ghi hạn chế và nguồn ở NGUON.md; không thay bằng XSD tự dựng. Không phải yêu cầu API mới.
 - **HD-7 — 15/11/2026:** giữ nợ fixture/chuỗi Chạy thử chung cho tệp lồng trong `truong.chi_tiet_nguon`: SDK 2.0.0 chưa cấp được. Lệnh `kho_tri_thuc_sdk.thu` chỉ phủ **3 XML + 1 ZIP**, không phủ XLSX trực tiếp. Pytest XLSX dùng `CoreGia.them_tep`, kết quả bước đọc thật, cổng bộ nhớ và HTTP MayChuGia; không ID giả, không sửa SDK. Chưa xác minh Core thật/quyền kho tệp/Excel app; Linux và cài sạch ZIP/XLSX tiếp tục HD-8. Chưa cần ngăn/cấu hình/màn riêng; không phát sinh cửa Core đặc thù mới.
 - **HD-6 — 15/11/2026:** không phát sinh cửa Core/SDK mới. Chỉ đã kiểm bằng Core giả (CoreGia) và HTTP loopback giả; chưa nghiệm thu Core thật/quyền kho tệp theo pháp nhân. Giữ nợ hook nhật ký SDK công khai, context tin cậy và fixture chuỗi XLSX đã ghi; không tạo ngăn/cấu hình khi XML/ZIP chưa cần.
 - **HD-5 — 15/11/2026:** không phát sinh yêu cầu Core/SDK mới. Giữ `context=None`, thuế UNKNOWN, ghi nhận NOT_PERFORMED; chưa nghiệm thu Core thật/quyền kho tệp. XML/ZIP không cần ngăn/cấu hình. Giữ nguyên `cau_hinh_may.py`, schema và `tests/test_cau_hinh_may.py` làm lịch sử, chờ chuyển `LUU-TRU/` ở lát riêng; đã kiểm `chay.py` không import/nạp cấu hình tệp. Không xóa hoặc chuyển tệp trong HD-5.
@@ -477,3 +479,46 @@ Thời gian thực tế (giờ bắt đầu theo lead): **07:55:00–09:09:41, 0
 Lệch khỏi phiếu / quyết định tạm đã dùng: **không**. Không đổi API/SDK/kiến trúc, không thêm dependency. Chỉ sửa e_hoa_don trong worktree codex/e_hoa_don-dl-4b; không sửa engine khác, _chung/** hoặc docs/goi-gui-engine/**; không commit/push.
 
 Cần Core / Chờ Anh mới phát sinh: **không**; giữ các nợ Core cũ. **Lead sinh lại danh mục engine** theo phân công vì engine.json nâng phiên bản/thêm DEMO, lát này bị giới hạn không sửa _chung/**. PR: **chờ lead mở**. Đã kiểm bằng Core giả (CoreGia).
+
+### Bàn giao HD-P78 — 01/12/2026, lượt đầu (phần số/pattern được thay bằng lượt sửa bên dưới)
+
+Kết luận: **Đạt phạm vi HD-P78** — engine 1.2.0 đọc được bộ XML DEMO tự dựng theo định dạng công bố TT78 qua XML/ZIP/XLSX/PDF, giữ nguyên khai báo năng lực và trường ra. **Đã kiểm bằng Core giả (CoreGia)**; chưa chạy với hóa đơn thật hoặc Core thật; chưa kiểm chữ ký số.
+
+Đã làm: thêm profile `TCT_TT78_HDON_V1`, lấy tên/MST/địa chỉ hai bên, tỷ giá, chiết khấu, bảng thuế suất, tổng/bằng chữ, CQT/QR và quan hệ hóa đơn. Bỏ qua DSCKS/TTKhac/phần tử lạ có mã và số đếm; không xác thực chữ ký. Giữ lexeme/Decimal exact và số 0 đầu, tổng lệch chỉ cảnh báo; không tính lại tổng. Năm tệp mã runtime sửa; không thư viện runtime mới. Tám mẫu/46 tests mới có oracle literal; bytes DTO/PDF DEMO cũ và JSON sau thay riêng metadata version khớp baseline 1.1.1. Khai báo bốn năng lực bằng nguyên snapshot cũ; schema ZIP chỉ mở rộng ba pattern tiền nhận số 0 đầu, không thêm key.
+
+Kết quả kiểm thật trên Windows, Python 3.13.14, SDK 2.2.0; mọi mã thoát cuối **0**:
+
+| Lệnh đã chạy | Kết quả |
+|---|---|
+| `.venv/Scripts/python -B -m pytest e_hoa_don/tests -q --basetemp=.pytest-tmp` | **784 passed in 161.40s (0:02:41), 0 skipped** |
+| `.venv/Scripts/python -B e_hoa_don/tests/kiem_doc_lap.py` | **[ĐẠT]** AST/import/cây gói/tiến trình sạch; chỉ SDK/stdlib |
+| `.venv/Scripts/python -B -m kho_tri_thuc_sdk.thu e_hoa_don/goi/e_hoa_don` | **8/8 DEMO [ĐẠT]**, gồm hai TT78 mới |
+
+PDF/PNG trang 1: `docs/anh-hd-p78/tt78-co-ma-DEMO.pdf`, `tt78-co-ma-DEMO-trang-1.png`; thêm cặp `tt78-ngoai-te-DEMO.pdf` và `tt78-ngoai-te-DEMO-trang-1.png`. Được tạo bằng năng lực thật qua CoreGia, render bằng PDFium 5.13.0, đã xem trực tiếp cả hai ảnh và kiểm chữ tiếng Việt/tên/địa chỉ/bằng chữ/CQT/cảnh báo; mỗi PDF một trang, không chồng hoặc cắt chữ. Script tái lập `tests/xuat_bang_chung_hd_p78.py`. Bảng băm NGUON và kiểm kê `docs/anh-hd-p78/kiem_ke.json` sinh sau cùng; script `tests/kiem_ke_hd_p78.py`.
+
+Thời gian thực tế: **01/12/2026 10:02–10:37 (Asia/Saigon), 0,60 giờ**, mốc kết thúc 2026-12-01T10:38:54+07:00; phiếu **4–6 giờ ước tính**. PR: **chờ lead mở**. Không git commit/push.
+
+Lệch khỏi phiếu / quyết định tạm: **chưa kiểm XSD** vì chưa tải được XSD công bố; đã tải DOCX QĐ 1233/2026 và PDF QĐ 1271/2025 từ liên kết công bố, lưu ngoài gói, ghi URL/ngày/SHA-256 trong NGUON. Bản hiện hành tìm thấy là QĐ 1233, không ghi QĐ 1450/1271 là hiện hành. Không dùng XSD tự dựng làm bằng chứng. Venv dùng system-site-packages chỉ cho công cụ kiểm có sẵn vì pip tải bị reset; runtime lock giữ nguyên, kiểm độc lập vẫn -I -B -S không site-packages. Cú pháp qua AST Python 3.11, **chưa chạy interpreter Linux**.
+
+Cần Core / Chờ Anh mới phát sinh: **không có**. Giữ các nợ Core đã ghi trước. **Cần lead** chạy generator danh mục engine khi tích hợp manifest 1.2.0; không sửa `_chung/**` theo phạm vi lát. Không mở rộng năng lực/trường ra hoặc dùng dữ liệu thật.
+
+### Bàn giao HD-P78 (sửa) — 01/12/2026, PR: chờ lead mở
+
+Kết luận: **Đạt** — PDF bỏ số 0 thừa ở đầu phần nguyên trước khi chia nhóm hàng nghìn, giữ một số 0 nếu bằng 0, giữ dấu âm và toàn bộ phần thập phân theo DL-Q24. **Đã kiểm bằng Core giả (CoreGia)**.
+
+Đã làm: sửa `_so_viet`; kiểm các ca `0002.000000` → `2,000000`, `001000000.000000` → `1.000.000,000000`, `000.5` → `0,5`, `-0012` → `-12`, `0` → `0`, zero âm và thập phân dài. Không đổi DTO khi dựng PDF. Hai cặp PDF/PNG tại `docs/anh-hd-p78/` đã xuất lại và xem trực tiếp; chữ/số không chồng hoặc cắt. Baseline 1.1.1 xác nhận ba PDF DEMO cũ giữ nguyên byte; so trực tiếp hai PDF/PNG `docs/anh-dl-4/` với HEAD đều nguyên byte nên giữ các bằng chứng này. Chỉ `tt78-co-ma-DEMO.xml` giữ số 0 đầu như ca biên; bảy mẫu khác dùng số chuẩn, giữ nguyên scale và mã định danh có số 0 đầu.
+
+Kết quả kiểm thật, Windows/Python 3.13.14/SDK 2.2.0, đặt `PYTHONDONTWRITEBYTECODE=1`; mọi lệnh cuối mã thoát **0**:
+
+| Lệnh | Kết quả |
+|---|---|
+| `.venv/Scripts/python -B -m pytest e_hoa_don/tests -q --basetemp=.pytest-tmp-p78-sua` | **793 passed in 168.47s (0:02:48), 0 skipped** |
+| `.venv/Scripts/python -B e_hoa_don/tests/kiem_doc_lap.py` | **[ĐẠT]** AST/import/cây gói/tiến trình sạch chỉ SDK/stdlib |
+| `.venv/Scripts/python -B -m kho_tri_thuc_sdk.thu e_hoa_don/goi/e_hoa_don` | **8/8 mẫu DEMO [ĐẠT]** |
+| `git diff --check` | Mã thoát **0** |
+
+Thời gian thực tế: **01/12/2026 10:41–10:56:42 (Asia/Saigon), 0.262 giờ**; ước tính phiếu sửa: **0,5–1 giờ**. Mốc kết thúc: 2026-12-01T10:56:42+07:00. Không git commit/push.
+
+Lệch khỏi phiếu / quyết định tạm đã dùng: áp dụng **phương án dự phòng mục 3 của lệnh sửa**. Phụ lục công bố đã lưu chưa xác nhận cách viết số 0 thừa ở đầu tiền/số lượng; chưa có XSD. Việc nới ba pattern tiền ZIP lượt đầu chỉ để chứa chuỗi DEMO trong `truong_hoa_don`, không có căn cứ công bố đã kiểm chứng. Đã trả pattern về bản cũ (khớp HEAD khi chuẩn LF). Parser vẫn đọc XML có số 0 đầu, cảnh báo `TT78_NUMBER_NONCANONICAL` mức WARNING; tiền `truong`/`truong_hoa_don` dùng `format(Decimal, "f")`, giữ giá trị/dấu âm/scale. Đây là ngoại lệ với câu giữ nguyên `truong` ở mục 1, theo lựa chọn dự phòng đã cho phép ở mục 3. JSON chi tiết (occurrence/`exact_text`), XML và XLSX giữ chuỗi nguồn; không sửa hoặc từ chối XML chỉ vì số 0 đầu. Chi tiết căn cứ và ca biên ở `HD-P78-PROFILE.md`. Trong lượt kiểm trung gian có lỗi do đổi pattern giữa lúc tiến trình kiểm cũ còn chạy và một oracle tiền chưa cập nhật; đã sửa oracle, chạy lại toàn bộ trên trạng thái mã cố định và đạt như bảng trên.
+
+Cần Core / Chờ Anh mới phát sinh: **không**; giữ nợ Core và việc lead sinh danh mục engine đã ghi. Không thay engine.json trong lượt sửa này, không sửa Core/SDK/engine khác hoặc `_chung/**`. Cập nhật CHANGELOG 1.2.0, NGUON/bảng băm/`docs/anh-hd-p78/kiem_ke.json` sau cùng, gồm cả bốn bằng chứng DL-4 nguyên byte. Chưa kiểm XSD/chữ ký số/hóa đơn thật/Core thật/Linux; không suy kết quả CoreGia thành nghiệm thu các phần đó.

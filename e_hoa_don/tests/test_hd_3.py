@@ -90,7 +90,7 @@ def test_json_nguon_co_dap_an_literal(ca):
     b = bao_cao(core, kq)
     assert set(b) == {"phien_ban", "nguon_doc", "phien_ban_engine", "bam_dau_vao", "tep_xml", "chi_tiet_nguon", "van_de_phep_chieu"}
     assert b["phien_ban"] == 1 and b["tep_xml"] == tep
-    assert b["nguon_doc"] == "xml_strict" and b["phien_ban_engine"] == "e_hoa_don 1.1.1"
+    assert b["nguon_doc"] == "xml_strict" and b["phien_ban_engine"] == "e_hoa_don 1.2.0"
     assert b["bam_dau_vao"] == "sha256:" + BAM[ca["tep"]]["sha256"]
     assert b["van_de_phep_chieu"] == []
     d = b["chi_tiet_nguon"]
@@ -139,8 +139,9 @@ def test_json_nguon_co_dap_an_literal(ca):
 
 def test_manifest_chay_dung_ba_fixture_khong_cau_hinh():
     demo = [c for c in app.phieu["chay_thu_demo"] if c["nang_luc"] == "hoa_don.doc_xml@2"]
-    assert len(demo) == 3
-    assert {c["dau_vao"]["tep_demo"] for c in demo} == {"demo/" + c["tep"] for c in CA}
+    assert len(demo) == 5
+    assert {c["dau_vao"]["tep_demo"] for c in demo} == {"demo/" + c["tep"] for c in CA} | {
+        "demo/tt78-co-ma-DEMO.xml", "demo/tt78-ngoai-te-DEMO.xml"}
     assert all(c["nang_luc"] == "hoa_don.doc_xml@2" and c["tham_so"] == {} for c in demo)
     assert not app.phieu["bi_mat"]
     assert all(c["trang_thai"] == "XONG" for c in CoreGia().chay_thu_demo(app, GOI))

@@ -1,6 +1,26 @@
 # Đọc XML, kiểm kê ZIP, bảng kê XLSX và bản xem PDF
 
-Gói SDK 2.2.0, phiên bản 1.1.1; `hoa_don.doc_xml@2` nhận một XML, `hoa_don.doc_zip@1` nhận ZIP; cả hai trả `truong` và tham chiếu JSON chi tiết. `hoa_don.bang_ke_xlsx@1` nhận kết quả bước đọc để tạo XLSX. `hoa_don.dung_pdf@1` nhận XML/ZIP để dựng bản xem khi được gọi. Bộ đọc strict chỉ hỗ trợ profile `DEMO_M2_XML_QD1271_FIELDS_V1`. Đã kiểm bằng Core giả (CoreGia), chưa nghiệm thu Core thật/quyền kho tệp hoặc Excel app.
+Gói SDK 2.2.0, phiên bản 1.2.0; `hoa_don.doc_xml@2` nhận một XML, `hoa_don.doc_zip@1` nhận ZIP; cả hai trả `truong` và tham chiếu JSON chi tiết. `hoa_don.bang_ke_xlsx@1` nhận kết quả bước đọc để tạo XLSX. `hoa_don.dung_pdf@1` nhận XML/ZIP để dựng bản xem khi được gọi. Bộ đọc hỗ trợ profile `DEMO_M2_XML_QD1271_FIELDS_V1` và `TCT_TT78_HDON_V1` (HD-P78). Đã kiểm bằng Core giả (CoreGia), chưa nghiệm thu Core thật/quyền kho tệp hoặc Excel app.
+
+## Profile TT78 — HD-P78
+
+`TCT_TT78_HDON_V1` đọc cấu trúc công bố `HDon/DLHDon/{TTChung,NDHDon}` không namespace nghiệp vụ. Tự chọn theo `TTChung/PBan` thuộc `2.0.0`, `2.0.1`, `2.1.0`, `2.1.1`; có `THDon` mà thiếu PBan thì vẫn đọc kèm cảnh báo thiếu trường. PBan `DEMO` giữ đường đọc cũ. Version khác trả mã ngoài profile. Không strip namespace hay tìm field bằng descendant search.
+
+Tên gọi TT78 chỉ họ XML được yêu cầu, không khẳng định Thông tư 78/QĐ 1450 còn hiệu lực. Đã đối chiếu bản công bố QĐ 1233/QĐ-CT ngày 27/08/2026: thay QĐ 1306/2025, tiếp nhận song song 2.1.0/2.1.1 đến hết 31/12/2026. Chi tiết nguồn, URL và SHA-256 ở `NGUON.md`; tài liệu công bố tải về nằm ngoài gói tại `e_hoa_don/docs/nguon-hd-p78/`.
+
+Giữ nguyên bốn khai báo năng lực và toàn bộ `truong_ra`. Trong JSON chi tiết v1 hiện có:
+
+- `header_fields`: thêm phần tử cho tên hóa đơn, tỷ giá, thanh toán, tên/MST/địa chỉ hai bên, `MCCQT`, `DLQRCode`; giữ occurrence và locator tường minh.
+- `lines[].fields`: giữ STT/tính chất/mã/tên/ĐVT/số lượng/đơn giá/thành tiền/thuế suất, thêm `TLCKhau`, `STCKhau`.
+- `money.fields`, `money.tax_components`, `relations.items`: tổng nguồn, tiền bằng chữ, tổng chiết khấu, bảng thuế suất và quan hệ thay thế/điều chỉnh. Không tính lại số thiếu, không sửa tổng mâu thuẫn.
+
+Số nguồn của TT78 giữ nguyên chuỗi trong occurrence và `DecimalFact.exact_text`, gồm số 0 đầu, dấu âm của zero và toàn bộ chữ số thập phân. `exact_value` là Decimal exact (JSON biểu diễn thập phân chuẩn). Trường SDK tiền vẫn giữ miền 18/6 trên giá trị chuẩn; trong miền trả chuỗi Decimal chuẩn và mã tiền tệ, ngoài miền trả null có cảnh báo. Số nguồn có số 0 thừa ở đầu được cảnh báo `TT78_NUMBER_NONCANONICAL`; JSON chi tiết và XLSX giữ chuỗi nguồn. Schema ZIP v1 giữ nguyên pattern cũ của ba trường tiền; chưa có căn cứ công bố xác nhận số 0 đầu để nới pattern. Không thêm key/schema version. Bảng kê dùng cột hiện có; PDF hiển thị tên/địa chỉ hai bên, tiền bằng chữ và mã CQT nếu có.
+
+`DSCKS` (kể cả namespace XMLDSig/XAdES), `TTKhac`/`TTin` và khối chưa đọc được bỏ qua, không làm lỗi cả hóa đơn. Mã cố định `TT78_SIGNATURE_IGNORED`, `TT78_EXTENSION_IGNORED`, `TT78_UNKNOWN_IGNORED` ghi tổng số phần tử bị bỏ qua trong `issues[].message` (gồm cả gốc khối, không đếm trùng subtree); thuộc tính chưa đọc dùng `TT78_ATTRIBUTE_IGNORED`. Không đưa nội dung hay tên phần tử lạ vào câu cảnh báo. Không diễn giải chữ ký hay lấy chứng thư ra làm bằng chứng.
+
+**Chưa kiểm chữ ký số; không xác thực chữ ký số. Chưa chạy với hóa đơn thật.** Mỗi kết quả TT78 luôn có `TT78_SIGNATURE_UNCHECKED`, kể cả không có DSCKS; PDF cũng ghi rõ chưa kiểm chữ ký. Thuế `UNKNOWN`, nghiệp vụ `NOT_PERFORMED`, identity/semantic digest chưa được cấp cho profile này. Bộ mẫu hoàn toàn giả, có nhãn DEMO; không dùng hồ sơ thật.
+
+Chưa tải được XSD công bố từ hai cổng thuế trong phiên HD-P78, nên **chưa kiểm hợp lệ bằng XSD**; không dùng schema tự viết hoặc schema nhà cung cấp để thay bằng chứng này. Đã đối chiếu field/path theo tài liệu công bố và kiểm bằng oracle literal. XML hỏng, DOCTYPE/entity, encoding lạ và các trần bytes/1.000 dòng/JSON vẫn bị chặn như trước; không trả tập con khi vượt trần.
 
 ## Dữ liệu vào và ra
 
@@ -102,7 +122,7 @@ MIME XML như `doc_xml@2` (`application/xml`, `text/xml`); MIME ZIP như `doc_zi
 
 Bản A4 có dải **“BẢN DỰNG TỪ XML — KHÔNG CÓ GIÁ TRỊ PHÁP LÝ”** trên mọi trang, thông tin hóa đơn, bên bán/mua, bảy cột hàng hóa, tổng/đơn vị tiền/tiền bằng chữ, mã tra cứu và mã CQT khi có. Lặp tiêu đề bảng khi sang trang, tiếp dòng dài không cắt nội dung; số trang và SHA-256 XML nguyên byte ở chân mỗi trang. Không chữ ký số, logo hay mẫu nhà cung cấp. Cùng XML cho cùng byte PDF; ZIP cũng tất định, thời gian entry cố định 1980-01-01. Không đọc đồng hồ hoặc ghi CreationDate/ModDate.
 
-Tái dùng gate và bộ đọc `hoa_don_xml`/`doc`; dùng **lexeme** của field DTO cho cả số lượng/đơn giá/tổng, không đổi Decimal sang float, bỏ số 0 đầu, làm tròn hoặc tính lại tổng. Từ 1.1.1 (DL-Q24), chỉ PDF hiện số như `1.000.000,123456` giữ đúng mọi chữ số thập phân/dấu âm/số 0 và ngày ISO hợp lệ (có thể kèm giờ) như `30/10/2026`; chuỗi sai giữ nguyên, số hóa đơn/MST/ký hiệu/mẫu số/thuế suất không định dạng lại; dữ liệu nghiệp vụ trong `truong`, JSON chi tiết, bảng kê và XML không đổi. Field thiếu/trùng/mixed content và cha trùng để trống. Nhánh lấy trường bản xem dùng chính cây đã được parser đọc một lần và `_field`; không thay DTO, semantic envelope hay đầu ra đọc cũ. Bổ sung đúng các đường dẫn tường minh: `NDHDon/{NBan,NMua}/{Ten,DChi}`, `NDHDon/TToan/TgTTTBChu`, `TTChung/{MTCuu,MaTraCuu}`, `HDon/MCCQT`. Đây vẫn là phạm vi profile strict hiện có, không suy diễn trường khác.
+Tái dùng gate và bộ đọc `hoa_don_xml`/`doc`; lấy **lexeme** của field DTO cho cả số lượng/đơn giá/tổng, không đổi Decimal sang float, làm tròn hoặc tính lại tổng. Từ 1.1.1 (DL-Q24), PDF hiện số như `1.000.000,123456` và ngày ISO hợp lệ (có thể kèm giờ) như `30/10/2026`. Bản 1.2.0 sửa số 0 thừa ở phần nguyên: bỏ trước khi chia nhóm hàng nghìn, giữ một số 0 nếu phần nguyên bằng 0, giữ dấu âm và mọi chữ số thập phân. Chuỗi sai giữ nguyên; số hóa đơn/MST/ký hiệu/mẫu số/thuế suất không định dạng lại. Thao tác dựng PDF không thay DTO/JSON/bảng kê/XML; quy tắc tiền trường SDK TT78 ở trên áp dụng riêng khi đọc. Field thiếu/trùng/mixed content và cha trùng để trống. Nhánh lấy trường bản xem dùng chính cây đã được parser đọc một lần và `_field`; không thay semantic envelope hay đầu ra đọc DEMO cũ. Bổ sung đúng các đường dẫn tường minh: `NDHDon/{NBan,NMua}/{Ten,DChi}`, `NDHDon/TToan/TgTTTBChu`, `TTChung/{MTCuu,MaTraCuu}`, `HDon/MCCQT`. Đây vẫn là phạm vi profile strict hiện có, không suy diễn trường khác.
 
 Bộ ghi `pdf_toi_thieu.py` chỉ stdlib: PDF 1.7, TrueType đầy đủ nhúng dưới Type0/CIDFontType2 Identity-H, CIDToGIDMap, ToUnicode UTF-16, cmap 4/12, độ rộng từ hmtx, zlib, xref/trailer tính bằng offset byte. Noto Sans Regular/Bold 2.008 và SIL OFL 1.1 đóng trong `e_hoa_don/phong/`, tổng hai phông 1.144.948 byte (< 2 MiB); URL/commit/SHA ở NGUON. Runtime không thêm dependency hoặc `wheels/`, không dùng phông hệ điều hành. Ký tự ngoài phông bị từ chối bằng `HD_PDF_KY_TU_CHUA_HO_TRO`, không thay bằng ô vuông.
 

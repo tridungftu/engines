@@ -1,0 +1,316 @@
+{
+  "lat": "HD-P78",
+  "phien_ban_engine": "1.2.0",
+  "ngay": "2026-12-01",
+  "bat_dau": "2026-12-01T10:02:00+07:00",
+  "ket_thuc": "2026-12-01T10:56:42+07:00",
+  "luot_sua": {
+    "bat_dau": "2026-12-01T10:41:00+07:00",
+    "ket_thuc": "2026-12-01T10:56:42+07:00"
+  },
+  "moi_truong": {
+    "python": "3.13.14",
+    "kho_tri_thuc_sdk": "2.2.0",
+    "pytest": "9.1.1",
+    "pypdfium2": "5.13.0",
+    "Pillow": "12.3.0"
+  },
+  "kiem_bang": "Core giả (CoreGia)",
+  "chu_ky_so": "CHUA_KIEM",
+  "hoa_don_that": "CHUA_CHAY",
+  "xsd_cong_bo": "CHUA_TAI_DUOC_KHONG_KIEM_XSD",
+  "linux": "CHUA_CHAY_INTERPRETER",
+  "quy_tac": "Băm bytes thực; không tự băm kiem_ke.json. Đường dẫn tương đối với e_hoa_don/.",
+  "tep": [
+    {
+      "ten": "docs/anh-dl-4/hoa-don-DEMO-trang-1.png",
+      "bytes": 74930,
+      "sha256": "57afd4c5216791391f5b85c6f6006735276d10557c3214581a36134c3e49b7df"
+    },
+    {
+      "ten": "docs/anh-dl-4/hoa-don-DEMO.pdf",
+      "bytes": 573620,
+      "sha256": "a12201ac572384ea6271a02fed53a64cc609c5879796d45dc1d117c9942a546a"
+    },
+    {
+      "ten": "docs/anh-dl-4/hoa-don-le-DEMO-trang-1.png",
+      "bytes": 80373,
+      "sha256": "90dca677ab1af0a072915e513d9fafa76ba27eb4bdb42f9f5a14aecdb30e2684"
+    },
+    {
+      "ten": "docs/anh-dl-4/hoa-don-le-DEMO.pdf",
+      "bytes": 573687,
+      "sha256": "687f5ecefbe716b5296c1b161387976fc4ebc9862f26bee75d849344d4eace17"
+    },
+    {
+      "ten": "docs/anh-hd-p78/bang-chung.json",
+      "bytes": 240,
+      "sha256": "24f10682a022ab111d7ae39d0009b102d9c70e449a87ecea22f786ddc69aa6b3"
+    },
+    {
+      "ten": "docs/anh-hd-p78/README.md",
+      "bytes": 1552,
+      "sha256": "547a2df6fa1725424e7eadd6dc94b2dc8ab0f274b4281445a8025654ab9a7e9b"
+    },
+    {
+      "ten": "docs/anh-hd-p78/tt78-co-ma-DEMO-trang-1.png",
+      "bytes": 105966,
+      "sha256": "94ec098c242e67f1bc642fc8cb3b1b6ea551a031d90c721379e802c69d543a07"
+    },
+    {
+      "ten": "docs/anh-hd-p78/tt78-co-ma-DEMO.pdf",
+      "bytes": 574060,
+      "sha256": "5b28fa4b8e388a7a125cee32d5a07792e23a8425b466790f04cc43c52889dbf3"
+    },
+    {
+      "ten": "docs/anh-hd-p78/tt78-ngoai-te-DEMO-trang-1.png",
+      "bytes": 106129,
+      "sha256": "356f21cc619310ff50704422e9a4920d0945b3ac7ec094015efa295d939532f2"
+    },
+    {
+      "ten": "docs/anh-hd-p78/tt78-ngoai-te-DEMO.pdf",
+      "bytes": 574049,
+      "sha256": "95ee55de8c4fa9d5653e4a839a46aa2535dd778c684ed29ca3763a5206aa5a3b"
+    },
+    {
+      "ten": "docs/HD-P78-PROFILE.md",
+      "bytes": 10685,
+      "sha256": "ff1a39b26f60d018d1a787753d8d230c72e8e81c364251bb5275e8e9e1002ef0"
+    },
+    {
+      "ten": "docs/nguon-hd-p78/phu-luc-qd-1233-2026.docx",
+      "bytes": 2085715,
+      "sha256": "159c48885a6aa44c182d15119e01cfaef1db3ffa50a8f02d94332c8130a74b46"
+    },
+    {
+      "ten": "docs/nguon-hd-p78/quyet-dinh-1271-2025.pdf",
+      "bytes": 3791666,
+      "sha256": "5ec63391f5e1f75ab9de6245e9a0762a224d2075089823555bfc1b8752f7daef"
+    },
+    {
+      "ten": "docs/VIEC.md",
+      "bytes": 79906,
+      "sha256": "a8b543c5b280ef83001a47067799cea889c833a65b1894fdbb58687e0de51948"
+    },
+    {
+      "ten": "goi/e_hoa_don/CHANGELOG.md",
+      "bytes": 29498,
+      "sha256": "fb5f6f2931397244a7b97c1ed840dddbd3fe0a44b9d345f4ec82f6feb66bd17b"
+    },
+    {
+      "ten": "goi/e_hoa_don/contract/bao_cao_xml.schema.json",
+      "bytes": 14127,
+      "sha256": "66c615f95550dad54fd84a89aa153b91fa1a39a5ae89091173ed281ebc817d4b"
+    },
+    {
+      "ten": "goi/e_hoa_don/contract/bao_cao_zip.schema.json",
+      "bytes": 24772,
+      "sha256": "fb320d2310fb3651e8fe8c487c4e83a4f464df53d7736cc3de943bb3f8aa8443"
+    },
+    {
+      "ten": "goi/e_hoa_don/contract/cau_hinh_may.schema.json",
+      "bytes": 330,
+      "sha256": "6556c8f200d7a082af390590b95ba2a1b1ec536cf971e1a654b618f5bf9461af"
+    },
+    {
+      "ten": "goi/e_hoa_don/demo/goi-hon-hop-DEMO.zip",
+      "bytes": 3028,
+      "sha256": "91106609ac23affecdb2be9592f7a708a0b816700c5370eb234bbc913a5cedc8"
+    },
+    {
+      "ten": "goi/e_hoa_don/demo/hoa-don-DEMO.xml",
+      "bytes": 798,
+      "sha256": "06fe9986063ee65483c7d91880b948a1ab65856d05767508face98695c8d07fe"
+    },
+    {
+      "ten": "goi/e_hoa_don/demo/hoa-don-le-DEMO.xml",
+      "bytes": 847,
+      "sha256": "6ef712c06b870cfa7cd478a463ba1349689ca283bcf79f2a1fd8f64bfba6225b"
+    },
+    {
+      "ten": "goi/e_hoa_don/demo/hoa-don-thieu-DEMO.xml",
+      "bytes": 732,
+      "sha256": "fb45b967fcc1fe6fb7f0896a3235889a3a9623a997694460443e8ee3bafe516a"
+    },
+    {
+      "ten": "goi/e_hoa_don/demo/tt78-co-ma-DEMO.xml",
+      "bytes": 2398,
+      "sha256": "45bf836910a7041c380f493b75695e5594cbf26e1f2ec2ae12adc201d3fdbe80"
+    },
+    {
+      "ten": "goi/e_hoa_don/demo/tt78-ngoai-te-DEMO.xml",
+      "bytes": 2368,
+      "sha256": "d8958642ce69ed3272b40803ccbed06a910975431c7b0f4c9d07466cde886fa9"
+    },
+    {
+      "ten": "goi/e_hoa_don/e_hoa_don/__init__.py",
+      "bytes": 115,
+      "sha256": "0d6690cfbd8aaa612c35ae14c07609bc21570eb9a722743106f9f995b0b3b502"
+    },
+    {
+      "ten": "goi/e_hoa_don/e_hoa_don/bang_ke.py",
+      "bytes": 16881,
+      "sha256": "e9069301348289bc1bc60662dc89b462ca39b9cc283211861562d06a170470bf"
+    },
+    {
+      "ten": "goi/e_hoa_don/e_hoa_don/cau_hinh_may.py",
+      "bytes": 2803,
+      "sha256": "b775322033ac37ce72034000ad6b641c166ab03c66aa46513491f47c9ce7b9b6"
+    },
+    {
+      "ten": "goi/e_hoa_don/e_hoa_don/chay.py",
+      "bytes": 4561,
+      "sha256": "26da592df61e9066585a849093d623ed81afb1ed09ff8bad3ec0d7b230605ad5"
+    },
+    {
+      "ten": "goi/e_hoa_don/e_hoa_don/doc.py",
+      "bytes": 9102,
+      "sha256": "5c1f396649e283a0935384dc32355d40c6f5a2103dc336c56e288aad6eacd65b"
+    },
+    {
+      "ten": "goi/e_hoa_don/e_hoa_don/dung_pdf.py",
+      "bytes": 8104,
+      "sha256": "48a8d77e878007f2bccd2079448fbead3d7ef0a1c02b4bd4f3379a5f4097ee60"
+    },
+    {
+      "ten": "goi/e_hoa_don/e_hoa_don/hoa_don_xml.py",
+      "bytes": 88018,
+      "sha256": "6d7074979649981c78232131399d9b967bbac95fb85629f963da2e71d23f86b6"
+    },
+    {
+      "ten": "goi/e_hoa_don/e_hoa_don/pdf_toi_thieu.py",
+      "bytes": 18502,
+      "sha256": "8b08bb816a95e330586224026fdfc3f6f9ecefdeff832b45ff4a577373358db9"
+    },
+    {
+      "ten": "goi/e_hoa_don/e_hoa_don/phong/NotoSans-Bold.ttf",
+      "bytes": 575740,
+      "sha256": "c976e4b1b99edc88775377fcc21692ca4bfa46b6d6ca6522bfda505b28ff9d6a"
+    },
+    {
+      "ten": "goi/e_hoa_don/e_hoa_don/phong/NotoSans-Regular.ttf",
+      "bytes": 569208,
+      "sha256": "b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5"
+    },
+    {
+      "ten": "goi/e_hoa_don/e_hoa_don/phong/OFL.txt",
+      "bytes": 4471,
+      "sha256": "3c05a56499a20ee045a6d36834b6a9e1108f359eede10d7c1613bc4524d01eef"
+    },
+    {
+      "ten": "goi/e_hoa_don/e_hoa_don/xlsx_toi_thieu.py",
+      "bytes": 5982,
+      "sha256": "06e185c00dc5762a4393a7223d47e234d6af39a3424dcf43263ae60933fbc304"
+    },
+    {
+      "ten": "goi/e_hoa_don/e_hoa_don/zip.py",
+      "bytes": 9114,
+      "sha256": "0d9abdf12d0a5767ab2f46b445f4baeda8e7e6e0ca264f971eec11ca6aa99567"
+    },
+    {
+      "ten": "goi/e_hoa_don/engine.json",
+      "bytes": 9009,
+      "sha256": "7e1abfcc2dd80fbac572261fef4bb4eaf02422df4db0f716c6ab942c9301b7c6"
+    },
+    {
+      "ten": "goi/e_hoa_don/NGUON.md",
+      "bytes": 54609,
+      "sha256": "d752b91d48dc2217bd5803263fb9f152170fea123c70ffa12b418366d4d63122"
+    },
+    {
+      "ten": "goi/e_hoa_don/README.md",
+      "bytes": 25445,
+      "sha256": "40d219a31a63ada0a6a33d8975679739fa1cdc1b80b6800ff6912470ac87c84f"
+    },
+    {
+      "ten": "goi/e_hoa_don/requirements.lock",
+      "bytes": 195,
+      "sha256": "ec4b721a01e650ad2fd7392b999078279c50788b71803a8d4ba672af0594b137"
+    },
+    {
+      "ten": "tests/demo/dap-an.json",
+      "bytes": 2518,
+      "sha256": "aec9c59b9bd88095bff0e062e9914abc22b35bb5b4ea8efcd2847d02b097c650"
+    },
+    {
+      "ten": "tests/demo/hd-p78/bam-mau.json",
+      "bytes": 789,
+      "sha256": "bc6d5712b188405829389a5c012bd2ac13cd083086fcee598b77ae7ea1a980a3"
+    },
+    {
+      "ten": "tests/demo/hd-p78/hoi-quy-demo-cu.json",
+      "bytes": 1034,
+      "sha256": "0aba0acf451349fd18a56a3468c9814c08f51b8f79e7d13c174e174f26e8b220"
+    },
+    {
+      "ten": "tests/demo/hd-p78/nang-luc-cu.json",
+      "bytes": 6215,
+      "sha256": "ad34a0858c63c34be117ce95a707d077eb9b734164365c682f895f5d8903d113"
+    },
+    {
+      "ten": "tests/demo/hd-p78/tt78-chiet-khau-DEMO.xml",
+      "bytes": 2385,
+      "sha256": "dc320cb63d6c9d735ddc89da8efb544c67fd6d25406c350c54a2333bb6d936a2"
+    },
+    {
+      "ten": "tests/demo/hd-p78/tt78-co-ma-DEMO.xml",
+      "bytes": 2398,
+      "sha256": "45bf836910a7041c380f493b75695e5594cbf26e1f2ec2ae12adc201d3fdbe80"
+    },
+    {
+      "ten": "tests/demo/hd-p78/tt78-dieu-chinh-DEMO.xml",
+      "bytes": 2611,
+      "sha256": "f2054be4765d7965d183b5a0109f4cd3151d4e934be9f437dc6c568b505667a2"
+    },
+    {
+      "ten": "tests/demo/hd-p78/tt78-khong-ma-DEMO.xml",
+      "bytes": 1603,
+      "sha256": "d0b42fb212648ccdb4ec36407436da6fbe6e4aa4a9803afb1a6c047e0b942c6c"
+    },
+    {
+      "ten": "tests/demo/hd-p78/tt78-ngoai-te-DEMO.xml",
+      "bytes": 2368,
+      "sha256": "d8958642ce69ed3272b40803ccbed06a910975431c7b0f4c9d07466cde886fa9"
+    },
+    {
+      "ten": "tests/demo/hd-p78/tt78-nhieu-thue-DEMO.xml",
+      "bytes": 2685,
+      "sha256": "4aa7ff13ec8cd1e91c6198b1198e2412a893acdd0102a85d4ccbdbeff437b2ba"
+    },
+    {
+      "ten": "tests/demo/hd-p78/tt78-phien-ban-moi-DEMO.xml",
+      "bytes": 2381,
+      "sha256": "e4e331a0d232a9be99d83959dad3116505952dcf1021ebfd8a5303049c71f2e5"
+    },
+    {
+      "ten": "tests/demo/hd-p78/tt78-thay-the-DEMO.xml",
+      "bytes": 2611,
+      "sha256": "d82fa3509a35dff26ef87ef2c346f5202dd31d042964b0d819780af457644804"
+    },
+    {
+      "ten": "tests/kiem_ke_hd_p78.py",
+      "bytes": 3165,
+      "sha256": "99486f756ed3244fd41e3932f03c2b9f31514be158548b20f2d4921b88a69af5"
+    },
+    {
+      "ten": "tests/tao_mau_hd_p78.py",
+      "bytes": 6030,
+      "sha256": "00beeb6a768031b5d0dc1ae6df516c9f15e0641d4965bc5a52412e4d47a26a8d"
+    },
+    {
+      "ten": "tests/test_dl_4.py",
+      "bytes": 25456,
+      "sha256": "b854f7bcb35180014f2502baa77ed77e9cf0113228ef907125fa59113b7a9259"
+    },
+    {
+      "ten": "tests/test_hd_p78.py",
+      "bytes": 21750,
+      "sha256": "ffade1925349c2028d83da207b75a19eb0bd620024ce920356d83d0bc7aaeeac"
+    },
+    {
+      "ten": "tests/xuat_bang_chung_hd_p78.py",
+      "bytes": 2071,
+      "sha256": "f829b09ece34c29c26840c3e8a7a3fe4ba4a075f3c7cd406786a767212529a43"
+    }
+  ]
+}

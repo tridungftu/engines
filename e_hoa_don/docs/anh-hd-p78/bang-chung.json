@@ -1,0 +1,14 @@
+[
+  {
+    "mau": "tt78-co-ma-DEMO",
+    "so_trang": 1,
+    "nguon": "CoreGia",
+    "render": "PDFium 1.5x"
+  },
+  {
+    "mau": "tt78-ngoai-te-DEMO",
+    "so_trang": 1,
+    "nguon": "CoreGia",
+    "render": "PDFium 1.5x"
+  }
+]

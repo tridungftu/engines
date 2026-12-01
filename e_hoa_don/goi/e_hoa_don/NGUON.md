@@ -293,3 +293,66 @@ Tính sau mọi thay đổi gói bằng hashlib stdlib; không tự băm NGUON.m
 | `e_hoa_don/zip.py` | 9114 | `0d9abdf12d0a5767ab2f46b445f4baeda8e7e6e0ca264f971eec11ca6aa99567` | `5b60d342be6f9e109c75df7b266e779a0aa389c0937288f7e7ed77e992685e52` |
 | `engine.json` | 8890 | `8d87015156f8c4f86891ac31bf843b7ec375b0b683be7708e327dad3f0b8d1cb` | `2fc48790757992d047240a8ba7f4dcb1ce4f519aa42ed860d6c0a072da118fd6` |
 | `requirements.lock` | 195 | `ec4b721a01e650ad2fd7392b999078279c50788b71803a8d4ba672af0594b137` | `ab043bbb337b669c302791d26eb214ca9e5812e304c169e356bc3e3d5eb5e13a` |
+
+## HD-P78 — nguồn định dạng TT78, 01/12/2026
+
+Engine 1.2.0. Chỉ sử dụng tài liệu công bố, không đọc hóa đơn thật. Không thêm thư viện vào gói chạy; `requirements.lock` giữ nguyên SDK 2.2.0. Hai tài liệu tải về nằm ngoài gói tại `e_hoa_don/docs/nguon-hd-p78/`.
+
+| Tài liệu tải ngày 2026-12-01 (Asia/Saigon) | URL công bố/tải | Bytes thực | SHA-256 bytes thực |
+|---|---|---:|---|
+| `phu-luc-qd-1233-2026.docx` — QĐ 1233/QĐ-CT ngày 27/08/2026 và phụ lục | https://cdn.thuvienphapluat.vn/uploads/mst/images/MinhThu/29-8-2026/phu-luc-qd-1233.docx | 2085715 | `159c48885a6aa44c182d15119e01cfaef1db3ffa50a8f02d94332c8130a74b46` |
+| `quyet-dinh-1271-2025.pdf` — bản tham chiếu lịch sử, đã bị thay thế | https://cdn.thuvienphapluat.vn/phap-luat/2022-2/NTMH/30052025/Quyet%20%C4%91inh-1271.pdf | 3791666 | `5ec63391f5e1f75ab9de6245e9a0762a224d2075089823555bfc1b8752f7daef` |
+
+Liên kết dẫn tới DOCX QĐ 1233: https://thuvienphapluat.vn/ma-so-thue/phap-luat-thue/danh-muc-ly-do-dieu-chinh-thay-the-hoa-don-theo-quyet-dinh-1233qdct-nam-2026-233304.html (liên kết “TẢI VỀ”). Đã mở và đối chiếu trực tiếp nội dung/Điều 2, bảng cấu trúc trong DOCX; không dùng nội dung bình luận của bài viết làm đặc tả.
+
+Chuỗi văn bản đối chiếu ngày 01/12/2026 (đọc trực tuyến, không khai SHA-256 cho trang chưa tải được bytes gốc):
+
+- QĐ 1450/QĐ-TCT ngày 07/10/2021: https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Quyet-dinh-1450-QD-TCT-2021-thanh-phan-chua-du-lieu-nghiep-vu-hoa-don-dien-tu-490526.aspx
+- QĐ 1510/QĐ-TCT ngày 21/09/2022 sửa QĐ 1450: https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Quyet-dinh-1510-QD-TCT-2022-sua-doi-Quyet-dinh-1450-QD-TCT-hoa-don-dien-tu-530232.aspx
+- QĐ 1306/QĐ-CT ngày 13/06/2025, Điều 2 thay QĐ 1450, 1510 và 1271: https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Quyet-dinh-1306-QD-CT-2025-thanh-phan-chua-du-lieu-nghiep-vu-hoa-don-chung-tu-dien-tu-664897.aspx
+- Bản hiện hành tìm thấy là QĐ 1233/QĐ-CT ngày 27/08/2026: https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Quyet-dinh-1233-QD-CT-2026-thanh-phan-chua-du-lieu-nghiep-vu-hoa-don-chung-tu-dien-tu-722644.aspx. Điều 2 thay QĐ 1306, tiếp nhận song song 2.1.0/2.1.1 đến hết 31/12/2026, chuẩn DSig/XAdES chuyển tiếp đến hết 09/04/2027. Các trường/path chung được đối chiếu với bản DOCX đã tải. Không suy chứng nhận thuế/pháp lý từ việc đọc XML.
+
+Tìm XSD ngày 01/12/2026: truy cập https://hoadondientu.gdt.gov.vn/ không thành công (timeout), tìm trên hai domain `gdt.gov.vn`, `hoadondientu.gdt.gov.vn` không tìm được URL XSD công bố tải được. Trang HTML QĐ 1233 và endpoint DOC2HTM trả HTTP 403 khi tải trực tiếp, nhưng liên kết DOCX CDN công bố tải được như bảng trên. **Chưa kiểm hợp lệ bằng XSD**; không dùng XSD tự viết hoặc nguồn nhà cung cấp để báo đạt giả. XSD không được đóng trong gói.
+
+Mã thực hiện giữ parser ElementTree/DTO/Decimal/raw_ref hiện có; bổ sung dispatch TT78 và ánh xạ tường minh trong `hoa_don_xml.py`. Mảng field hiện có mang tên/địa chỉ/tỷ giá/chiết khấu/tiền bằng chữ/CQT/QR; không thêm key JSON hoặc `truong_ra`. Lượt sửa HD-P78 trả ba pattern tiền `bao_cao_zip.schema.json` về bản cũ: lần nới trước chỉ phục vụ giữ chuỗi mẫu DEMO trong trường tiền, chưa có căn cứ công bố xác nhận số 0 đầu. Phụ lục DOCX QĐ 1233 đã ghim, mục “Quy định về biểu diễn dữ liệu” → “Định dạng dữ liệu”, quy định độ dài/phần thập phân, không xác nhận cách viết số 0 thừa ở phần nguyên; chưa kiểm XSD. Theo phương án dự phòng mục 3 lệnh sửa, parser đọc nguồn có số 0 đầu và cảnh báo `TT78_NUMBER_NONCANONICAL`; trường tiền dùng Decimal chuẩn để khớp contract cũ, JSON chi tiết/occurrence/exact_text và XLSX giữ chuỗi nguồn. `bang_ke.py` kiểm bằng Decimal exact cho profile TT78 để phân biệt giá trị số với chính tả nguồn; DEMO cũ giữ so chuỗi. Không thư viện XML/PDF/XLSX runtime mới, không mạng runtime.
+
+Bộ DEMO tự dựng: `e_hoa_don/tests/demo/hd-p78/` và script `tests/tao_mau_hd_p78.py` (không import parser); oracle literal `tests/test_hd_p78.py`; băm fixture ở `bam-mau.json`. Hai bản sao byte trong `demo/tt78-co-ma-DEMO.xml`, `demo/tt78-ngoai-te-DEMO.xml`. Baseline hồi quy `hoi-quy-demo-cu.json` chốt từ 1.1.1 trước sửa; chỉ chuẩn hóa metadata version engine khi so JSON báo cáo, giữ nguyên bytes DTO/PDF và mọi byte dữ liệu khác.
+
+Sau lượt sửa số 0 đầu ngày 01/12/2026: chỉ mẫu TT78 có mã giữ số 0 đầu như ca biên, không coi là mẫu phát hành hợp chuẩn; bảy mẫu khác dùng số chuẩn, giữ scale. PDF bỏ số 0 thừa ở phần nguyên trước khi nhóm ba, giữ dấu âm và mọi chữ số thập phân; hai cặp PDF/PNG HD-P78 đã xuất lại và xem trực tiếp bằng PDFium. Ba PDF DEMO cũ khớp baseline; hai cặp PDF/PNG tại `docs/anh-dl-4/` giữ nguyên byte so với HEAD. Kiểm cuối: pytest 793 passed in 168.47s, 0 skipped; SDK 8/8; kiểm độc lập ĐẠT. Đã kiểm bằng Core giả (CoreGia). Bảng băm/kiểm kê dưới đây sinh sau cùng, gồm cả bằng chứng DL-4 không đổi.
+
+Công cụ kiểm ngoài gói: CPython 3.13.14, SDK 2.2.0 cài offline từ wheel có SHA-256 `0294ec69148313784e233913d60d402efdede4c14a44ff2fe424344839534984` (khớp SHA256SUMS.txt). Venv `.venv` dùng system-site-packages cho pytest/PDFium đã có sẵn trên máy vì pip tải dependency kiểm thử bị reset kết nối. Chỉ test/render sử dụng pytest/PDFium; kiểm độc lập vẫn chạy tiến trình `-I -B -S` không site-packages, chỉ SDK/stdlib. Phiên bản công cụ được ghi trong `docs/anh-hd-p78/kiem_ke.json`; không thay requirements.lock. Chưa chạy interpreter Linux trong phiên này.
+
+Kiểm kê HD-P78 được tính sau mọi thay đổi gói ở cuối tệp này; kiểm kê gồm NGUON và PDF/PNG/tài liệu tham chiếu nằm ngoài gói tại `e_hoa_don/docs/anh-hd-p78/kiem_ke.json`, sinh sau cùng, không tự băm chính nó. Không tạo SQL hoặc sql/kiem_ke.json vì engine không có migration/ngăn.
+
+## Kiểm kê cuối HD-P78 — 1.2.0, 01/12/2026
+
+Tính sau mọi thay đổi gói; không tự băm NGUON.md. Cột LF chỉ chuẩn hóa CRLF của tệp văn bản. Không có bytecode/symlink/dependency mới trong gói. Kiểm kê ngoài gói có băm NGUON và bằng chứng PDF/PNG ở docs/anh-hd-p78/kiem_ke.json. Đã kiểm bằng Core giả (CoreGia).
+
+| Tệp trong gói | Bytes | SHA-256 bytes thực | SHA-256 chuẩn LF |
+|---|---:|---|---|
+| `CHANGELOG.md` | 29498 | `fb5f6f2931397244a7b97c1ed840dddbd3fe0a44b9d345f4ec82f6feb66bd17b` | `3dba50e6d3da4ca3cc387ebf6d156a91390cf6485dff432bf9f7aafaf05f7611` |
+| `contract/bao_cao_xml.schema.json` | 14127 | `66c615f95550dad54fd84a89aa153b91fa1a39a5ae89091173ed281ebc817d4b` | `480c43d9ad9226922e28da3d94c56056df70d7318146fd812dbd0dede8368d12` |
+| `contract/bao_cao_zip.schema.json` | 24772 | `fb320d2310fb3651e8fe8c487c4e83a4f464df53d7736cc3de943bb3f8aa8443` | `fb320d2310fb3651e8fe8c487c4e83a4f464df53d7736cc3de943bb3f8aa8443` |
+| `contract/cau_hinh_may.schema.json` | 330 | `6556c8f200d7a082af390590b95ba2a1b1ec536cf971e1a654b618f5bf9461af` | `195eb425011f09b51bd0890689156f0fa4b07660ebd6dc01f54769176abea2b4` |
+| `demo/goi-hon-hop-DEMO.zip` | 3028 | `91106609ac23affecdb2be9592f7a708a0b816700c5370eb234bbc913a5cedc8` | `91106609ac23affecdb2be9592f7a708a0b816700c5370eb234bbc913a5cedc8` |
+| `demo/hoa-don-DEMO.xml` | 798 | `06fe9986063ee65483c7d91880b948a1ab65856d05767508face98695c8d07fe` | `06fe9986063ee65483c7d91880b948a1ab65856d05767508face98695c8d07fe` |
+| `demo/hoa-don-le-DEMO.xml` | 847 | `6ef712c06b870cfa7cd478a463ba1349689ca283bcf79f2a1fd8f64bfba6225b` | `6ef712c06b870cfa7cd478a463ba1349689ca283bcf79f2a1fd8f64bfba6225b` |
+| `demo/hoa-don-thieu-DEMO.xml` | 732 | `fb45b967fcc1fe6fb7f0896a3235889a3a9623a997694460443e8ee3bafe516a` | `fb45b967fcc1fe6fb7f0896a3235889a3a9623a997694460443e8ee3bafe516a` |
+| `demo/tt78-co-ma-DEMO.xml` | 2398 | `45bf836910a7041c380f493b75695e5594cbf26e1f2ec2ae12adc201d3fdbe80` | `45bf836910a7041c380f493b75695e5594cbf26e1f2ec2ae12adc201d3fdbe80` |
+| `demo/tt78-ngoai-te-DEMO.xml` | 2368 | `d8958642ce69ed3272b40803ccbed06a910975431c7b0f4c9d07466cde886fa9` | `d8958642ce69ed3272b40803ccbed06a910975431c7b0f4c9d07466cde886fa9` |
+| `e_hoa_don/__init__.py` | 115 | `0d6690cfbd8aaa612c35ae14c07609bc21570eb9a722743106f9f995b0b3b502` | `afd1fcc61f8d36b19711f7145dcf80a21a87fff2e2e4b71b007105511361e60d` |
+| `e_hoa_don/bang_ke.py` | 16881 | `e9069301348289bc1bc60662dc89b462ca39b9cc283211861562d06a170470bf` | `41ea87b28751e0c416ce4398a7a41175c47684ea03b81a0d419f2d145601dcdb` |
+| `e_hoa_don/cau_hinh_may.py` | 2803 | `b775322033ac37ce72034000ad6b641c166ab03c66aa46513491f47c9ce7b9b6` | `f069cb040bad8c04ebc7e45d85146d9cd04c149d78c19cef47470729aed78cc3` |
+| `e_hoa_don/chay.py` | 4561 | `26da592df61e9066585a849093d623ed81afb1ed09ff8bad3ec0d7b230605ad5` | `06fbf60cde49c6079dc8dffc3fc8a4459558c5018b4314fbc2560975e8a2b764` |
+| `e_hoa_don/doc.py` | 9102 | `5c1f396649e283a0935384dc32355d40c6f5a2103dc336c56e288aad6eacd65b` | `8ecc67fc0bf1798af4173cd3c617a705dc861d9b560f99ded15ba50773183cd1` |
+| `e_hoa_don/dung_pdf.py` | 8104 | `48a8d77e878007f2bccd2079448fbead3d7ef0a1c02b4bd4f3379a5f4097ee60` | `992e21e68490d9270f8bf2adeeea534289fcd1831bc5f08357befc972b39fae0` |
+| `e_hoa_don/hoa_don_xml.py` | 88018 | `6d7074979649981c78232131399d9b967bbac95fb85629f963da2e71d23f86b6` | `0527c8c0e7f12a681c70d0ba0d0b6c7bde72f98e960c43a6f7115fe51ab80d39` |
+| `e_hoa_don/pdf_toi_thieu.py` | 18502 | `8b08bb816a95e330586224026fdfc3f6f9ecefdeff832b45ff4a577373358db9` | `c6d2131e4fa312f3b8bcb82f2cfced8293bd62b56ee39488aa081bb59e4884bd` |
+| `e_hoa_don/phong/NotoSans-Bold.ttf` | 575740 | `c976e4b1b99edc88775377fcc21692ca4bfa46b6d6ca6522bfda505b28ff9d6a` | `c976e4b1b99edc88775377fcc21692ca4bfa46b6d6ca6522bfda505b28ff9d6a` |
+| `e_hoa_don/phong/NotoSans-Regular.ttf` | 569208 | `b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5` | `b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5` |
+| `e_hoa_don/phong/OFL.txt` | 4471 | `3c05a56499a20ee045a6d36834b6a9e1108f359eede10d7c1613bc4524d01eef` | `0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb` |
+| `e_hoa_don/xlsx_toi_thieu.py` | 5982 | `06e185c00dc5762a4393a7223d47e234d6af39a3424dcf43263ae60933fbc304` | `ad6a6c8e89d73e5e994c4f21066c7ee76640b261eaf253dc82a69cf1337fa46d` |
+| `e_hoa_don/zip.py` | 9114 | `0d9abdf12d0a5767ab2f46b445f4baeda8e7e6e0ca264f971eec11ca6aa99567` | `5b60d342be6f9e109c75df7b266e779a0aa389c0937288f7e7ed77e992685e52` |
+| `engine.json` | 9009 | `7e1abfcc2dd80fbac572261fef4bb4eaf02422df4db0f716c6ab942c9301b7c6` | `7e1abfcc2dd80fbac572261fef4bb4eaf02422df4db0f716c6ab942c9301b7c6` |
+| `README.md` | 25445 | `40d219a31a63ada0a6a33d8975679739fa1cdc1b80b6800ff6912470ac87c84f` | `dfccfb42c4e2f9225167e4b92764e96542c65632baa1387d944f1405661b2a66` |
+| `requirements.lock` | 195 | `ec4b721a01e650ad2fd7392b999078279c50788b71803a8d4ba672af0594b137` | `ab043bbb337b669c302791d26eb214ca9e5812e304c169e356bc3e3d5eb5e13a` |

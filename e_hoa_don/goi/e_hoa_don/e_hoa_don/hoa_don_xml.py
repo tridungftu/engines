@@ -36,6 +36,10 @@ from kho_tri_thuc_sdk.primitives import DataError, canonical_json, date_iso, sha
 
 # ---------------------------------------------------------------------------------------------------------------- profile / hằng số
 PROFILE_REF = "DEMO_M2_XML_QD1271_FIELDS_V1"
+PROFILE_TT78 = "TCT_TT78_HDON_V1"
+# Bản đặc tả công bố tải ngoài gói; xem NGUON.md và docs/HD-P78-PROFILE.md.
+TT78_DOCUMENT_SHA256 = "159c48885a6aa44c182d15119e01cfaef1db3ffa50a8f02d94332c8130a74b46"
+_PBAN_TT78 = {"2.0.0", "2.0.1", "2.1.0", "2.1.1"}
 PROFILE_DOCUMENT_SHA256 = "37d57c38138e7b76f916cb20ef72d92306967d1cce572820b15b135246c32fcf"
 IDENTITY_PROFILE_REF = "DEMO_M2_ID_DIGITS_V1"
 CONTENT_CONTRACT = "M2_XML_CONTENT_V1"
@@ -876,6 +880,222 @@ def _identity_text(fv: FieldValue | None) -> str | None:
     return s if s.isascii() and all(0x20 <= ord(c) < 0x7F for c in s) else None
 
 
+def _la_tt78(root):
+    """Nhận theo version nghiệp vụ trên đúng path; DEMO luôn giữ đường cũ."""
+    for dl in _children(root, "DLHDon") if root.tag == "HDon" else []:
+        for tt in _children(dl, "TTChung"):
+            versions = _children(tt, "PBan")
+            if any(v.text in _PBAN_TT78 for v in versions):
+                return True
+            if not versions and _children(tt, "THDon"):
+                return True
+    return False
+
+
+def _doc_tt78(raw, root, ctx, ref, artifact_name, ban_xem):
+    """Cùng cây XML/gate bytes và DTO v1; chỉ đọc path công bố, không kiểm ký.
+
+    Mảng field hiện có mang các scalar bổ sung, không thêm key đầu ra/schema.
+    Không cấp identity/content digest DEMO cho nội dung TT78.
+    """
+    g, issues = _Ghi(_prefix(ref)), []
+
+    def bao(code, path, message):
+        issues.append(InvoiceIssue(code, message, f"{g.prefix}#{path}", "WARNING"))
+
+    def ket_qua(shape, header=(), lines=(), money=InvoiceMoney(), relations=InvoiceRelations()):
+        return InvoiceReadResult(
+            raw, ref, artifact_name, shape, None, PROFILE_TT78, TT78_DOCUMENT_SHA256, None,
+            tuple(header), _ABSENT, tuple(lines), None, None, None, tuple(issues),
+            ("CONTEXT_ABSENT" if ctx is None else "TT78_CONTEXT_NOT_APPLIED", "IDENTITY_UNRESOLVED"),
+            money=money, relations=relations)
+
+    # Cấu trúc chính phải duy nhất, kể cả khi một bản trùng không có field.
+    dl = _children(root, "DLHDon")
+    tt = [c for p in dl for c in _children(p, "TTChung")]
+    nd = [c for p in dl for c in _children(p, "NDHDon")]
+    if any(len(x) != 1 for x in (dl, tt, nd)):
+        shape = "UNSUPPORTED_PATH" if any(not x for x in (dl, tt, nd)) else "STRUCTURE_DUPLICATE"
+        bao(shape, _PATH_DLHDON, "Cần một khối dữ liệu và thông tin chung, nội dung duy nhất.")
+        return ket_qua(shape)
+    ds = _children(nd[0], "DSHHDVu")
+    if len(ds) > 1:
+        bao("STRUCTURE_DUPLICATE", _PATH_NDHDON + "/DSHHDVu", "Khối dòng hàng bị lặp; chưa đọc hóa đơn.")
+        return ket_qua("STRUCTURE_DUPLICATE")
+
+    header_tags = HEADER_TAGS + ("THDon", "TGia", "HTTToan", "MSTTCGP")
+    line_tags = LINE_TAGS + ("TLCKhau", "STCKhau")
+    money_tags = MONEY_TAGS + ("TgTTTBChu", "TTCKTMai", "TgPhi", "TgTGTKhac")
+    relation_tags = RELATION_TAGS + ("MSTCLQuan", "LDDCTThe", "GChu", "SBKCLQuan", "NBKCLQuan")
+    allowed = {
+        "HDon": {"DLHDon", "MCCQT", "DLQRCode"},
+        "DLHDon": {"TTChung", "NDHDon"},
+        "TTChung": set(header_tags) | {"TTHDLQuan"},
+        "NDHDon": {"NBan", "NMua", "DSHHDVu", "TToan"},
+        "NBan": {"Ten", "MST", "DChi"}, "NMua": {"Ten", "MST", "DChi"},
+        "DSHHDVu": {"HHDVu"}, "HHDVu": set(line_tags),
+        "TToan": set(money_tags) | {"THTTLTSuat"},
+        "THTTLTSuat": {"LTSuat"}, "LTSuat": set(TAX_TAGS),
+        "TTHDLQuan": set(relation_tags),
+    }
+    ignored = {"TT78_SIGNATURE_IGNORED": 0, "TT78_EXTENSION_IGNORED": 0, "TT78_UNKNOWN_IGNORED": 0}
+    attributes = 0
+    # Iterative walk: khối mở rộng sâu không gây RecursionError; không diễn giải
+    # tên/text/thuộc tính của subtree bị bỏ qua, chỉ đếm phần tử (kể cả gốc).
+    stack = [(root, "HDon", "/HDon")]
+    while stack:
+        el, tag, path = stack.pop()
+        attributes += len(el.attrib) - int(tag == "DLHDon" and "Id" in el.attrib)
+        if tag in allowed and el.text and el.text.strip():
+            bao("UNSUPPORTED_TEXT", path, "Có văn bản ngoài các trường dữ liệu; hãy kiểm tra nguồn.")
+        counts = {}
+        for c in el:
+            code = ("TT78_SIGNATURE_IGNORED" if c.tag == "DSCKS" and tag == "HDon" else
+                    "TT78_EXTENSION_IGNORED" if c.tag in {"TTKhac", "TTin"} else
+                    "TT78_UNKNOWN_IGNORED" if c.tag not in allowed.get(tag, set()) else None)
+            if code:
+                ignored[code] += sum(1 for _ in c.iter())
+                continue
+            counts[c.tag] = counts.get(c.tag, 0) + 1
+            loc = path + "/" + c.tag + f"[{counts[c.tag]}]"
+            if c.tail and c.tail.strip():
+                bao("UNSUPPORTED_TEXT", path, "Có văn bản ngoài các trường dữ liệu; hãy kiểm tra nguồn.")
+            stack.append((c, c.tag, loc))
+    for code, count in ignored.items():
+        if count:
+            bao(code, "/HDon", f"Đã bỏ qua {count} phần tử trong khối không đọc; số đếm gồm cả gốc khối.")
+    if attributes:
+        bao("TT78_ATTRIBUTE_IGNORED", "/HDon", f"Đã bỏ qua {attributes} thuộc tính không đọc.")
+    bao("TT78_SIGNATURE_UNCHECKED", "/HDon", "Chưa kiểm chữ ký số; không xác thực chữ ký số.")
+
+    def field(parents, tag, name, path):
+        f = _field(parents, tag, name, path)
+        if len(f.occurrences) > 1:
+            bao("FIELD_DUPLICATE", path, "Trường xuất hiện nhiều lần; giữ từng occurrence, không chọn một bản.")
+        if f.mixed_content:
+            bao("FIELD_MIXED_CONTENT", path, "Trường có phần tử con; không ghép nội dung.")
+        return f
+
+    def text(f):
+        v = f.duy_nhat
+        return v.lexeme if v is not None and v.state == "TEXT" else None
+
+    def number(f, required=False):
+        fact, codes = _so(f, "MONEY", False, required)
+        for code in codes:
+            bao(code, f.locator, "Số nguồn thiếu, sai hoặc mơ hồ; không suy thành số không.")
+        # exact_value là Decimal, exact_text giữ cả số 0 đầu và dấu âm của zero.
+        if fact.exact_value is not None:
+            fact = DecimalFact("EXACT", fact.exact_value, text(f), fact.lexical_digits, fact.scale)
+            if re.match(r"-?0[0-9]", fact.exact_text):
+                bao("TT78_NUMBER_NONCANONICAL", f.locator,
+                    "Số nguồn có số 0 thừa ở đầu; trường tiền dùng dạng chuẩn, chi tiết giữ chuỗi nguồn.")
+        return fact
+
+    header = [field(tt, t, t, _PATH_TTCHUNG + "/" + t) for t in header_tags]
+    for side in ("NBan", "NMua"):
+        parents = _children(nd[0], side)
+        if len(parents) > 1:
+            bao("STRUCTURE_DUPLICATE", _PATH_NDHDON + "/" + side, "Khối bên bán hoặc bên mua bị lặp; không chọn một bản.")
+        for tag in ("MST", "Ten", "DChi"):
+            key = side + "/" + tag
+            header.append(field(parents, tag, key, _PATH_NDHDON + "/" + key))
+    for tag in ("MCCQT", "DLQRCode"):
+        header.append(field([root], tag, tag, "/HDon/" + tag))
+    hd = {f.name: f for f in header}
+    for tag in HEADER_FIELDS:
+        v = hd[tag].duy_nhat
+        if v is not None and v.state != "TEXT":
+            bao("TT78_HEADER_INCOMPLETE", hd[tag].locator, "Thiếu trường đầu hóa đơn; hãy kiểm tra nguồn.")
+    day = text(hd["NLap"])
+    if day is not None:
+        try:
+            date_iso(day)
+        except DataError:
+            bao("DATE_INVALID", hd["NLap"].locator, "Ngày lập phải là ngày ISO hợp lệ.")
+    number(hd["TGia"])
+
+    lines, stts = [], set()
+    for i, el in enumerate(_children(ds[0], "HHDVu") if ds else [], 1):
+        loc = f"{_PATH_LINE}[{i}]"
+        begin = len(issues)
+        fs = tuple(field([el], t, t, loc + "/" + t) for t in line_tags)
+        fd = {f.name: f for f in fs}
+        stt = text(fd["STT"])
+        if stt is not None and stt in stts:
+            bao("STT_DUPLICATE", loc, "STT trùng; vẫn giữ từng dòng theo thứ tự nguồn.")
+        stts.add(stt)
+        nature = _NATURE.get(text(fd["TChat"]), "UNKNOWN")
+        if nature == "UNKNOWN":
+            bao("NATURE_UNKNOWN", loc, "Tính chất dòng thiếu hoặc chưa được hỗ trợ.")
+        qty, price, amount = (number(fd[t]) for t in ("SLuong", "DGia", "ThTien"))
+        number(fd["TLCKhau"]); number(fd["STCKhau"])
+        lines.append(InvoiceLine(i, loc, fs, nature, qty, price, amount, None, None, None, None, None,
+                                 tuple(issues[begin:])))
+    if not ds:
+        bao("LINES_SECTION_ABSENT", _PATH_NDHDON, "Thiếu khối dòng hàng; hãy kiểm tra nguồn.")
+
+    begin, path = len(issues), _PATH_NDHDON + "/TToan"
+    sections = _children(nd[0], "TToan")
+    if len(sections) != 1:
+        bao("MONEY_SECTION_AMBIGUOUS" if sections else "MONEY_SECTION_ABSENT", path, "Cần một khối thanh toán duy nhất.")
+    fs = tuple(field(sections, t, t, path + "/" + t) for t in money_tags)
+    fd = {f.name: f for f in fs}
+    net, tax, total = (number(fd[t], True) for t in MONEY_TAGS[:3])
+    non = number(fd["TGTKCThue"])
+    currency = text(hd["DVTTe"])
+    if currency is not None and not re.fullmatch(r"[A-Z]{3}", currency):
+        bao("MONEY_CURRENCY_INVALID", hd["DVTTe"].locator, "Mã tiền tệ không hợp lệ; không tự chọn VND.")
+        currency = None
+    groups = [c for p in sections for c in _children(p, "THTTLTSuat")]
+    if len(groups) > 1:
+        bao("MONEY_TAX_GROUP_AMBIGUOUS", path, "Bảng tổng hợp thuế suất bị lặp; giữ từng dòng nguồn.")
+    components = []
+    for i, el in enumerate([c for p in groups for c in _children(p, "LTSuat")], 1):
+        loc = path + f"/THTTLTSuat/LTSuat[{i}]"
+        fields = tuple(field([el], t, t, loc + "/" + t) for t in TAX_TAGS)
+        components.append(InvoiceTaxComponent(loc, fields, text(fields[0]), number(fields[1]), number(fields[2])))
+    comparisons = []
+    _check_money_total([c.net_amount for c in components], net, "Tổng tiền theo thuế suất", path, g, comparisons)
+    _check_money_total([c.tax_amount for c in components], tax, "Tổng thuế theo thuế suất", path, g, comparisons)
+    # Phí/giảm trừ chưa được diễn giải: không kết luận lệch tổng theo công thức thiếu.
+    if all(fd[t].occurrences[0].state == "ABSENT" for t in ("TgPhi", "TgTGTKhac")):
+        _check_money_total([net, tax], total, "Tổng thanh toán", path, g, comparisons)
+    issues.extend(InvoiceIssue(i.code, i.message, i.locator, "WARNING") for i in comparisons)
+    if non.state == "ABSENT":
+        kct = [c.net_amount for c in components if c.rate == "KCT"]
+        if len(kct) == 1:
+            non = kct[0]
+    money_issues = tuple(issues[begin:])
+    money = InvoiceMoney("HOLD" if money_issues else "EXACT", fs, currency, net, tax, non, total,
+                         tuple(components), money_issues, tuple(dict.fromkeys(i.code for i in money_issues)))
+
+    begin, items = len(issues), []
+    for i, el in enumerate(_children(tt[0], "TTHDLQuan"), 1):
+        start, loc = len(issues), _PATH_TTCHUNG + f"/TTHDLQuan[{i}]"
+        fs = tuple(field([el], t, t, loc + "/" + t) for t in relation_tags)
+        vals = {f.name: text(f) for f in fs}
+        kind = {"1": "THAY_THE", "2": "DIEU_CHINH", "3": "THAY_THE_NHIEU", "4": "DIEU_CHINH_NHIEU",
+                "5": "CHIET_KHAU_THUONG_MAI"}.get(vals["TCHDon"])
+        if kind is None:
+            bao("RELATION_TYPE_UNSUPPORTED", loc, "Quan hệ nguồn chưa được hỗ trợ; giữ các trường nguồn.")
+        day = vals["NLHDCLQuan"]
+        if day is not None:
+            try:
+                date_iso(day)
+            except DataError:
+                bao("RELATION_DATE_INVALID", loc, "Ngày hóa đơn liên quan không hợp lệ.")
+                day = None
+        items.append(InvoiceRelation("HOLD" if len(issues) > start else "EXACT", loc, fs, kind,
+                     vals["KHMSHDCLQuan"], vals["KHHDCLQuan"], vals["SHDCLQuan"], day, tuple(issues[start:])))
+    relation_issues = tuple(issues[begin:])
+    relations = InvoiceRelations("HOLD" if relation_issues else "EXACT" if items else "ABSENT", tuple(items),
+                                 relation_issues, tuple(dict.fromkeys(i.code for i in relation_issues)))
+    if ban_xem is not None:
+        _lay_truong_ban_xem(root, tt[0], nd[0], ban_xem)
+    return ket_qua("SUPPORTED_SUBSET", header, lines, money, relations)
+
+
 def _doc(raw: bytes, ctx: InvoiceReadContext | None, ref: XmlRawRef, artifact_name: str | None,
          *, ban_xem: dict | None = None) -> InvoiceReadResult:
     g = _Ghi(_prefix(ref))
@@ -957,6 +1177,14 @@ def _doc(raw: bytes, ctx: InvoiceReadContext | None, ref: XmlRawRef, artifact_na
     except (ET.ParseError, ValueError, LookupError):
         issues.append(g.issue("XML_MALFORMED", "/")); ld("XML_MALFORMED")
         return ket_qua("XML_MALFORMED")
+    if _la_tt78(root):
+        return _doc_tt78(raw, root, ctx, ref, artifact_name, ban_xem)
+    if root.tag == "HDon" and any(
+        v.text not in (None, "", "DEMO") for dl in _children(root, "DLHDon")
+        for tt in _children(dl, "TTChung") for v in _children(tt, "PBan")
+    ):
+        issues.append(g.issue("UNSUPPORTED_PATH", _PATH_TTCHUNG + "/PBan")); ld("STRUCTURE_UNSUPPORTED")
+        return ket_qua("UNSUPPORTED_PATH")
     if any(isinstance(el.tag, str) and el.tag.startswith("{") for el in root.iter()):
         issues.append(g.issue("UNSUPPORTED_NAMESPACE", "/")); ld("STRUCTURE_UNSUPPORTED")
         return ket_qua("UNSUPPORTED_NAMESPACE")

@@ -2,6 +2,12 @@
 
 Nguồn mã XML/ZIP/XLSX nội bộ trong repo. DL-4 bổ sung mã ghi PDF tự viết và phông Noto Sans từ nguồn chính thức có giấy phép riêng bên dưới; không tự gán giấy phép cho mã nội bộ. HD-7 tham chiếu tĩnh nguồn Node theo quyền CD-096 A1 chỉ nội bộ, xem mục HD-7; không nạp Node/portal hoặc suy thành quyền phân phối bên ngoài. Runtime hiện hành chỉ stdlib và SDK 2.2.0; không thêm dependency ngoài SDK. Các bảng cũ giữ mốc lịch sử.
 
+## 1.1.1 — DL-4B, hiển thị số/ngày Việt Nam, 01/12/2026
+
+Chỉ bổ sung định dạng chuỗi trong `pdf_toi_thieu.py` theo DL-Q24 (Anh Dũng, 01/12/2026): ngữ pháp số thập phân như bộ đọc hiện hành, nhóm ba chữ số nguyên, đổi dấu thập phân, giữ mọi chữ số/số 0/dấu âm; ngày kiểm ISO bằng datetime/date stdlib rồi trình bày như bảng kê. Không có helper ngày sẵn để dùng chung; không sửa `bang_ke.py` hoặc bộ đọc. Chuỗi sai giữ nguyên, thuế suất và các mã giữ nguyên. Không có nguồn/dependency/phông mới.
+
+Phiên bản gói và metadata nguồn nâng 1.1.1; dữ liệu nghiệp vụ/XML/JSON/bảng kê giữ nguyên. Thêm DEMO PDF từ `demo/hoa-don-le-DEMO.xml` đã có; không sửa XML DEMO. PDF/PNG nguyên và tiền lẻ ngoài gói tại `e_hoa_don/docs/anh-dl-4/` được dựng/render lại bằng PDFium 5.13.0. Bảng kiểm kê DL-4B cuối tài liệu được tính sau cùng, không tự băm NGUON; gói không có SQL/ngăn nên không có `sql/kiem_ke.json`. Lead sinh lại danh mục engine theo phân công, lát này không sửa `_chung/**`. Đã kiểm bằng Core giả (CoreGia), chưa kiểm Core thật hoặc interpreter Linux.
+
 ## 1.1.0 — DL-4, nguồn PDF và phông, 30/11/2026
 
 `dung_pdf.py` và `pdf_toi_thieu.py` tự viết theo phiếu DL-4 và tinh thần bộ ghi OOXML `xlsx_toi_thieu.py` hiện có, không chép bộ đọc XML mới hoặc mã nhà cung cấp. Nhánh bổ sung trong `hoa_don_xml.py` dùng chính cây và `_field` của bộ đọc, không đổi DTO/hợp đồng/thuật toán cũ. Căn cứ kỹ thuật: [PDF Reference 1.7 của Adobe](https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/pdfreference1.7old.pdf), [OpenType cmap định dạng 4/12](https://learn.microsoft.com/en-us/typography/opentype/spec/cmap), [OpenType hmtx](https://learn.microsoft.com/en-us/typography/opentype/spec/hmtx). Không dùng thư viện dựng PDF, phông Windows hoặc nguồn dữ liệu thật.
@@ -255,4 +261,35 @@ Tính sau cùng bằng hashlib, không tự băm NGUON.md; không có kiem_ke SQ
 | `e_hoa_don/zip.py` | 9114 | `0d9abdf12d0a5767ab2f46b445f4baeda8e7e6e0ca264f971eec11ca6aa99567` | `5b60d342be6f9e109c75df7b266e779a0aa389c0937288f7e7ed77e992685e52` |
 | `engine.json` | 8603 | `b651078f18e54484a0c4cd3808ee90ca80a869efd54cdaa1ff6853ec1cae49fe` | `03184d9a9524f66f83afbb1fe72a17da2d7b140f5cdee27af3def6623b886ada` |
 | `README.md` | 20991 | `4749dd1e3ad0d98e3ecb4f3ec9dc1d3e32303208cb253a0c0b8fd6e64a087fff` | `f9b485fda203df4d656fa9319c6632c98a2d76ecca25eeb5dcfcc38a5669d585` |
+| `requirements.lock` | 195 | `ec4b721a01e650ad2fd7392b999078279c50788b71803a8d4ba672af0594b137` | `ab043bbb337b669c302791d26eb214ca9e5812e304c169e356bc3e3d5eb5e13a` |
+
+## Kiểm kê cuối DL-4B — 1.1.1, 01/12/2026
+
+Tính sau mọi thay đổi gói bằng hashlib stdlib; không tự băm NGUON.md. Giữ các bảng trước làm lịch sử. TTF/ZIP dùng bytes gốc cho cả hai cột; tệp văn bản chỉ chuẩn hóa CRLF → LF ở cột LF. Gói không có SQL/ngăn hoặc công cụ sinh kiem_ke riêng, không tạo sql/kiem_ke.json. Kết quả ba lệnh kiểm và bằng chứng PDF/PNG ghi tại e_hoa_don/docs/VIEC.md (DL-4B); đã kiểm bằng Core giả (CoreGia).
+
+| Tệp trong gói | Bytes | SHA-256 bytes thực | SHA-256 chuẩn LF |
+|---|---:|---|---|
+| `CHANGELOG.md` | 26071 | `93dffd04972afb109581be77f5917bf2abca022130a493935ca18b1fa0dce6b9` | `b8b7ca3088fa688f330c51b4d465e13b9faba2914c40db163105a09910b782f1` |
+| `README.md` | 21390 | `132c9b4a3e62be3bc6a6d2909d2dfecc178ef2f54ec59729edfa673da4f0d3c2` | `62b7fad0edfef5d231683d34aa45e445c3d54b125ed1e1ee56689bbb553b146f` |
+| `contract/bao_cao_xml.schema.json` | 14127 | `66c615f95550dad54fd84a89aa153b91fa1a39a5ae89091173ed281ebc817d4b` | `480c43d9ad9226922e28da3d94c56056df70d7318146fd812dbd0dede8368d12` |
+| `contract/bao_cao_zip.schema.json` | 25950 | `3585b86eb1f8d9210d54d42042fc73b4cfa36c39ccbf4e8bfaf21a391d78f27b` | `fb320d2310fb3651e8fe8c487c4e83a4f464df53d7736cc3de943bb3f8aa8443` |
+| `contract/cau_hinh_may.schema.json` | 330 | `6556c8f200d7a082af390590b95ba2a1b1ec536cf971e1a654b618f5bf9461af` | `195eb425011f09b51bd0890689156f0fa4b07660ebd6dc01f54769176abea2b4` |
+| `demo/goi-hon-hop-DEMO.zip` | 3028 | `91106609ac23affecdb2be9592f7a708a0b816700c5370eb234bbc913a5cedc8` | `91106609ac23affecdb2be9592f7a708a0b816700c5370eb234bbc913a5cedc8` |
+| `demo/hoa-don-DEMO.xml` | 798 | `06fe9986063ee65483c7d91880b948a1ab65856d05767508face98695c8d07fe` | `06fe9986063ee65483c7d91880b948a1ab65856d05767508face98695c8d07fe` |
+| `demo/hoa-don-le-DEMO.xml` | 847 | `6ef712c06b870cfa7cd478a463ba1349689ca283bcf79f2a1fd8f64bfba6225b` | `6ef712c06b870cfa7cd478a463ba1349689ca283bcf79f2a1fd8f64bfba6225b` |
+| `demo/hoa-don-thieu-DEMO.xml` | 732 | `fb45b967fcc1fe6fb7f0896a3235889a3a9623a997694460443e8ee3bafe516a` | `fb45b967fcc1fe6fb7f0896a3235889a3a9623a997694460443e8ee3bafe516a` |
+| `e_hoa_don/__init__.py` | 114 | `dab652021bc77b6e68dbff5f910b2e853e68744b22cf40915e9ca914bf189830` | `e894c85459bb33045098e4132f04f67619e376251cc20fc9dbb1a7826b154a22` |
+| `e_hoa_don/bang_ke.py` | 16628 | `22644020e02dc97153ba60bbbf21da4908628ab71d7e1cc6d8ce264894b0d827` | `9893619ff051f77a7235073ce8ffc165958c3b0dfaf3626fa087ba602632d342` |
+| `e_hoa_don/cau_hinh_may.py` | 2803 | `b775322033ac37ce72034000ad6b641c166ab03c66aa46513491f47c9ce7b9b6` | `f069cb040bad8c04ebc7e45d85146d9cd04c149d78c19cef47470729aed78cc3` |
+| `e_hoa_don/chay.py` | 4561 | `26da592df61e9066585a849093d623ed81afb1ed09ff8bad3ec0d7b230605ad5` | `06fbf60cde49c6079dc8dffc3fc8a4459558c5018b4314fbc2560975e8a2b764` |
+| `e_hoa_don/doc.py` | 8400 | `4114d0d293438572f5293a69395d6a53a5300aacf4a2c94f3530e999b5fbcd89` | `bee080710b417a81f5b0d88a9d41474dcf2fe44635f55b8dd028b7c58714da93` |
+| `e_hoa_don/dung_pdf.py` | 8104 | `48a8d77e878007f2bccd2079448fbead3d7ef0a1c02b4bd4f3379a5f4097ee60` | `992e21e68490d9270f8bf2adeeea534289fcd1831bc5f08357befc972b39fae0` |
+| `e_hoa_don/hoa_don_xml.py` | 75061 | `bd0d47867c564d82f9029548cf5a261907fb9d7f20c838c7be42fdc8eacffd96` | `58fc460f991d51445057a6d4d7d0d8482f10d3fc1cc7682b40a1a9bac9de7db4` |
+| `e_hoa_don/pdf_toi_thieu.py` | 18313 | `8532bc92504b81a33b321dc4be42340ea2415b24d6f546400eaa3293c2686b92` | `ef1682a1e878f67e27df000f0998870678a3e50b96c80c25a31252e97da1b48d` |
+| `e_hoa_don/phong/NotoSans-Bold.ttf` | 575740 | `c976e4b1b99edc88775377fcc21692ca4bfa46b6d6ca6522bfda505b28ff9d6a` | `c976e4b1b99edc88775377fcc21692ca4bfa46b6d6ca6522bfda505b28ff9d6a` |
+| `e_hoa_don/phong/NotoSans-Regular.ttf` | 569208 | `b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5` | `b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5` |
+| `e_hoa_don/phong/OFL.txt` | 4471 | `3c05a56499a20ee045a6d36834b6a9e1108f359eede10d7c1613bc4524d01eef` | `0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb` |
+| `e_hoa_don/xlsx_toi_thieu.py` | 5982 | `06e185c00dc5762a4393a7223d47e234d6af39a3424dcf43263ae60933fbc304` | `ad6a6c8e89d73e5e994c4f21066c7ee76640b261eaf253dc82a69cf1337fa46d` |
+| `e_hoa_don/zip.py` | 9114 | `0d9abdf12d0a5767ab2f46b445f4baeda8e7e6e0ca264f971eec11ca6aa99567` | `5b60d342be6f9e109c75df7b266e779a0aa389c0937288f7e7ed77e992685e52` |
+| `engine.json` | 8890 | `8d87015156f8c4f86891ac31bf843b7ec375b0b683be7708e327dad3f0b8d1cb` | `2fc48790757992d047240a8ba7f4dcb1ce4f519aa42ed860d6c0a072da118fd6` |
 | `requirements.lock` | 195 | `ec4b721a01e650ad2fd7392b999078279c50788b71803a8d4ba672af0594b137` | `ab043bbb337b669c302791d26eb214ca9e5812e304c169e356bc3e3d5eb5e13a` |

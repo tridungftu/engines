@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from datetime import date, datetime
 from functools import lru_cache
 from pathlib import Path
+import re
 import struct
 import zlib
 
@@ -25,6 +27,27 @@ def vuot_tran():
 
 def _so(value):
     return f"{value:.4f}".rstrip("0").rstrip(".") or "0"
+
+
+def _so_viet(chu):
+    """Chỉ đổi dấu trình bày số thập phân nguồn, giữ mọi chữ số và dấu âm."""
+    if not re.fullmatch(r"-?[0-9]+(?:\.[0-9]+)?", chu):
+        return chu
+    dau = "-" if chu.startswith("-") else ""
+    nguyen, cham, le = chu[len(dau):].partition(".")
+    nhom = [nguyen[max(0, i - 3):i] for i in range(len(nguyen), 0, -3)]
+    return dau + ".".join(reversed(nhom)) + ("," + le if cham else "")
+
+
+def _ngay_viet(chu):
+    """Ngày ISO có thể kèm giờ; chuỗi sai giữ nguyên, không phụ thuộc locale."""
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}(?:[Tt ].+)?", chu):
+        return chu
+    try:
+        ngay = date.fromisoformat(chu) if len(chu) == 10 else datetime.fromisoformat(chu)
+    except ValueError:
+        return chu
+    return f"{ngay.day:02d}/{ngay.month:02d}/{ngay.year:04d}"
 
 
 def doc_cmap(data):
@@ -106,7 +129,7 @@ class PhongTrueType:
     def ngan_dong(self, chu, co, rong):
         if len(chu) > KY_TU_O_TOI_DA:
             vuot_tran()
-        # Chỉ ngắt trình bày; không strip, đổi Unicode hoặc đổi chuỗi số nguồn.
+        # Chỉ ngắt trình bày; không strip hoặc đổi chữ số đã định dạng.
         dong, dau, chieu, cach = [], 0, 0, None
         for i, c in enumerate(chu):
             if c == "\n":
@@ -343,7 +366,7 @@ class BanXem:
 
 
 def tao_pdf(result, bo_sung, *, kiem_huy=lambda: None):
-    """Chỉ trình bày lexeme DTO; không Decimal/float/tính lại số tiền nguồn."""
+    """Định dạng lexeme tại lớp trình bày; không sửa DTO hoặc tính lại số tiền."""
     def text(field):
         value = None if field is None else field.duy_nhat
         return value.lexeme if value is not None and value.state == "TEXT" else ""
@@ -363,11 +386,11 @@ def tao_pdf(result, bo_sung, *, kiem_huy=lambda: None):
 
     def tien(key):
         chu = "" if "MONEY_SECTION_AMBIGUOUS" in result.money.reasons else text(money.get(key))
-        return chu + (" " + dau("DVTTe") if chu and dau("DVTTe") else "")
+        return _so_viet(chu) + (" " + dau("DVTTe") if chu and dau("DVTTe") else "")
 
     ve = BanXem(kiem_huy)
     ve.van_ban(f"Mẫu số: {dau('KHMSHDon')}    Ký hiệu: {dau('KHHDon')}")
-    ve.van_ban(f"Số hóa đơn: {dau('SHDon')}    Ngày lập: {dau('NLap')}", dam=1)
+    ve.van_ban(f"Số hóa đơn: {dau('SHDon')}    Ngày lập: {_ngay_viet(dau('NLap'))}", dam=1)
     for ben, label in (("NBan", "BÊN BÁN"), ("NMua", "BÊN MUA")):
         ve.y += 7
         ve.van_ban(label, dam=1)
@@ -375,7 +398,8 @@ def tao_pdf(result, bo_sung, *, kiem_huy=lambda: None):
         ve.van_ban("MST: " + dau(f"{ben}/MST"))
         ve.van_ban("Địa chỉ: " + text(bo_sung.get(f"{ben}/DChi")))
     ve.bang([
-        [text({f.name: f for f in dong.fields}.get(tag))
+        [(_so_viet if tag in {"SLuong", "DGia", "ThTien"} else str)(
+            text({f.name: f for f in dong.fields}.get(tag)))
          for tag in ("STT", "THHDVu", "DVTinh", "SLuong", "DGia", "ThTien", "TSuat")]
         for dong in result.lines
     ])

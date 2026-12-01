@@ -3,7 +3,7 @@
   "loai": "engine",
   "ma": "e_hoa_don",
   "ten": "Đọc XML hóa đơn",
-  "phien_ban": "1.1.0",
+  "phien_ban": "1.1.1",
   "tuong_thich": {
     "core": ">=2.0.0 <3.0.0",
     "api": "v1",
@@ -357,6 +357,15 @@
       "dau_vao": {
         "loai": "tep",
         "tep_demo": "demo/hoa-don-DEMO.xml"
+      },
+      "tham_so": {}
+    },
+    {
+      "nang_luc": "hoa_don.dung_pdf@1",
+      "ten": "DEMO PDF tiền lẻ sáu chữ số, ngày Việt Nam — không có giá trị pháp lý",
+      "dau_vao": {
+        "loai": "tep",
+        "tep_demo": "demo/hoa-don-le-DEMO.xml"
       },
       "tham_so": {}
     }

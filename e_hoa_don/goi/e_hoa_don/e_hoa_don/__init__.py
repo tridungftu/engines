@@ -1,3 +1,3 @@
-"""Đọc XML hóa đơn theo SDK 2.0; chỉ kiểm kỹ thuật trong profile DEMO."""
+"""Đọc XML hóa đơn qua SDK: profile DEMO và TT78; chưa kiểm chữ ký số."""
 
-__version__ = "1.1.1"
+__version__ = "1.2.0"

@@ -1,0 +1,289 @@
+[
+  {
+    "ma": "hoa_don.doc_xml@2",
+    "ten": "Đọc XML hóa đơn",
+    "nhan": [
+      "tep"
+    ],
+    "tra": "truong",
+    "truong_ra": [
+      {
+        "ma": "mau_so",
+        "ten": "Mẫu số",
+        "kieu": "van_ban"
+      },
+      {
+        "ma": "ky_hieu",
+        "ten": "Ký hiệu",
+        "kieu": "van_ban"
+      },
+      {
+        "ma": "so_hoa_don",
+        "ten": "Số hóa đơn",
+        "kieu": "van_ban"
+      },
+      {
+        "ma": "ngay_lap",
+        "ten": "Ngày lập",
+        "kieu": "ngay"
+      },
+      {
+        "ma": "ma_so_thue_ban",
+        "ten": "Mã số thuế bên bán",
+        "kieu": "van_ban"
+      },
+      {
+        "ma": "ma_so_thue_mua",
+        "ten": "Mã số thuế bên mua",
+        "kieu": "van_ban"
+      },
+      {
+        "ma": "don_vi_tien",
+        "ten": "Đơn vị tiền",
+        "kieu": "van_ban"
+      },
+      {
+        "ma": "tien_truoc_thue",
+        "ten": "Tiền trước thuế",
+        "kieu": "so_tien"
+      },
+      {
+        "ma": "tien_thue",
+        "ten": "Tiền thuế",
+        "kieu": "so_tien"
+      },
+      {
+        "ma": "tong_thanh_toan",
+        "ten": "Tổng thanh toán",
+        "kieu": "so_tien"
+      },
+      {
+        "ma": "so_dong",
+        "ten": "Số dòng nguồn",
+        "kieu": "so"
+      },
+      {
+        "ma": "can_kiem_tra",
+        "ten": "Cần kiểm tra",
+        "kieu": "co_khong"
+      },
+      {
+        "ma": "canh_bao",
+        "ten": "Cảnh báo",
+        "kieu": "van_ban"
+      },
+      {
+        "ma": "tep_xml",
+        "ten": "Tệp XML nguồn",
+        "kieu": "tep"
+      },
+      {
+        "ma": "chi_tiet_nguon",
+        "ten": "Chi tiết nguồn",
+        "kieu": "tep"
+      },
+      {
+        "ma": "nguon_doc",
+        "ten": "Nguồn đọc",
+        "kieu": "van_ban"
+      },
+      {
+        "ma": "phien_ban_engine",
+        "ten": "Phiên bản engine",
+        "kieu": "van_ban"
+      },
+      {
+        "ma": "bam_dau_vao",
+        "ten": "Băm đầu vào",
+        "kieu": "van_ban"
+      }
+    ],
+    "gioi_han": {
+      "tep_toi_da_mib": 16,
+      "mime": [
+        "application/xml",
+        "text/xml"
+      ],
+      "thoi_han_giay": 600
+    },
+    "huy_duoc": true,
+    "tham_so": []
+  },
+  {
+    "ma": "hoa_don.doc_zip@1",
+    "ten": "Đọc gói ZIP hóa đơn",
+    "nhan": [
+      "tep"
+    ],
+    "tra": "truong",
+    "truong_ra": [
+      {
+        "ma": "tep_zip",
+        "ten": "Tệp ZIP nguồn",
+        "kieu": "tep"
+      },
+      {
+        "ma": "chi_tiet_nguon",
+        "ten": "Báo cáo kiểm kê",
+        "kieu": "tep"
+      },
+      {
+        "ma": "so_tep",
+        "ten": "Số tệp",
+        "kieu": "so"
+      },
+      {
+        "ma": "so_doc_duoc",
+        "ten": "Số tệp đọc được",
+        "kieu": "so"
+      },
+      {
+        "ma": "so_loi",
+        "ten": "Số tệp lỗi",
+        "kieu": "so"
+      },
+      {
+        "ma": "so_khong_ho_tro",
+        "ten": "Số tệp chưa hỗ trợ",
+        "kieu": "so"
+      },
+      {
+        "ma": "so_trung_noi_dung",
+        "ten": "Số tệp trùng nội dung",
+        "kieu": "so"
+      },
+      {
+        "ma": "da_doc_het",
+        "ten": "Đã đọc hết tệp trong gói",
+        "kieu": "co_khong"
+      },
+      {
+        "ma": "can_kiem_tra",
+        "ten": "Cần kiểm tra",
+        "kieu": "co_khong"
+      },
+      {
+        "ma": "canh_bao",
+        "ten": "Cảnh báo",
+        "kieu": "van_ban"
+      },
+      {
+        "ma": "bam_dau_vao",
+        "ten": "Băm đầu vào",
+        "kieu": "van_ban"
+      },
+      {
+        "ma": "nguon_doc",
+        "ten": "Nguồn đọc",
+        "kieu": "van_ban"
+      },
+      {
+        "ma": "phien_ban_engine",
+        "ten": "Phiên bản engine",
+        "kieu": "van_ban"
+      }
+    ],
+    "gioi_han": {
+      "tep_toi_da_mib": 20,
+      "mime": [
+        "application/zip",
+        "application/x-zip-compressed"
+      ],
+      "thoi_han_giay": 600
+    },
+    "huy_duoc": true,
+    "tham_so": []
+  },
+  {
+    "ma": "hoa_don.bang_ke_xlsx@1",
+    "ten": "Lập bảng kê hóa đơn XLSX",
+    "nhan": [
+      "truong"
+    ],
+    "tra": "truong",
+    "truong_ra": [
+      {
+        "ma": "bang_ke",
+        "ten": "Bảng kê",
+        "kieu": "tep"
+      },
+      {
+        "ma": "chi_tiet_nguon",
+        "ten": "Chi tiết nguồn",
+        "kieu": "tep"
+      },
+      {
+        "ma": "so_hoa_don",
+        "ten": "Số hóa đơn",
+        "kieu": "so"
+      },
+      {
+        "ma": "so_loi",
+        "ten": "Số lỗi",
+        "kieu": "so"
+      },
+      {
+        "ma": "so_khong_ho_tro",
+        "ten": "Số tệp chưa hỗ trợ",
+        "kieu": "so"
+      },
+      {
+        "ma": "so_trung_noi_dung",
+        "ten": "Số tệp trùng nội dung",
+        "kieu": "so"
+      },
+      {
+        "ma": "da_doc_het",
+        "ten": "Đã đọc hết",
+        "kieu": "co_khong"
+      },
+      {
+        "ma": "can_kiem_tra",
+        "ten": "Cần kiểm tra",
+        "kieu": "co_khong"
+      },
+      {
+        "ma": "canh_bao",
+        "ten": "Cảnh báo",
+        "kieu": "van_ban"
+      },
+      {
+        "ma": "bam_dau_vao",
+        "ten": "Băm JSON đầu vào",
+        "kieu": "van_ban"
+      },
+      {
+        "ma": "phien_ban_engine",
+        "ten": "Phiên bản engine",
+        "kieu": "van_ban"
+      }
+    ],
+    "gioi_han": {
+      "tep_toi_da_mib": 20,
+      "mime": [],
+      "thoi_han_giay": 600
+    },
+    "huy_duoc": true,
+    "tham_so": []
+  },
+  {
+    "ma": "hoa_don.dung_pdf@1",
+    "ten": "Dựng bản xem PDF từ XML hóa đơn",
+    "nhan": [
+      "tep"
+    ],
+    "tra": "tep",
+    "gioi_han": {
+      "tep_toi_da_mib": 20,
+      "mime": [
+        "application/xml",
+        "text/xml",
+        "application/zip",
+        "application/x-zip-compressed"
+      ],
+      "thoi_han_giay": 600
+    },
+    "huy_duoc": true,
+    "tham_so": []
+  }
+]

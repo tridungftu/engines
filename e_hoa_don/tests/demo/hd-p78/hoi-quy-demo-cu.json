@@ -1,0 +1,21 @@
+{
+  "goi-hon-hop-DEMO.zip": {
+    "dto": "87d6ab6ec3536c6409bde940e3000a1b2c45fb6a0279c45a1b58ea2290ef7f5f",
+    "bao_cao": "37ab14612b8fb7eee4b578e7b6ab35328baf5e71ceab7d10ef859fdec74b233d"
+  },
+  "hoa-don-DEMO.xml": {
+    "dto": "0cf861f80466035625fd1bf0f5405d23f524a4605d4eb4492af5504a2eeb3999",
+    "bao_cao": "e490fb7f67b79ab25d09bb1f13ded4463321b6da7120984d2089fa9492971c38",
+    "pdf": "a12201ac572384ea6271a02fed53a64cc609c5879796d45dc1d117c9942a546a"
+  },
+  "hoa-don-le-DEMO.xml": {
+    "dto": "fbf92dc05aca9100dea76a82050689ed5b99f45b88dc164d36b84c0802a0c95c",
+    "bao_cao": "8e68967043bdbd2fd482a4471d91c6160c4af42b2342e3ed51722bed108fee0f",
+    "pdf": "687f5ecefbe716b5296c1b161387976fc4ebc9862f26bee75d849344d4eace17"
+  },
+  "hoa-don-thieu-DEMO.xml": {
+    "dto": "c12220c2c12f7ce9358cb30ba1e8b0f90b58ca121c16dd13a0f5d99819b8b53a",
+    "bao_cao": "db20cfede0d483cf2882d3239cdffcd26b4d90000a0434a0925b918c2e294bb6",
+    "pdf": "414d2353a9b051373b0825640aa2f0ef2798020b3460cabc3333ec070c58a0d2"
+  }
+}

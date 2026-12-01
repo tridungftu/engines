@@ -31,6 +31,12 @@ _CANH_BAO_CHIEU = {
     "IDENTITY_UNRESOLVED": "Chưa xác định được định danh hóa đơn.",
     "HD_MONEY_HOLD": "Thông tin tiền nguồn còn cần kiểm tra.",
     "HD_RELATIONS_HOLD": "Quan hệ hóa đơn nguồn còn cần kiểm tra.",
+    "TT78_SIGNATURE_UNCHECKED": "Chưa kiểm chữ ký số; không xác thực chữ ký số.",
+    "TT78_SIGNATURE_IGNORED": "Đã bỏ qua khối chữ ký số; xem số phần tử trong chi tiết.",
+    "TT78_EXTENSION_IGNORED": "Đã bỏ qua thông tin mở rộng; xem số phần tử trong chi tiết.",
+    "TT78_UNKNOWN_IGNORED": "Đã bỏ qua phần tử chưa hỗ trợ; xem số phần tử trong chi tiết.",
+    "TT78_ATTRIBUTE_IGNORED": "Đã bỏ qua thuộc tính chưa hỗ trợ; xem số đếm trong chi tiết.",
+    "TT78_NUMBER_NONCANONICAL": "Số nguồn có số 0 thừa ở đầu; trường tiền dùng dạng chuẩn, chi tiết giữ chuỗi nguồn.",
 }
 
 

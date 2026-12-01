@@ -47,7 +47,7 @@ def test_demo_du_truong_va_chi_tiet_nguon(xml_demo):
     for ma, so in (("tien_truoc_thue", "1000000"), ("tien_thue", "100000"), ("tong_thanh_toan", "1100000")):
         assert t[ma] == {"so": so, "tien_te": "VND"}
     assert t["so_dong"] == 1 and t["can_kiem_tra"] is True
-    assert t["nguon_doc"] == "xml_strict" and t["phien_ban_engine"] == "e_hoa_don 1.1.1"
+    assert t["nguon_doc"] == "xml_strict" and t["phien_ban_engine"] == "e_hoa_don 1.2.0"
     assert t["tep_xml"] == tep  # tep-1 không phải UUID, không cấp hay upload XML mới.
     assert t["chi_tiet_nguon"]["tep_id"] != tep["tep_id"]
     assert t["chi_tiet_nguon"]["ten"] == "hoa-don-chi-tiet.json"
@@ -221,16 +221,18 @@ def test_loi_parser_khong_doi_thuat_toan():
     thuc = (GOI / "e_hoa_don/hoa_don_xml.py").read_text(encoding="utf-8")
     # HD-5 được đổi đúng cổng ZIP và thêm hai hằng số/hai import bảo vệ ZIP.
     # DL-4 chỉ thêm nhánh lấy trường bản xem trên cây đã đọc. Sau bỏ đúng
-    # nhánh opt-in và hai helper mới, DTO/thuật toán đọc cũ phải nguyên AST.
+    # nhánh opt-in và các helper mới, DTO/thuật toán đọc cũ phải nguyên AST.
     def phan_xml(source):
         tree = ast.parse(source)
         tree.body = [n for n in tree.body if not (
             isinstance(n, ast.FunctionDef) and n.name in {
                 "doc_goi_hoa_don_zip", "_lay_truong_ban_xem", "doc_ban_xem_xml",
+                "_la_tt78", "_doc_tt78",
             }
             or isinstance(n, ast.Import) and all(a.name in {"stat", "unicodedata"} for a in n.names)
             or isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id in {
                 "MAX_ZIP_TOTAL_BYTES", "MAX_ZIP_RATIO",
+                "PROFILE_TT78", "TT78_DOCUMENT_SHA256", "_PBAN_TT78",
             } for t in n.targets)
         )]
         for n in tree.body:
@@ -243,5 +245,22 @@ def test_loi_parser_khong_doi_thuat_toan():
                 assert len(branches) == 1
                 assert ast.dump(branches[0].body[0].value.func) == "Name(id='_lay_truong_ban_xem', ctx=Load())"
                 n.body.remove(branches[0])
+                # HD-P78: chỉ hai nhánh dispatch rõ ràng trước đường đọc cũ.
+                them = ast.parse('''
+if _la_tt78(root):
+    return _doc_tt78(raw, root, ctx, ref, artifact_name, ban_xem)
+if root.tag == "HDon" and any(
+    v.text not in (None, "", "DEMO") for dl in _children(root, "DLHDon")
+    for tt in _children(dl, "TTChung") for v in _children(tt, "PBan")
+):
+    issues.append(g.issue("UNSUPPORTED_PATH", _PATH_TTCHUNG + "/PBan")); ld("STRUCTURE_UNSUPPORTED")
+    return ket_qua("UNSUPPORTED_PATH")
+''').body
+                for moi in them:
+                    khop = [b for b in n.body if ast.dump(b) == ast.dump(moi)]
+                    # Bản nguồn lưu trữ chưa có hai nhánh TT78.
+                    assert len(khop) == (1 if "def _doc_tt78(" in source else 0)
+                    if khop:
+                        n.body.remove(khop[0])
         return ast.dump(tree)
     assert phan_xml(thuc) == phan_xml(mong_doi)

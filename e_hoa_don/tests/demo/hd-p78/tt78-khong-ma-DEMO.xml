@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEMO tự dựng từ đặc tả công bố; mọi tên, MST, mã CQT và chữ ký đều giả. -->
+<HDon>
+  <DLHDon Id="DEMO-HDON-456">
+    <TTChung>
+      <PBan>2.1.0</PBan><THDon>HÓA ĐƠN GIÁ TRỊ GIA TĂNG DEMO</THDon>
+      <KHMSHDon>1</KHMSHDon><KHHDon>K26TDM</KHHDon><SHDon>0000456</SHDon><NLap>2026-10-30</NLap>
+      <DVTTe>VND</DVTTe><HTTToan>Chuyển khoản DEMO</HTTToan><MSTTCGP>0100000099</MSTTCGP>
+    </TTChung>
+    <NDHDon>
+      <NBan><Ten>Công ty DEMO Ánh Dương</Ten><MST>0100000001</MST><DChi>Số 1 đường DEMO, phường DEMO, Hà Nội</DChi></NBan>
+      <NMua><Ten>Công ty DEMO Bình Minh</Ten><MST>0100000002</MST><DChi>Số 2 đường DEMO, phường DEMO, Đà Nẵng</DChi></NMua>
+      <DSHHDVu><HHDVu><TChat>1</TChat><STT>1</STT><MHHDVu>DEMO-01</MHHDVu><THHDVu>Dịch vụ tư vấn DEMO</THHDVu><DVTinh>Gói</DVTinh><SLuong>2.000000</SLuong><DGia>500000.000000</DGia><TLCKhau>0.0000</TLCKhau><STCKhau>0.000000</STCKhau><ThTien>1000000.000000</ThTien><TSuat>10%</TSuat></HHDVu></DSHHDVu>
+      <TToan>
+        <THTTLTSuat><LTSuat><TSuat>10%</TSuat><ThTien>1000000.000000</ThTien><TThue>100000.000000</TThue></LTSuat></THTTLTSuat>
+        <TgTCThue>1000000.000000</TgTCThue><TgTThue>100000.000000</TgTThue><TTCKTMai>0.000000</TTCKTMai><TgTTTBSo>1100000.000000</TgTTTBSo><TgTTTBChu>Một triệu một trăm nghìn đồng DEMO</TgTTTBChu>
+      </TToan>
+    </NDHDon>
+    <TTKhac><TTin><TTruong>Nhãn DEMO</TTruong><KDLieu>string</KDLieu><DLieu>Hoàn toàn giả DEMO</DLieu></TTin></TTKhac>
+  </DLHDon>
+</HDon>

@@ -14,7 +14,7 @@ from kho_tri_thuc_sdk.engine import LoiDuongTruyen, LoiNghiepVu
 from kho_tri_thuc_sdk.primitives import DataError
 
 from .doc import PHIEN_BAN_ENGINE, chieu_truong
-from .hoa_don_xml import FieldValue, InvoiceField, InvoiceIssue
+from .hoa_don_xml import PROFILE_TT78, FieldValue, InvoiceField, InvoiceIssue
 from .xlsx_toi_thieu import tao_xlsx, vuot_tran
 
 JSON_TOI_DA = 20 * 1024 * 1024
@@ -100,6 +100,7 @@ def _doi_tuong(pairs):
 
 def _nap_dto(d):
     """Tái dựng phần DTO cho phép chiếu sẵn có, không parse XML."""
+    giu_chuoi_nguon = d.get("source_profile_ref") == PROFILE_TT78
     def doi(v):
         if isinstance(v, list):
             values = tuple(doi(x) for x in v)
@@ -123,7 +124,9 @@ def _nap_dto(d):
             _can(exact == (isinstance(v["exact_value"], str) and isinstance(v["exact_text"], str)))
             if exact:
                 _can(_DECIMAL.fullmatch(v["exact_text"]) is not None)
-                _can(v["exact_value"] == v["exact_text"])
+                _can(_DECIMAL.fullmatch(v["exact_value"]) is not None)
+                _can(Decimal(v["exact_value"]) == Decimal(v["exact_text"]) if giu_chuoi_nguon
+                     else v["exact_value"] == v["exact_text"])
             else:
                 _can(v["exact_value"] is None and v["exact_text"] is None)
             return SimpleNamespace(**{**v, "exact_value": Decimal(v["exact_value"]) if exact else None})

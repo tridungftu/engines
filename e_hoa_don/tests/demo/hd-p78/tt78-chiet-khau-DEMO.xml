@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEMO tự dựng từ đặc tả công bố; mọi tên, MST, mã CQT và chữ ký đều giả. -->
+<HDon>
+  <DLHDon Id="DEMO-HDON-456">
+    <TTChung>
+      <PBan>2.1.0</PBan><THDon>HÓA ĐƠN GIÁ TRỊ GIA TĂNG DEMO</THDon>
+      <KHMSHDon>1</KHMSHDon><KHHDon>C26TDM</KHHDon><SHDon>0000456</SHDon><NLap>2026-10-30</NLap>
+      <DVTTe>VND</DVTTe><HTTToan>Chuyển khoản DEMO</HTTToan><MSTTCGP>0100000099</MSTTCGP>
+    </TTChung>
+    <NDHDon>
+      <NBan><Ten>Công ty DEMO Ánh Dương</Ten><MST>0100000001</MST><DChi>Số 1 đường DEMO, phường DEMO, Hà Nội</DChi></NBan>
+      <NMua><Ten>Công ty DEMO Bình Minh</Ten><MST>0100000002</MST><DChi>Số 2 đường DEMO, phường DEMO, Đà Nẵng</DChi></NMua>
+      <DSHHDVu><HHDVu><TChat>1</TChat><STT>1</STT><MHHDVu>DEMO-01</MHHDVu><THHDVu>Dịch vụ tư vấn DEMO</THHDVu><DVTinh>Gói</DVTinh><SLuong>2.000000</SLuong><DGia>500000.000000</DGia><TLCKhau>10.0000</TLCKhau><STCKhau>100000.000000</STCKhau><ThTien>900000.000000</ThTien><TSuat>10%</TSuat></HHDVu></DSHHDVu>
+      <TToan>
+        <THTTLTSuat><LTSuat><TSuat>10%</TSuat><ThTien>900000.000000</ThTien><TThue>90000.000000</TThue></LTSuat></THTTLTSuat>
+        <TgTCThue>900000.000000</TgTCThue><TgTThue>90000.000000</TgTThue><TTCKTMai>100000.000000</TTCKTMai><TgTTTBSo>990000.000000</TgTTTBSo><TgTTTBChu>Chín trăm chín mươi nghìn đồng DEMO</TgTTTBChu>
+      </TToan>
+    </NDHDon>
+    <TTKhac><TTin><TTruong>Nhãn DEMO</TTruong><KDLieu>string</KDLieu><DLieu>Hoàn toàn giả DEMO</DLieu></TTin></TTKhac>
+  </DLHDon>
+  <MCCQT>00000000000000000000000000000000DE</MCCQT>
+  <DLQRCode>DEMO-QR-KHONG-DUNG-THANH-TOAN</DLQRCode>
+  <DSCKS><NBan><ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" Id="DEMO-SIGNATURE"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI="#DEMO-HDON-456"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>REVNTw==</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>REVNTy1LSF9PTkctUEhBSS1DSFUtS1k=</ds:SignatureValue><ds:KeyInfo><ds:X509Data><ds:X509Certificate>REVNTy1DSEFUX0dJQQ==</ds:X509Certificate></ds:X509Data></ds:KeyInfo></ds:Signature></NBan></DSCKS>
+</HDon>

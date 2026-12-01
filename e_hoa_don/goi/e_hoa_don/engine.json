@@ -3,7 +3,7 @@
   "loai": "engine",
   "ma": "e_hoa_don",
   "ten": "Đọc XML hóa đơn",
-  "phien_ban": "1.1.1",
+  "phien_ban": "1.2.0",
   "tuong_thich": {
     "core": ">=2.0.0 <3.0.0",
     "api": "v1",
@@ -315,6 +315,18 @@
     "thoi_han_giay": 30
   },
   "chay_thu_demo": [
+    {
+      "nang_luc": "hoa_don.doc_xml@2",
+      "ten": "DEMO TT78 có mã CQT, chữ ký giả và thông tin mở rộng — chưa kiểm chữ ký",
+      "dau_vao": {"loai": "tep", "tep_demo": "demo/tt78-co-ma-DEMO.xml"},
+      "tham_so": {}
+    },
+    {
+      "nang_luc": "hoa_don.doc_xml@2",
+      "ten": "DEMO TT78 ngoại tệ có tỷ giá — giữ nguyên chuỗi tiền USD",
+      "dau_vao": {"loai": "tep", "tep_demo": "demo/tt78-ngoai-te-DEMO.xml"},
+      "tham_so": {}
+    },
     {
       "nang_luc": "hoa_don.doc_xml@2",
       "ten": "DEMO 0000123 — tiền nguyên",

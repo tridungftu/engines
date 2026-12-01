@@ -165,18 +165,21 @@ def test_decimal_ngoai_mien_khong_lam_tron_tinh_lai(xml_demo):
            .replace(b">1100000<", b">0009999999.99990000<"))
     _, data = dung.dung_mot_xml(raw)
     text = "\n".join(pages_pdf(data))
-    assert "0.009.999.999,99990000 VND" in text
-    assert "0.001.000.000,12345678901234567890 VND" in text
-    assert "0.001,0000000" in text
-    # Bộ đọc ngoài chứng minh tổng/tiền dài vẫn giữ chính tả, không qua float.
-    assert "0.009.999.999,99990000" in chu_bang_cong_cu(data)
+    assert "9.999.999,99990000 VND" in text
+    assert "1.000.000,12345678901234567890 VND" in text
+    assert "1,0000000" in text
+    # Bộ đọc ngoài chứng minh phần thập phân dài được giữ đủ, không qua float.
+    assert "9.999.999,99990000" in chu_bang_cong_cu(data)
 
 
 @pytest.mark.parametrize("nguon,hien", [
     ("1000000", "1.000.000"), ("1000000.123456", "1.000.000,123456"),
     ("0.5", "0,5"), ("-1000000.123456", "-1.000.000,123456"),
     ("1000.000000", "1.000,000000"), ("-0.00", "-0,00"), ("0", "0"),
-    ("0001000.0500", "0.001.000,0500"),
+    ("0001000.0500", "1.000,0500"),
+    ("0002.000000", "2,000000"), ("001000000.000000", "1.000.000,000000"),
+    ("000.5", "0,5"), ("-0012", "-12"), ("000", "0"),
+    ("-000.000000", "-0,000000"), ("-0012.00300", "-12,00300"),
     ("DEMO lạ", "DEMO lạ"), ("1.000,50", "1.000,50"), ("1.2.3", "1.2.3"),
     ("NaN", "NaN"), ("Infinity", "Infinity"), ("1e6", "1e6"),
     (" 1000 ", " 1000 "), ("1000.", "1000."), (".5", ".5"), ("", ""),
@@ -202,7 +205,7 @@ def test_dl_4b_so_viet_chi_hien_thi_pdf(xml_demo, nguon, hien, monkeypatch):
     for nhan in ("Tiền trước thuế", "Tiền thuế", "Tổng thanh toán"):
         assert f"{nhan}: {hien}" in text
     for text in (text, chu_bang_cong_cu(data)):
-        # Cột số lượng hẹp có thể ngắt dòng, mọi chữ số vẫn phải đủ, đúng thứ tự.
+        # Cột số lượng hẹp có thể ngắt dòng; chữ số sau định dạng phải đủ, đúng thứ tự.
         assert hien in text.replace("\r", "").replace("\n", "")
         for nhan in ("Tiền trước thuế", "Tiền thuế", "Tổng thanh toán"):
             # PDFium gộp các khoảng trắng liên tiếp khi trích chữ.
@@ -481,7 +484,7 @@ def test_upload_loi_khong_bao_xong_va_luong_khoi_ngan(xml_demo):
 
 def test_manifest_va_demo():
     cap = next(c for c in app.phieu["nang_luc"] if c["ma"] == NL)
-    assert app.phieu["phien_ban"] == "1.1.1"
+    assert app.phieu["phien_ban"] == "1.2.0"
     assert cap["nhan"] == ["tep"] and cap["tra"] == "tep" and cap["tham_so"] == []
     assert cap["gioi_han"] == dict(tep_toi_da_mib=20, mime=[*dung.MIME_XML, *dung.MIME_ZIP], thoi_han_giay=600)
     assert cap["huy_duoc"]

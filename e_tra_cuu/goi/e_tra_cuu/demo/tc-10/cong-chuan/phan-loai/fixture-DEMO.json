@@ -42,12 +42,12 @@
         "ly_do_chon_model": "DEMO-do-Core-dieu-phoi",
         "ma_prompt": "demo.tra_cuu",
         "phien_ban_prompt": "DEMO-1",
-        "phien_ban_engine": "e_hoi_ai 0.12.0",
-        "bam_dau_vao": "sha256:5f66341c0f8584cc8dd944a322ec9fb82973b095c32a63bdf22b3306923d6a35",
+        "phien_ban_engine": "e_hoi_ai 0.14.0",
+        "bam_dau_vao": "sha256:d7bfe5b396aff707309ae335edf79755acd6d591fa54af70b83a686211ce3b39",
         "chuyen_tiep": {
           "tra_cuu": {
-            "bam_cau_hinh": "sha256:9a61d918147c16a4c872da562fd8ea2338d9730b64e305410fb1ae06be76cee4",
-            "bam_ho_so": "sha256:8f978ee4ba093147017d04d7cc446ffd522680cd576e66a69bcfec38549276d7",
+            "bam_cau_hinh": "sha256:08a60193230f28fc0145c057a2177c0dac82e65b5757824590c1df2197084808",
+            "bam_ho_so": "sha256:76342dd204390faf5a14ce3a5f5fb5b9d1a927106311c439fb0fea4a62cf719b",
             "bam_ngu_canh_ai": "sha256:d421735aff88abc96bcfb892e7fd9296572b4fda09e21ae51fc0a92de4e037aa",
             "ho_so": {
               "kich_thuoc": 11451,
@@ -69,7 +69,7 @@
     "phien_ban": 1,
     "quy_tac_nhom": {
       "tep_id": "tep-5",
-      "bam": "sha256:d70cb7e39ec6b61d93e6868746527916f991e7707be9e1dfc5582744a909d724"
+      "bam": "sha256:4849b90aaf61612bd270ff8abafa31f61126ed1154f9e2fb71ffca712fa81213"
     },
     "phan_loai": {
       "trang_thai": "da_do",
@@ -240,8 +240,8 @@
               "mime": "application/json",
               "kich_thuoc": 11451
             },
-            "bam_ho_so": "sha256:8f978ee4ba093147017d04d7cc446ffd522680cd576e66a69bcfec38549276d7",
-            "bam_cau_hinh": "sha256:9a61d918147c16a4c872da562fd8ea2338d9730b64e305410fb1ae06be76cee4",
+            "bam_ho_so": "sha256:76342dd204390faf5a14ce3a5f5fb5b9d1a927106311c439fb0fea4a62cf719b",
+            "bam_cau_hinh": "sha256:08a60193230f28fc0145c057a2177c0dac82e65b5757824590c1df2197084808",
             "bam_ngu_canh_ai": "sha256:d421735aff88abc96bcfb892e7fd9296572b4fda09e21ae51fc0a92de4e037aa"
           }
         }
@@ -250,7 +250,7 @@
     "nguon_ai": {
       "nha_cung_cap": "local",
       "model": "DEMO-model-local",
-      "phien_ban_engine": "e_hoi_ai 0.12.0"
+      "phien_ban_engine": "e_hoi_ai 0.14.0"
     },
     "tep": {
       "tep-1": {
@@ -296,7 +296,7 @@
           "mime": "application/json",
           "kich_thuoc": 2592
         },
-        "bam": "sha256:d70cb7e39ec6b61d93e6868746527916f991e7707be9e1dfc5582744a909d724"
+        "bam": "sha256:4849b90aaf61612bd270ff8abafa31f61126ed1154f9e2fb71ffca712fa81213"
       },
       "tep-6": {
         "tep": {
@@ -314,7 +314,7 @@
           "mime": "application/json",
           "kich_thuoc": 11451
         },
-        "bam": "sha256:8f978ee4ba093147017d04d7cc446ffd522680cd576e66a69bcfec38549276d7"
+        "bam": "sha256:76342dd204390faf5a14ce3a5f5fb5b9d1a927106311c439fb0fea4a62cf719b"
       }
     },
     "nguon": {
@@ -375,7 +375,7 @@
         "mime": "application/json",
         "kich_thuoc": 2592
       },
-      "bam": "sha256:d70cb7e39ec6b61d93e6868746527916f991e7707be9e1dfc5582744a909d724",
+      "bam": "sha256:4849b90aaf61612bd270ff8abafa31f61126ed1154f9e2fb71ffca712fa81213",
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-5.json"
     },
     {
@@ -405,7 +405,7 @@
         "mime": "application/json",
         "kich_thuoc": 4788
       },
-      "bam": "sha256:e8bc92c68e860991bd826d93522f7631156b15f36a662025b5f7c9c2d77b2e71",
+      "bam": "sha256:6280ace34062ed890a1ef427b10f313340ecabb524bc593d0aa919a1278dbf22",
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-8.json"
     },
     {
@@ -425,7 +425,7 @@
         "mime": "application/json",
         "kich_thuoc": 11451
       },
-      "bam": "sha256:8f978ee4ba093147017d04d7cc446ffd522680cd576e66a69bcfec38549276d7",
+      "bam": "sha256:76342dd204390faf5a14ce3a5f5fb5b9d1a927106311c439fb0fea4a62cf719b",
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-10.json"
     },
     {
@@ -455,7 +455,7 @@
         "mime": "application/json",
         "kich_thuoc": 12545
       },
-      "bam": "sha256:7414894bbac36f48752300a6b20b5f9aefd89be999744729eb57addb39c5fa89",
+      "bam": "sha256:370b03863d97706fa4c77b7954c83850a3d4b41a2ced66c011ded39e3eef706e",
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-13.json"
     },
     {
@@ -475,7 +475,7 @@
         "mime": "application/json",
         "kich_thuoc": 2229
       },
-      "bam": "sha256:6dd7e0094fe928ac3578bc753c1548cb15466c331693209a681fff74ba303518",
+      "bam": "sha256:c54ca1b61c2464b72ebd2001c46c1fe2c4ce9fa57c07e58b3caaa778dec36b53",
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-15.json"
     }
   ],

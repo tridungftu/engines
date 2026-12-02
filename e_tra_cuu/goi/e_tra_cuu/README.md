@@ -1,4 +1,48 @@
-# Tra cứu tài liệu — SDK 2.2.0
+# Tra cứu tài liệu — 0.3.0 · SDK ≥2.7.0 (kiểm trên 2.8.0)
+
+
+## Màn quản trị trên Core — MAN
+
+Ngày 02/12/2026, bản **0.3.0** khai một màn `ui/index.js`, quyền **Admin Core**,
+gồm hai thẻ **Cấu hình** và **Trạng thái bài đo**. Điểm vào công khai
+`hienThi(root, {sdk, engine, signal, goc_tai_nguyen})` trả hàm dọn, hủy yêu cầu
+và bỏ phản hồi cũ khi đóng màn/đổi phạm vi. CSS nằm trong `ui/style.css`;
+bốn tài nguyên được khai đủ trong manifest. Không nhúng script/style vào DOM.
+
+Cấu hình giữ Cơ bản/Nâng cao, ngưỡng chỉ đọc, hướng dẫn/lỗi cạnh ô và CAS.
+Đọc `{cau_hinh, phien_ban_cau_hinh}`; bản chưa lưu có `cau_hinh:null`, phiên
+bản **0**; gửi đúng số phiên bản khi lưu, tranh chấp phải đọc lại.
+
+Trạng thái chỉ đọc `dot_kiem`. Admin nhập UUID pháp nhân do Core cấp; màn
+mở `KttCore.engine("e_tra_cuu", {phap_nhan_id, signal})`, tìm với
+`ngan.tim("dot_kiem", loc, {gioi_han:100,tiep})`, đọc chi tiết bằng **ID bản ghi**
+qua `ngan.doc`. Core kiểm quyền từng truy vấn; UI kiểm lại phạm vi dữ liệu trả
+về. Chưa có cửa danh sách pháp nhân trên sdk của màn engine nên chưa thay ô
+UUID bằng danh sách tên pháp nhân. Đây là điểm cần Core bổ sung để thuận tiện
+thao tác; không lấy quyền hoặc pháp nhân từ dữ liệu bài đo.
+
+Thao tác **`ghi_bai_do_demo`**, thời hạn 10 giây, bọc seam Python đã có:
+
+- Tạo/gửi lại: `{ma_dot, gia_tri}` → giữ `lay_hoac_tao`, không nhân số đếm.
+- Cập nhật: `{cac_dot:[{ma_dot, gia_tri, row_version}]}` → một lô CAS nguyên tử.
+- Kết quả: `{ket_qua:[{id, row_version, da_tao}]}`. Đầu vào/ra theo trần SDK.
+
+Pháp nhân ghi luôn lấy từ `tac.ngu_canh` do Core cấp; không phải ô UUID chọn
+để **đọc** trên màn. Thiếu ngữ cảnh trả `TC_THIEU_NGU_CANH`; không fallback.
+Màn không có nút ghi ngăn hoặc trình nhập báo cáo/JSON mới. Không có máy/dịch
+vụ cần kiểm kết nối; không thêm năng lực hoặc thay xử lý việc.
+Ngân sách 10 giây được kiểm trước khi trả kết quả; nếu lỗi/quá hạn sau lúc
+ghi, phải đọc lại Core trước khi thử lại, không coi lỗi là bằng chứng rollback.
+
+`KHAI-SDK-2.1.json` giữ nguyên trong `../../LUU-TRU/MAN/`. Phân loại UI:
+cả hai tệp là màn quản trị; **không có trình soạn D2/Cài đặt bước riêng** chờ
+cửa đăng ký. Snapshot DEMO cổng chuẩn được đóng lại cho 0.3.0 bằng công cụ
+sẵn có; giữ nguyên năm ca nhận, đủ 12 ví dụ và tám năng lực.
+
+Đã kiểm bằng Core giả (CoreGia), KttCore giả và Chromium headless với dữ liệu
+DEMO; ảnh rộng/hẹp ở `../../docs/anh-man/README.md`. Chưa kiểm khung Core thật,
+RLS/lưu bền/Linux/model thật. CLI chuẩn còn lỗi cấu hình/cửa nguồn đã biết;
+kết quả kiểm thực tế và phần cần Core ở `../../docs/VIEC.md`, biên bản MAN.
 
 ## UI-TC — 21/11/2026
 
@@ -14,8 +58,8 @@ cho ô JSON chung khi Core chưa nạp màn. Không thay đổi ràng buộc ho�
 việc. Theo schema thực tế có **13 trần ngân sách + 2 trần cắt đoạn**; tất cả
 đặt trong Nâng cao, không bỏ trường để khớp con số 14 trong phiếu UI.
 
-`KHAI-SDK-2.1.json` chỉ khai dự kiến hai màn/quyền; SDK 2.2.0 chưa nhận khóa
-màn trong manifest. Hai màn chỉ gọi `KttCore.engine("e_tra_cuu")`; không
+Tại UI-TC, `KHAI-SDK-2.1.json` chỉ khai dự kiến hai màn/quyền; từ MAN đã
+chuyển sang manifest và lưu bản khai cũ trong `LUU-TRU/MAN`. Không
 có thao tác kiểm máy/dịch vụ, không có API key hoặc cổng bí mật ở UI-TC.
 Đã kiểm bằng Core giả (CoreGia)/KttCore giả; chưa nạp trong Core thật.
 Ảnh và cách dựng DEMO: `../../docs/ui-tc/README.md`.
@@ -99,7 +143,7 @@ chưa kiểm** vì không có WSL/Linux. Node **30/30**, chỉ KttCore giả; ch
 trình duyệt Core thật, RLS, lưu bền, tải 20/150 người hoặc model thật.
 
 Biên bản và Cần Core hiện hành ở `e_tra_cuu/docs/TC-10-KIEM-CHUNG.md` và
-`VIEC.md`. `requirements.lock` tiếp tục chỉ SDK 2.2.0 + thư viện chuẩn;
+`VIEC.md`. Từ MAN, `requirements.lock` ghim SDK 2.8.0 + thư viện chuẩn;
 không thêm/cài thư viện mới. Phần TC-S22 dưới đây giữ để tra lịch sử.
 
 Phiên bản **0.2.0**, lát **TC-S22**, ngày **15/11/2026**. Engine chỉ tính toán;
@@ -132,12 +176,12 @@ Python ≥3.11. Tạo `.venv` mới trong worktree, cài wheel nội bộ `--no-
 --no-deps`; gói chỉ cần SDK và thư viện chuẩn Python. SHA wheel nguyên bytes:
 
 ```text
-0294ec69148313784e233913d60d402efdede4c14a44ff2fe424344839534984
+070700e4690643d48e4a1a20d9e69b9d9b201c0b35a15942c562197398149598
 ```
 
-SHA đã đối chiếu `docs/goi-gui-engine/sdk-2.2.0/SHA256SUMS.txt`.
-`requirements.lock` ghim `kho_tri_thuc_sdk==2.2.0`; manifest yêu cầu
-`>=2.2.0 <3.0.0`. Phụ thuộc test riêng ghim tại `e_tra_cuu/tests/requirements.lock`,
+SHA đã đối chiếu `docs/goi-gui-engine/sdk-2.8.0/SHA256SUMS.txt`.
+`requirements.lock` ghim `kho_tri_thuc_sdk==2.8.0`; manifest yêu cầu
+`>=2.7.0 <3.0.0`. Phụ thuộc test riêng ghim tại `e_tra_cuu/tests/requirements.lock`,
 không gửi trong gói. Phiên này cài chúng offline từ các distribution sẵn trên
 máy, không dùng `--system-site-packages`; có `jsonschema` để CoreGia kiểm cấu
 hình đầy đủ như Core, không dùng đường kiểm schema tối giản của SDK.
@@ -229,12 +273,10 @@ và băm, map `nguon`, phong bì `dau_vao` xuyên bước, danh mục/hàm/hiệ
 và profile binding/ngưỡng trả lời. Runtime thiếu cửa trả `TC_CHUA_CO_CUA_CORE`;
 không nhận cờ caller như chứng nhận Core. Test dùng adapter tệp con/quyền giả.
 
-Hai ES module ở `ui/` giữ `KttCore.engine("e_tra_cuu")`; trạng thái chỉ đọc
-`dot_kiem`, không gửi pháp nhân tự khai trong khóa/lọc, kiểm pháp nhân trả về.
-Host Core phải gắn phạm vi/quyền mỗi truy vấn. Không cấp user quyền Admin toàn
-engine. `giao_dien_quan_tri` vẫn bị bộ kiểm manifest SDK 2.2.0 từ chối; không
-đưa vào `engine.json`. Khai UI dự kiến giữ trong bản lưu trữ; chưa kiểm nạp
-màn, CAS cấu hình và phân quyền bằng KttCore/trình duyệt thật.
+Màn quản trị đã khai qua SDK ≥2.7.0 tại MAN như hướng dẫn đầu README.
+Quyền màn cố định Admin Core; nhu cầu màn bài đo cho người dùng thường vẫn
+cần cửa màn module/quyền đọc phù hợp phía Core, không mở quyền Admin cho user.
+Cửa nguồn cho xử lý việc/CLI DEMO tiếp tục C-TC-01/02/05; không tự chế route.
 
 CoreGia 2.2.0 dùng cursor dạng offset, chưa ràng buộc cursor với bộ lọc/pháp nhân;
 truy vấn vẫn lọc theo việc nên không đọc chéo pháp nhân. Test giữ kiểm cô lập,

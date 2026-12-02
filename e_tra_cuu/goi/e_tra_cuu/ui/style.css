@@ -1,0 +1,29 @@
+.ktt-tra-cuu {font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#213951;max-width:1040px;margin:auto;overflow-wrap:anywhere}
+    .ktt-tra-cuu * {box-sizing:border-box}
+    .ktt-tra-cuu .tc-the {border:1px solid #d9e2ed;border-radius:12px;background:#fff;margin:20px 0;padding:26px 30px}
+    .ktt-tra-cuu .tc-dau {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .ktt-tra-cuu h2,.ktt-tra-cuu h3 {margin:0;font-weight:600}
+    .ktt-tra-cuu h2 {font-size:24px}.ktt-tra-cuu h3,.ktt-tra-cuu summary {font-size:20px}
+    .ktt-tra-cuu .tc-nhan {padding:6px 12px;border:1px solid #d9e2ed;border-radius:6px;font-size:14px;background:#f4f7fa}
+    .ktt-tra-cuu p {margin:8px 0 20px;color:#65778b}
+    .ktt-tra-cuu .tc-canh-bao {border:1px solid #f0d49a;background:#fff8e8;color:#92600c;padding:16px 20px;border-radius:8px}
+    .ktt-tra-cuu .tc-luoi {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin-top:24px}
+    .ktt-tra-cuu label {display:block;font-weight:600}
+    .ktt-tra-cuu input {display:block;width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #cbd8e7;border-radius:7px;padding:12px 14px;margin:8px 0}
+    .ktt-tra-cuu input[readonly] {background:#f4f7fa}
+    .ktt-tra-cuu input[aria-invalid="true"] {border-color:#b42318}
+    .ktt-tra-cuu small {display:block;font-size:14px;color:#65778b;overflow-wrap:anywhere}
+    .ktt-tra-cuu .tc-loi {color:#b42318;font-size:14px;margin:6px 0 0;min-height:0}
+    .ktt-tra-cuu button {font:inherit;border:1px solid #cbd8e7;border-radius:7px;padding:11px 20px;background:#fff;color:#213951;cursor:pointer}
+    .ktt-tra-cuu button[type="submit"] {background:#213951;color:white;border-color:#213951}
+    .ktt-tra-cuu button:disabled {opacity:.55;cursor:default}
+    .ktt-tra-cuu .tc-hanh-dong {display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+    .ktt-tra-cuu :focus-visible {outline:3px solid #3879b5;outline-offset:3px}
+    .ktt-tra-cuu summary {cursor:pointer;font-weight:600}
+    .ktt-tra-cuu details h3 {font-size:18px;margin-top:28px}
+    @media(max-width:640px) {.ktt-tra-cuu .tc-luoi {grid-template-columns:1fr}.ktt-tra-cuu .tc-the {padding:20px}.ktt-tra-cuu h2 {font-size:21px}}
+
+.ktt-tra-cuu [hidden] {display:none}
+.ktt-tra-cuu .tc-cac-the {display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+.ktt-tra-cuu [role="tab"][aria-selected="true"] {background:#213951;color:#fff}
+.ktt-tra-cuu article {border:1px solid #d9e2ed;border-radius:12px;background:#fff;padding:20px;margin:20px 0}

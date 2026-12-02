@@ -50,8 +50,9 @@ export function kiemCauHinh(v) {
   return c;
 }
 
-export async function mount(goc, {KttCore = globalThis.KttCore} = {}) {
-  const cong = KttCore.engine("e_tra_cuu");
+export async function mount(goc, {sdk, KttCore = globalThis.KttCore, signal} = {}) {
+  if (signal?.aborted) return {unmount() {}};
+  const cong = sdk ?? KttCore.engine("e_tra_cuu", {signal});
   const doc = goc.ownerDocument;
   let phien = null, phanLoai = {trang_thai: "chua_do"}, daDong = false, dangLuu = false, luot = 0;
   const o = {}, loiO = {};
@@ -63,32 +64,7 @@ export async function mount(goc, {KttCore = globalThis.KttCore} = {}) {
   }
   goc.replaceChildren();
   goc.className = "ktt-tra-cuu";
-  tao("style", `
-    .ktt-tra-cuu {font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#213951;max-width:1040px;margin:auto}
-    .ktt-tra-cuu * {box-sizing:border-box}
-    .ktt-tra-cuu .tc-the {border:1px solid #d9e2ed;border-radius:12px;background:#fff;margin:20px 0;padding:26px 30px}
-    .ktt-tra-cuu .tc-dau {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-    .ktt-tra-cuu h2,.ktt-tra-cuu h3 {margin:0;font-weight:600}
-    .ktt-tra-cuu h2 {font-size:24px}.ktt-tra-cuu h3,.ktt-tra-cuu summary {font-size:20px}
-    .ktt-tra-cuu .tc-nhan {padding:6px 12px;border:1px solid #d9e2ed;border-radius:6px;font-size:14px;background:#f4f7fa}
-    .ktt-tra-cuu p {margin:8px 0 20px;color:#65778b}
-    .ktt-tra-cuu .tc-canh-bao {border:1px solid #f0d49a;background:#fff8e8;color:#92600c;padding:16px 20px;border-radius:8px}
-    .ktt-tra-cuu .tc-luoi {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin-top:24px}
-    .ktt-tra-cuu label {display:block;font-weight:600}
-    .ktt-tra-cuu input {display:block;width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #cbd8e7;border-radius:7px;padding:12px 14px;margin:8px 0}
-    .ktt-tra-cuu input[readonly] {background:#f4f7fa}
-    .ktt-tra-cuu input[aria-invalid="true"] {border-color:#b42318}
-    .ktt-tra-cuu small {display:block;font-size:14px;color:#65778b;overflow-wrap:anywhere}
-    .ktt-tra-cuu .tc-loi {color:#b42318;font-size:14px;margin:6px 0 0;min-height:0}
-    .ktt-tra-cuu button {font:inherit;border:1px solid #cbd8e7;border-radius:7px;padding:11px 20px;background:#fff;color:#213951;cursor:pointer}
-    .ktt-tra-cuu button[type="submit"] {background:#213951;color:white;border-color:#213951}
-    .ktt-tra-cuu button:disabled {opacity:.55;cursor:default}
-    .ktt-tra-cuu .tc-hanh-dong {display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
-    .ktt-tra-cuu :focus-visible {outline:3px solid #3879b5;outline-offset:3px}
-    .ktt-tra-cuu summary {cursor:pointer;font-weight:600}
-    .ktt-tra-cuu details h3 {font-size:18px;margin-top:28px}
-    @media(max-width:640px) {.ktt-tra-cuu .tc-luoi {grid-template-columns:1fr}.ktt-tra-cuu .tc-the {padding:20px}.ktt-tra-cuu h2 {font-size:21px}}
-  `);
+
   const dau = tao("header", undefined, tao("section", undefined)); dau.className = "tc-dau";
   tao("h2", "⌕ Tra cứu tài liệu", dau);
   const nhanTrangThai = tao("span", "Đang đọc", dau); nhanTrangThai.className = "tc-nhan";
@@ -182,14 +158,17 @@ export async function mount(goc, {KttCore = globalThis.KttCore} = {}) {
     return hopLe;
   }
   async function refresh() {
+    if (daDong || signal?.aborted) return false;
     const lan = ++luot;
     luu.disabled = true;
     nhanTrangThai.textContent = "Đang đọc";
     try {
       const data = await cong.cau_hinh.doc();
-      if (daDong || lan !== luot) return false;
-      const c = data == null ? null : kiemCauHinh(data.gia_tri);
-      if (data != null && (!Number.isSafeInteger(data.phien_ban_cau_hinh) || data.phien_ban_cau_hinh < 1)) loiCauHinh();
+      if (daDong || signal?.aborted || lan !== luot) return false;
+      if (!data || !Number.isSafeInteger(data.phien_ban_cau_hinh) || data.phien_ban_cau_hinh < 0) loiCauHinh();
+      const v = data.cau_hinh;
+      if (v !== null && !laObject(v)) loiCauHinh();
+      const c = data.phien_ban_cau_hinh === 0 && (v === null || !("quy_tac_nhom" in v)) ? null : kiemCauHinh(v);
       phien = data?.phien_ban_cau_hinh ?? null;
       dien(c);
       luu.disabled = false;
@@ -198,7 +177,7 @@ export async function mount(goc, {KttCore = globalThis.KttCore} = {}) {
       thongBao.textContent = c ? "Đã đọc cấu hình." : "Engine chưa được cấu hình. Chọn bộ quy tắc trong Nâng cao và lưu cấu hình.";
       return true;
     } catch {
-      if (!daDong && lan === luot) {
+      if (!daDong && !signal?.aborted && lan === luot) {
         phien = null; dien(null);
         nhanTrangThai.textContent = "Chưa đọc được";
         thongBao.textContent = "Chưa đọc được cấu hình hợp lệ hoặc chưa có quyền. Nhờ quản trị viên kiểm tra và đọc lại.";
@@ -209,7 +188,7 @@ export async function mount(goc, {KttCore = globalThis.KttCore} = {}) {
   const docLai = () => dangLuu ? Promise.resolve(false) : refresh();
   async function luuCauHinh(event) {
     event?.preventDefault();
-    if (daDong || dangLuu || luu.disabled) return;
+    if (daDong || signal?.aborted || dangLuu || luu.disabled) return;
     if (!kiemNhap()) {
       nangCao.open = true;
       Object.keys(o).find(ma => {if (loiO[ma].textContent) {o[ma].focus?.(); return true;} return false;});
@@ -236,7 +215,7 @@ export async function mount(goc, {KttCore = globalThis.KttCore} = {}) {
       await cong.cau_hinh.luu(c, phien);
       if (!daDong && await refresh()) thongBao.textContent = "Đã lưu cấu hình.";
     } catch (e) {
-      if (daDong) return;
+      if (daDong || signal?.aborted) return;
       if (e?.ma === "NGAN_XUNG_DOT" || e?.ma === "CAU_HINH_XUNG_DOT" || e?.status === 409) {
         const daDoc = await refresh();
         if (!daDong) thongBao.textContent = daDoc
@@ -249,14 +228,18 @@ export async function mount(goc, {KttCore = globalThis.KttCore} = {}) {
         thongBao.textContent = "Chưa lưu được cấu hình hoặc chưa có quyền. Đọc lại rồi thử lại.";
       }
     } finally {
-      dangLuu = false; taiLai.disabled = false;
+      dangLuu = false;
+      if (daDong || signal?.aborted) return;
+      taiLai.disabled = false;
       for (const input of Object.values(o)) input.disabled = false;
     }
   }
   form.addEventListener("submit", luuCauHinh);
   taiLai.addEventListener("click", docLai);
+  signal?.addEventListener("abort", dung, {once:true});
   await refresh();
-  return {refresh: docLai, unmount() {daDong = true; ++luot; form.removeEventListener("submit", luuCauHinh); taiLai.removeEventListener("click", docLai); for (const input of Object.values(o)) input.removeEventListener("input", kiemNhap); goc.replaceChildren();}};
+  return {refresh: docLai, unmount: dung};
+  function dung() {daDong = true; ++luot; form.removeEventListener("submit", luuCauHinh); taiLai.removeEventListener("click", docLai); for (const input of Object.values(o)) input.removeEventListener("input", kiemNhap); goc.replaceChildren(); signal?.removeEventListener("abort", dung);}
 }
 
 export default mount;

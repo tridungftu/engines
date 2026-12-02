@@ -327,4 +327,4 @@ def test_wrapper_may_sach_ascii_va_lock_khong_them_dependency():
         raw = (tests / ten).read_bytes()
         assert raw.decode("ascii") and b"kiem_may_sach.py" in raw
     lock = (GOI / "requirements.lock").read_text(encoding="utf-8")
-    assert len(lock.splitlines()) == 1 and lock.startswith("kho_tri_thuc_sdk==2.2.0 --hash=sha256:")
+    assert len(lock.splitlines()) == 1 and lock.startswith("kho_tri_thuc_sdk==2.8.0 --hash=sha256:")

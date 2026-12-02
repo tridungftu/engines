@@ -4,6 +4,7 @@ Trạng thái dùng một trong: **Chờ làm / Đang làm / Chờ Anh / Chờ C
 
 | # | Việc | Mã yêu cầu | Trạng thái | Ghi chú |
 |---|---|---|---|---|
+| MAN | Bật màn và thao tác quản trị SDK ≥2.7.0, bản 0.3.0 | Anh/lead giao 02/12/2026, 12:38; 2–4 giờ ƯỚC TÍNH | Chờ Core — 02/12/2026 | Mã MAN đã bật trong manifest: Cấu hình + Trạng thái bài đo, `ghi_bai_do_demo`; kiểm bằng SDK 2.8.0/CoreGia/KttCore giả; 4 ảnh tại `docs/anh-man/`. CLI chuẩn vẫn 0/12/mã 1 do cấu hình/cửa nguồn đã biết. Không có thành phần soạn D2 riêng. PR: **chờ lead mở**; xem biên bản MAN cuối tệp. |
 | UI-TC | Màn Cơ bản/Nâng cao, hướng dẫn schema và bỏ xưng hô | Phiếu UI §2/§4; lead giao 21/11/2026, 21:43; 3 giờ ƯỚC TÍNH | Chờ Core — 21/11/2026 | Pytest 1431 passed, UI 37/37, CoreGia 55/55, độc lập mã 0, kiểm kê 142/142; 4 ảnh tại `docs/ui-tc/`. CLI chuẩn 0/12/mã 1; chờ cửa D nạp màn và cửa cấu hình/nguồn DEMO. Xem biên bản UI-TC cuối tệp. PR: **chờ lead mở**. |
 | TC-11 | Công cụ thử DEMO ngoài runtime, báo cáo số đo thiếu và chốt cửa thật | Lead giao 15/11/2026, 19:53; sau TC-10; 4 giờ ƯỚC TÍNH | Chờ Core — 15/11/2026 | Công cụ Python + .cmd ASCII, mặc định chạy khô không mạng/ghi bền; adapter giả kiểm bốn tỷ lệ từng model và các chốt an toàn. Cửa thật còn khóa C-TC-06, không có adapter HTTP thực thi đo thật; phép đo thật **CHỜ ANH TỰ CHẠY** sau khi Core công bố đủ cửa. Kết quả kiểm xem biên bản TC-11 cuối tệp. PR: **chờ lead mở**. |
 | TC-10 | DEMO toàn tuyến, đáp án/bốn chỉ số, adapter Core, máy sạch offline | Lead giao 15/11/2026, 18:45; sau TC-3…9 và TC-S22; 4 giờ ƯỚC TÍNH | Chờ Core — 15/11/2026 | 38 ca có đáp án riêng chưa duyệt nghiệp vụ; bốn chỉ số DEMO 12/12, 12/12, 6/6, 20/20; pytest 1330 passed, 0 skipped; harness 55/55, Node 30/30; độc lập mã 0, kiểm kê 141/141 tệp. CLI chuẩn 0/12/mã 1 (5 CHUA_CAU_HINH, 7 TC_CHUA_CO_CUA_CORE); chưa đạt cổng chung. Đã kiểm bằng Core giả (CoreGia), chưa Core/RLS/Linux/model thật; không kích hoạt nhóm. PR: **chờ lead mở**. |
@@ -1624,3 +1625,120 @@ mục; không commit/push. PR: **chờ lead mở**.
 **Cần Core / Chờ Anh mới phát sinh:** cửa D nạp màn/kiểm quyền và hiển thị
 hướng dẫn schema; tiếp tục C-TC-01/02/05 cho CLI cấu hình/quyền/tệp DEMO.
 Không phát sinh câu hỏi mới chờ Anh; chi tiết ở mục Cần Core — UI-TC.
+
+## Cần Core — MAN, 02/12/2026
+
+- **Đã bật ở gói 0.3.0:** một `giao_dien_quan_tri`, quyền `admin`, hai thẻ
+  Cấu hình (`ui/cau_hinh.js`) và Trạng thái bài đo (`ui/trang_thai.js`);
+  thao tác `ghi_bai_do_demo` 10 giây. Core cần cài gói/review tài nguyên theo
+  cửa D/E SDK ≥2.7.0, kiểm quyền/CAS/asset băm trên môi trường thật. Các ghi
+  chú UI-TC “chưa có cửa D” ở trên là lịch sử trước MAN.
+- **Phân loại D2:** không có thành phần riêng soạn Cài đặt bước/bộ tham số
+  quy trình trong `ui/`; không có tệp D2 bị khai nhầm hoặc cần chuyển cửa.
+  Cả hai tệp cũ đều là màn quản trị. Ngưỡng cấu hình vẫn chỉ đọc.
+- **Danh sách chọn pháp nhân cho màn engine:** hợp đồng `hienThi` và sdk
+  engine 2.7 chỉ cấp cổng đọc ngăn với phạm vi tường minh, chưa cấp danh sách
+  tên pháp nhân/đổi phạm vi. Hiện Admin nhập UUID được Core cấp; màn tạo
+  `KttCore.engine(ma,{phap_nhan_id,signal})`, Core kiểm quyền mỗi lần.
+  Cần cửa chung cung cấp danh sách pháp nhân được phép để thay ô UUID bằng
+  danh sách tên, không tự đặt API hoặc lấy danh sách của module khác.
+- **Pháp nhân khi ghi:** `ghi_bai_do_demo` lấy duy nhất ngữ cảnh việc Core
+  đã xác thực; không lấy từ ô UUID đọc trạng thái hoặc payload. Đã kiểm
+  cô lập/thiếu phạm vi bằng CoreGia. Lead cần đối chiếu pháp nhân của việc
+  QUAN_TRI với ngăn `dot_kiem` trên Core thật; thao tác thiếu phạm vi từ chối
+  `TC_THIEU_NGU_CANH`. Không diễn giải test `pn-demo` thành xác nhận RLS thật.
+- **Người dùng thường:** màn quản trị mới chỉ dành Admin Core; màn xem bài
+  đo theo quyền nghiệp vụ cho user thường vẫn cần host/cửa module phù hợp,
+  không cấp Admin toàn engine để dùng màn.
+- **CLI chuẩn:** tiếp tục C-TC-01/02/05: 5 `CHUA_CAU_HINH`, 7
+  `TC_CHUA_CO_CUA_CORE`, 0/12, mã 1. Không bỏ ví dụ hoặc tạo cấu hình DEMO
+  trong runtime để làm xanh.
+- **Danh mục engine cho module:** phiếu MAN cấm sửa `_chung/**`, nên không
+  chạy công cụ ghi danh mục tại worktree này. Lead cần chạy
+  `python _chung/cong-cu/sinh_danh_muc_engine.py` khi tích hợp; không có
+  năng lực/chuỗi quy trình mới cần thêm GHI_CHU/CHUOI.
+
+## Biên bản MAN — 02/12/2026 — PR: chờ lead mở
+
+**Kết luận: Chưa đạt cổng nghiệm thu chung** — phần MAN hoàn tất bằng
+CoreGia/KttCore giả; CLI chuẩn còn lỗi cấu hình/cửa nguồn đã biết.
+
+**Đã làm:** nâng minor 0.2.1 → **0.3.0**, tương thích SDK >=2.7.0 <3.0.0,
+venv riêng cài SDK **2.8.0** wheel repo offline (băm khớp SHA256SUMS).
+Dependency test chép đúng lock có sẵn, không dùng system-site-packages.
+Không có `phu_thuoc_python`/wheels ngoài SDK cần đổi.
+
+Gộp hai màn quản trị qua `hienThi`, tab/bàn phím, signal hủy và bỏ phản hồi
+chậm khi đổi phạm vi/đóng màn; CSS ngoài để qua quét tĩnh. Sửa hợp đồng cấu
+hình thành `{cau_hinh,phien_ban_cau_hinh}`, bản chưa lưu null/0; CAS, hướng
+dẫn/lỗi từng ô và ngưỡng chỉ đọc giữ nguyên. Trạng thái đọc ngăn theo ID,
+trần 100 dòng, cursor và pháp nhân tường minh; màn chỉ đọc ngăn.
+
+Đăng ký `ghi_bai_do_demo` bọc seam hiện có: tạo/gửi lại không nhân số đếm,
+cập nhật lô CAS nguyên tử, chỉ metadata DEMO đã kiểm. Không lấy pháp nhân từ
+payload; lọc lỗi, kiểm ngân sách 10 giây và hướng dẫn đọc lại sau lỗi/quá hạn
+(không giả rollback hoặc tự gửi lại). Màn không thêm nút ghi ngăn/ô JSON.
+
+Chuyển nguyên bản `KHAI-SDK-2.1.json` sang `LUU-TRU/MAN/`, không xóa. Đóng lại
+bảy snapshot DEMO cho 0.3.0 bằng công cụ có sẵn, cập nhật băm liên quan và
+manifest ví dụ; giữ nguyên bộ ca/đáp án, tám năng lực và xử lý việc. Đúng
+**5 tệp mã runtime**: chay.py, index.js, cau_hinh.js, trang_thai.js, style.css.
+Cập nhật README, CHANGELOG, NGUON/bảng băm và kiểm kê sau cùng.
+
+**Kết quả kiểm cuối thực chạy:** Python 3.13.14, SDK 2.8.0 wheel nội bộ,
+SHA-256 `070700e4690643d48e4a1a20d9e69b9d9b201c0b35a15942c562197398149598`.
+
+```text
+.venv/Scripts/python -B -m kho_tri_thuc_sdk.thu e_tra_cuu/goi/e_tra_cuu
+0/12 ĐẠT; mã thoát 1.
+5 CHUA_CAU_HINH; 7 TC_CHUA_CO_CUA_CORE (lỗi Core đã biết).
+
+.venv/Scripts/python -B -m pytest e_tra_cuu/tests -q
+1451 passed in 63.83s (0:01:03)
+0 failed, 0 skipped; mã thoát 0.
+
+.venv/Scripts/python -B e_tra_cuu/tests/kiem_doc_lap.py
+[ĐẠT] Gói độc lập; không import cấm, bytecode hoặc liên kết.
+Mã thoát 0.
+
+node --test e_tra_cuu/tests/ui/*.test.js
+43 passed, 0 failed, 0 skipped; mã thoát 0.
+
+.venv/Scripts/python -B e_tra_cuu/tests/ui/chup_man.py
+[ĐẠT] 4 ảnh DEMO rộng/hẹp, hai thẻ; không lỗi trang hoặc tràn ngang.
+Mã thoát 0.
+
+.venv/Scripts/python -B e_tra_cuu/tests/kiem_may_sach.py --bao-cao e_tra_cuu/docs/anh-man/may-sach-DEMO.json
+Cài SDK offline/import độc lập: mã 0; bytecode=0; đã dọn tạm.
+CLI chuẩn giữ 0/12, mã 1; 5 CHUA_CAU_HINH, 7 TC_CHUA_CO_CUA_CORE.
+
+Kiểm kê: 143/143 khớp bytes/SHA-256, trừ chính kiểm kê.
+Năng lực/ngăn/schema so với HEAD giữ nguyên; lưu trữ nguyên bytes.
+git diff --check: mã thoát 0; chỉ sửa e_tra_cuu/.
+```
+
+Test MAN gồm 20 ca CoreGia/quét tĩnh: tạo/gửi lại, cập nhật CAS/thất bại,
+đầu vào sai, thiếu ngữ cảnh, lỗi dịch vụ giả, quá hạn bằng đồng hồ/dịch vụ
+giả và lọc lỗi. Thêm 6 ca Node qua điểm vào mới, bao gồm hai thẻ/bàn phím,
+sdk được cấp/fallback, hủy trong lúc đọc, phạm vi UUID/đổi phạm vi chậm,
+thu quyền và đọc ngăn bằng ID. 37 ca UI cũ tiếp tục xanh.
+
+Lượt pytest đầu: 1449 passed, 2 failed do fixture đóng băng còn phiên bản
+cũ sau tăng minor. Đã tái đóng băng bảy ví dụ bằng công cụ có sẵn, kiểm hai
+ca lỗi trở lại xanh rồi chạy lại **toàn bộ** như số cuối ở trên. Không bỏ,
+skip hoặc nới assertion. CLI chuẩn trở lại đúng nhóm lỗi Core cũ 5/7.
+
+
+**Đã kiểm bằng Core giả (CoreGia)** cho thao tác/nghiệp vụ, KttCore giả và
+Chromium headless cho UI. Ảnh rộng/hẹp của cả hai thẻ tại
+`docs/anh-man/README.md`; đã xem bốn ảnh, không lỗi trang hoặc tràn ngang.
+Chưa nối khung Core thật/RLS/lưu bền/Linux/model thật; không kích hoạt nhóm.
+
+**Thời gian thực tế:** bắt đầu **02/12/2026 12:38**, kết thúc **13:01
+(UTC+07:00)**, khoảng **0.38 giờ**; so với **2–4 giờ ƯỚC TÍNH** trong phiếu.
+
+**Lệch khỏi phiếu / quyết định tạm:** nhập UUID pháp nhân để dùng cửa đọc
+ngăn đã phát hành trong lúc SDK màn engine chưa có danh sách tên pháp nhân;
+đã ghi Cần Core. Không có trình soạn D2 riêng. Không sửa `_chung/**`, SDK,
+Core, engine khác; danh mục để lead sinh khi tích hợp theo giới hạn phiếu.
+Không commit/push. Không thêm câu hỏi mới chờ Anh.

@@ -1,4 +1,48 @@
-# Nguồn và phụ thuộc hiện hành — TC-10, 15/11/2026
+# Nguồn và phụ thuộc hiện hành — MAN, 02/12/2026
+
+Bản 0.3.0 dùng SDK nội bộ 2.8.0, tương thích >=2.7.0 <3.0.0.
+Wheel `docs/goi-gui-engine/sdk-2.8.0/kho_tri_thuc_sdk-2.8.0-py3-none-any.whl`
+có SHA-256 nguyên bytes
+`070700e4690643d48e4a1a20d9e69b9d9b201c0b35a15942c562197398149598`,
+khớp `SHA256SUMS.txt`; `requirements.lock` ghim wheel này. Không có
+`phu_thuoc_python`, wheels runtime ngoài SDK hoặc nguồn/model ngoài mới.
+
+Mẫu tham khảo: AI-15 trong `e_hoi_ai` (điểm vào, vòng đời màn, quét tĩnh),
+SDK 2.8.0 API-CORE-v1 §5.4 và ghi chú 2.7.0 được giao. Mã chỉ sửa trong
+engine Tra cứu: chay.py, hai màn cũ, index.js và style.css (**5 tệp mã**).
+Bộ quét bảo thủ trong test chép từ AI-15, không import engine khác.
+Bản khai cũ giữ nguyên bytes ở `e_tra_cuu/LUU-TRU/MAN/KHAI-SDK-2.1.json`.
+
+Bảy ví dụ cổng chuẩn tái đóng băng bằng `tests/dong_goi_vi_du_tc_10.py` trên
+CoreGia SDK 2.8.0 cho phiên bản 0.3.0, cập nhật tham chiếu/băm chính xác;
+không sửa dữ liệu nghiệp vụ, đáp án, năng lực hoặc tạo default runtime.
+Các kiểm dưới đây dùng Core giả (CoreGia)/KttCore giả, chỉ DEMO.
+
+Dependency test chép offline đúng `tests/requirements.lock` vào `.venv` riêng,
+không system-site-packages. Công cụ chụp ảnh dùng Playwright 1.65.2/greenlet
+3.5.6 đã cài sẵn, chép offline vào venv; Chromium headless có sẵn. Chúng chỉ
+phục vụ chụp ảnh, không đưa vào gói/runtime hoặc dependency engine. Không tải
+mạng, không thêm giấy phép nguồn ngoài.
+
+Bảng băm MAN tính trên bytes nguyên trạng; kiểm kê toàn gói `sql/kiem_ke.json`
+được cập nhật sau tài liệu, không tự kê chính nó. Các bảng lịch sử bên dưới
+chỉ áp dụng tại lát được ghi, không thay bảng MAN hiện hành.
+
+| Tệp | SHA-256 nguyên bytes — MAN |
+|---|---|
+| `e_tra_cuu/goi/e_tra_cuu/engine.json` | `33fecfba8fb05b01676cbd8ef763d6671c1f7c794efa1b7a934ad56f739b36b4` |
+| `e_tra_cuu/goi/e_tra_cuu/requirements.lock` | `7ddbc6e80c57f8331161906d13d458d563fcbd3584f19e9dc53c68414789c682` |
+| `e_tra_cuu/goi/e_tra_cuu/e_tra_cuu/chay.py` | `14bb265e090a3707a2b7b296fdcb6dca9dbda35ae53b3b8d98e6c41c6c965c64` |
+| `e_tra_cuu/goi/e_tra_cuu/ui/index.js` | `e26256944e37d7d20a086ba3a86c88d0645334287525089a6a06d6aaa672968a` |
+| `e_tra_cuu/goi/e_tra_cuu/ui/cau_hinh.js` | `0f1ed3dd79efa6d05dccf66183d2ce798e1c27dc12de74e5747db65c1b036181` |
+| `e_tra_cuu/goi/e_tra_cuu/ui/trang_thai.js` | `730a07217783aaf0da1716ff255dd9647d19d5eb53b967f778d1b37398db20d9` |
+| `e_tra_cuu/goi/e_tra_cuu/ui/style.css` | `96444e78bffeeeac938581f3fbcfb7eb5bacedccb45fe00f83d1e077a7721dc4` |
+| `e_tra_cuu/goi/e_tra_cuu/README.md` | `caf1cbe4e55828e555055774ac9f7b434c6409b47178ca02f63ed869f7d5ef08` |
+| `e_tra_cuu/goi/e_tra_cuu/CHANGELOG.md` | `94279c85a5826264fffefc6a196370917f7b6cd8d2e53d964a467a587e678b25` |
+| `e_tra_cuu/LUU-TRU/MAN/KHAI-SDK-2.1.json` | `9696edce282dd440d7237ef76056c4c5f24e51c8b7400a422dc1e47f52a11ebd` |
+| `e_tra_cuu/goi/e_tra_cuu/demo/tc-10/cong-chuan/bam-DEMO.json` | `3519c4868144f37ce1b5f0486887416e7a283aaa4c83da2a91e8f3570c469510` |
+
+## Lịch sử nguồn TC-10 — 15/11/2026
 
 TC-10 chỉ sửa DEMO/manifest, tests/công cụ kiểm và tài liệu; **0 tệp Python/JS
 runtime thay đổi**. Không sửa Core, SDK, schema chung hoặc nguồn cũ. Các bảng

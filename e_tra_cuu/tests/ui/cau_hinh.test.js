@@ -29,7 +29,7 @@ test("Đọc/lưu CAS; default trên bản sao, không tự lưu khi mount", asy
   assert.equal(root.all().find(n => n.id === "tc-nguong").value, "Chưa đo");
   assert.deepEqual(fake.engines, ["e_tra_cuu"]);
 });
-test("Thiếu cấu hình: chỉ lưu khi người dùng điền hợp lệ, CAS tạo null", async () => {
+test("Thiếu cấu hình: chỉ lưu khi người dùng điền hợp lệ, CAS tạo 0", async () => {
   const fake = coreGia({cau_hinh: null}), root = goc();
   await mount(root, fake);
   assert.match(root.textContent, /chưa được cấu hình/);
@@ -38,7 +38,7 @@ test("Thiếu cấu hình: chỉ lưu khi người dùng điền hợp lệ, CAS
   assert.equal(fake.luu.length, 0);
   root.ten("tep_id").value = "tep-DEMO"; root.ten("bam").value = cauHinh().quy_tac_nhom.bam;
   await form.fire("submit");
-  assert.equal(fake.luu[0].ver, null);
+  assert.equal(fake.luu[0].ver, 0);
 });
 for (const sua of [c => c.local_ai = {url: "DEMO"}, c => c.phien_ban = 2,
   c => c.phan_loai = {trang_thai: null}, c => c.phan_loai = {nguong: 0.99},

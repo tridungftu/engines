@@ -33,7 +33,7 @@
         "ly_do_chon_model": "DEMO-do-Core-dieu-phoi",
         "ma_prompt": "demo.tra_cuu",
         "phien_ban_prompt": "DEMO-1",
-        "phien_ban_engine": "e_hoi_ai 0.12.0",
+        "phien_ban_engine": "e_hoi_ai 0.14.0",
         "bam_dau_vao": "sha256:8c83912e81426551d14bdaea7e45f1f5369c99ea0a0018709a6e342b47225c53",
         "chuyen_tiep": {
           "tra_cuu": {
@@ -96,7 +96,7 @@
         "ly_do_chon_model": "DEMO-do-Core-dieu-phoi",
         "ma_prompt": "demo.tra_cuu",
         "phien_ban_prompt": "DEMO-1",
-        "phien_ban_engine": "e_hoi_ai 0.12.0",
+        "phien_ban_engine": "e_hoi_ai 0.14.0",
         "bam_dau_vao": "sha256:8c83912e81426551d14bdaea7e45f1f5369c99ea0a0018709a6e342b47225c53",
         "chuyen_tiep": {
           "tra_cuu": {

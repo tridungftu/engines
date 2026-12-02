@@ -1,25 +1,20 @@
 {
-  "phien_ban": "0.2.1",
+  "phien_ban": "0.3.0",
   "tep": [
     {
       "duong_dan": "CHANGELOG.md",
-      "bytes": 21657,
-      "sha256": "a56bd3878b2d264215870cc4f5e233ebfe45ec2f31d3fccbf73e883106cbc0c2"
-    },
-    {
-      "duong_dan": "KHAI-SDK-2.1.json",
-      "bytes": 509,
-      "sha256": "9696edce282dd440d7237ef76056c4c5f24e51c8b7400a422dc1e47f52a11ebd"
+      "bytes": 22733,
+      "sha256": "94279c85a5826264fffefc6a196370917f7b6cd8d2e53d964a467a587e678b25"
     },
     {
       "duong_dan": "NGUON.md",
-      "bytes": 27412,
-      "sha256": "37e4efed18db3d2fcba267aa7d49a35c03acb35caa8bd9a9d32a3ee5f814b77c"
+      "bytes": 30631,
+      "sha256": "af41affb6f91de0d08072ec6064a03e95de6fa9c621e26be14c29bf3ca2e39d7"
     },
     {
       "duong_dan": "README.md",
-      "bytes": 17834,
-      "sha256": "d9271644088d33265f854e0398995a4c1337168a1deeb216ca6b5c8e4afdb3bd"
+      "bytes": 20761,
+      "sha256": "caf1cbe4e55828e555055774ac9f7b434c6409b47178ca02f63ed869f7d5ef08"
     },
     {
       "duong_dan": "cau_hinh.schema.json",
@@ -169,12 +164,12 @@
     {
       "duong_dan": "demo/tc-10/cong-chuan/bam-DEMO.json",
       "bytes": 7925,
-      "sha256": "823441a84026056fd1825a3b37ae1c94f15d66893db630313f8fbfd991e1705d"
+      "sha256": "3519c4868144f37ce1b5f0486887416e7a283aaa4c83da2a91e8f3570c469510"
     },
     {
       "duong_dan": "demo/tc-10/cong-chuan/cat-doan/fixture-DEMO.json",
       "bytes": 6336,
-      "sha256": "c1c8ea525bb91b943fbe3af8fd8b622c95e423745db77b4e9d1db8df7b69fc20"
+      "sha256": "59b1052424569f762fa61f6aa6b67f89dfa5d8c42c53c7bcb4664070a0b634d3"
     },
     {
       "duong_dan": "demo/tc-10/cong-chuan/cat-doan/tep-1.txt",
@@ -209,7 +204,7 @@
     {
       "duong_dan": "demo/tc-10/cong-chuan/chuan-bi-ai/fixture-DEMO.json",
       "bytes": 6595,
-      "sha256": "7b4ce9b265845310fdae84f93598636770a0597c0c57304edeb51bf050efae6d"
+      "sha256": "6396847f6aedc568650b72ea36a26fa026dc3c0216df9812b9f4b632bd1f9023"
     },
     {
       "duong_dan": "demo/tc-10/cong-chuan/chuan-bi-ai/tep-1.txt",
@@ -244,7 +239,7 @@
     {
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/fixture-DEMO.json",
       "bytes": 19052,
-      "sha256": "99d3da3b048904eba9ecc2a2f969868214c16e30cfb9c5ada60aab8d8d3fa808"
+      "sha256": "5b7ac55fd7a410a7fc31053d9c1b8387f13530da8890ad35c9b7bab1197edca8"
     },
     {
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-1.txt",
@@ -254,7 +249,7 @@
     {
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-10.json",
       "bytes": 11451,
-      "sha256": "8f978ee4ba093147017d04d7cc446ffd522680cd576e66a69bcfec38549276d7"
+      "sha256": "76342dd204390faf5a14ce3a5f5fb5b9d1a927106311c439fb0fea4a62cf719b"
     },
     {
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-11.json",
@@ -269,7 +264,7 @@
     {
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-13.json",
       "bytes": 12545,
-      "sha256": "7414894bbac36f48752300a6b20b5f9aefd89be999744729eb57addb39c5fa89"
+      "sha256": "370b03863d97706fa4c77b7954c83850a3d4b41a2ced66c011ded39e3eef706e"
     },
     {
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-14.json",
@@ -279,7 +274,7 @@
     {
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-15.json",
       "bytes": 2229,
-      "sha256": "6dd7e0094fe928ac3578bc753c1548cb15466c331693209a681fff74ba303518"
+      "sha256": "c54ca1b61c2464b72ebd2001c46c1fe2c4ce9fa57c07e58b3caaa778dec36b53"
     },
     {
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-2.json",
@@ -299,7 +294,7 @@
     {
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-5.json",
       "bytes": 2592,
-      "sha256": "d70cb7e39ec6b61d93e6868746527916f991e7707be9e1dfc5582744a909d724"
+      "sha256": "4849b90aaf61612bd270ff8abafa31f61126ed1154f9e2fb71ffca712fa81213"
     },
     {
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-6.json",
@@ -314,7 +309,7 @@
     {
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-8.json",
       "bytes": 4788,
-      "sha256": "e8bc92c68e860991bd826d93522f7631156b15f36a662025b5f7c9c2d77b2e71"
+      "sha256": "6280ace34062ed890a1ef427b10f313340ecabb524bc593d0aa919a1278dbf22"
     },
     {
       "duong_dan": "demo/tc-10/cong-chuan/phan-loai/tep-9.json",
@@ -324,7 +319,7 @@
     {
       "duong_dan": "demo/tc-10/cong-chuan/phan-tich-cau-hoi/fixture-DEMO.json",
       "bytes": 10676,
-      "sha256": "055a7e729a766d58cfee3cb43f0afd8e9ab4d2dda60bbe6daf1b172535b7c64f"
+      "sha256": "9a035907826e224be01ef05fa402782a4359669a7704d65a3a95a599a697a677"
     },
     {
       "duong_dan": "demo/tc-10/cong-chuan/phan-tich-cau-hoi/tep-1.txt",
@@ -369,7 +364,7 @@
     {
       "duong_dan": "demo/tc-10/cong-chuan/soan-tra-loi/fixture-DEMO.json",
       "bytes": 15906,
-      "sha256": "f0b1b27e4641929182a64be5d94450999ba356d6b269d744f057545eb50d9a21"
+      "sha256": "e508c1d11d96e4c4cccb52526918867bb1137233dad11bbfd97d90df1177f48d"
     },
     {
       "duong_dan": "demo/tc-10/cong-chuan/soan-tra-loi/tep-1.txt",
@@ -394,7 +389,7 @@
     {
       "duong_dan": "demo/tc-10/cong-chuan/soan-tra-loi/tep-13.json",
       "bytes": 5583,
-      "sha256": "bda527d944b36549e622d80edecc7923db330e779956d553856eae0a59499c14"
+      "sha256": "5ead4c05f1ed1768c348a01f73656fb6400bf222c7df82a0db79bd7be9870506"
     },
     {
       "duong_dan": "demo/tc-10/cong-chuan/soan-tra-loi/tep-2.json",
@@ -439,7 +434,7 @@
     {
       "duong_dan": "demo/tc-10/cong-chuan/xep-hang-lai/fixture-DEMO.json",
       "bytes": 9536,
-      "sha256": "a2ad8f38a71cfe88e4acb3429924ce7f4c00c4eb703e0e2fd75be1c2b77c4be1"
+      "sha256": "d28ac96bb065a504d9aaa95a503a9b94cf82f9fb97d4137c1f12150c1a90c14a"
     },
     {
       "duong_dan": "demo/tc-10/cong-chuan/xep-hang-lai/tep-1.txt",
@@ -484,7 +479,7 @@
     {
       "duong_dan": "demo/tc-10/cong-chuan/xuat-ket-qua/fixture-DEMO.json",
       "bytes": 8504,
-      "sha256": "f7b8e202f1133ffb9117e2a1ef25696eb5b20aef26952b573dfe5ed36e460a91"
+      "sha256": "2811531e21168add47a79537c7091532249cba5d58db50d0bcb22b4b86fff2ff"
     },
     {
       "duong_dan": "demo/tc-10/cong-chuan/xuat-ket-qua/tep-1.txt",
@@ -509,7 +504,7 @@
     {
       "duong_dan": "demo/tc-10/cong-chuan/xuat-ket-qua/tep-13.json",
       "bytes": 5583,
-      "sha256": "bda527d944b36549e622d80edecc7923db330e779956d553856eae0a59499c14"
+      "sha256": "5ead4c05f1ed1768c348a01f73656fb6400bf222c7df82a0db79bd7be9870506"
     },
     {
       "duong_dan": "demo/tc-10/cong-chuan/xuat-ket-qua/tep-2.json",
@@ -623,8 +618,8 @@
     },
     {
       "duong_dan": "e_tra_cuu/chay.py",
-      "bytes": 11202,
-      "sha256": "f4309327930d2c172e943535484d498e7d924332b0f500943179164d2822d7d8"
+      "bytes": 12499,
+      "sha256": "14bb265e090a3707a2b7b296fdcb6dca9dbda35ae53b3b8d98e6c41c6c965c64"
     },
     {
       "duong_dan": "e_tra_cuu/chuan_bi_ai.py",
@@ -688,13 +683,13 @@
     },
     {
       "duong_dan": "engine.json",
-      "bytes": 23390,
-      "sha256": "e21102223692db19e6d0413e1e0954e8eaa13d153067dcd2885fb3fec91b63d1"
+      "bytes": 23725,
+      "sha256": "33fecfba8fb05b01676cbd8ef763d6671c1f7c794efa1b7a934ad56f739b36b4"
     },
     {
       "duong_dan": "requirements.lock",
       "bytes": 103,
-      "sha256": "8fa45c1a5222efe4d18008b137604cb5be7c68bc1d4a54c7c130dcc839fba03f"
+      "sha256": "7ddbc6e80c57f8331161906d13d458d563fcbd3584f19e9dc53c68414789c682"
     },
     {
       "duong_dan": "sql/001_tao_dot_kiem.sql",
@@ -703,13 +698,23 @@
     },
     {
       "duong_dan": "ui/cau_hinh.js",
-      "bytes": 16722,
-      "sha256": "771ebc820d9d91a395fdfa174f7cf185879f83e77cffc0fb29dd2fff4ddf6871"
+      "bytes": 15000,
+      "sha256": "0f1ed3dd79efa6d05dccf66183d2ce798e1c27dc12de74e5747db65c1b036181"
+    },
+    {
+      "duong_dan": "ui/index.js",
+      "bytes": 4791,
+      "sha256": "e26256944e37d7d20a086ba3a86c88d0645334287525089a6a06d6aaa672968a"
+    },
+    {
+      "duong_dan": "ui/style.css",
+      "bytes": 2523,
+      "sha256": "96444e78bffeeeac938581f3fbcfb7eb5bacedccb45fe00f83d1e077a7721dc4"
     },
     {
       "duong_dan": "ui/trang_thai.js",
-      "bytes": 6844,
-      "sha256": "f358f21c7e2e0d0e6d4fae9a55233381460fcb659b9674fd179f8abf50d65bcd"
+      "bytes": 8092,
+      "sha256": "730a07217783aaf0da1716ff255dd9647d19d5eb53b967f778d1b37398db20d9"
     }
   ]
 }

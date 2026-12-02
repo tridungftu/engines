@@ -1,5 +1,20 @@
 # UI-TC — 21/11/2026: cấu hình Cơ bản/Nâng cao
 
+## 0.3.0 — 02/12/2026 — MAN
+
+- Bật một màn quản trị Admin với hai thẻ Cấu hình/Trạng thái bài đo qua
+  `hienThi`; CSS ngoài, danh sách tài nguyên đầy đủ, hủy bằng signal.
+- Sửa UI theo API 2.7: cấu hình dùng `cau_hinh` và CAS 0 khi chưa lưu;
+  ngăn đọc theo ID, phân trang 100 dòng, phạm vi pháp nhân tường minh.
+- Đăng ký `ghi_bai_do_demo` 10 giây, bọc seam tạo/gửi lại/CAS đã có;
+  pháp nhân chỉ do Core cấp, không thay năng lực hoặc xử lý việc.
+- Tương thích SDK >=2.7.0 <3.0.0; môi trường/lock kiểm SDK 2.8.0 offline.
+  Chuyển nguyên bản khai cũ vào `LUU-TRU/MAN`, không xóa.
+- Đóng lại bảy snapshot DEMO cho 0.3.0 và băm liên quan bằng công cụ có sẵn;
+  giữ bộ ca, đáp án và tám năng lực. CLI chuẩn vẫn thiếu cấu hình/cửa nguồn.
+- Thêm test CoreGia/quét tĩnh/Node và bốn ảnh DEMO rộng/hẹp. Đã kiểm bằng
+  Core giả (CoreGia); kết quả và giới hạn chi tiết tại VIEC.md, biên bản MAN.
+
 ## 0.2.1 — 22/11/2026
 
 - UI-TC: màn Cơ bản/Nâng cao, bỏ xưng hô. Theo `_chung/docs/GIAO-CODEX-UI-CAU-HINH.md`; không đổi xử lý việc. Màn chờ Core mở cửa D/D2/E/F mới hiện trong Core.

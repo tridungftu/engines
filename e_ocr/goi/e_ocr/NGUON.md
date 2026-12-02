@@ -1,4 +1,4 @@
-# Nguồn gói OCR — OCR-10, 24/11/2026
+# Nguồn gói OCR — MAN, 02/12/2026
 
 Giấy phép mã nội bộ: **phần mềm nội bộ, dùng nội bộ tập đoàn** theo quyết
 định cuối của engine OCR.
@@ -14,6 +14,21 @@ ngoài gói, mã nội bộ do Anh tự chạy. `--cau-hinh <JSON>` đọc tệp
 định khi có `--that`; mặc định chạy khô không đọc cấu hình/không gửi PDF.
 Đây là ngoại lệ cho công cụ kiểm OCR-7 theo quyết định Anh 15/11/2026,
 không phải nguồn cấu hình runtime engine; runtime đọc ngăn và bản chụp viec.cau_hinh của SDK 2.5.x.
+
+## MAN — 02/12/2026
+
+Mã nội bộ 1.1.0: nối đăng ký trong `chay.py`, chuyển `ui/cau_hinh.js` sang
+SDK 2.7 và thêm `ui/index.js`, `ui/style.css` (tách nguyên CSS hiện có, thêm
+kiểu thẻ). `quan_tri.py` chỉ cập nhật mô tả cổng, giữ hành vi; `__init__.py`
+chỉ nâng phiên bản. Khai UI cũ chuyển nguyên bytes vào `LUU-TRU/MAN/`
+ngoài gói. Không thêm nguồn ngoài hoặc dependency; lock và tám wheel giữ nguyên.
+SDK kiểm 2.8.0 cài offline từ repo, SHA-256:
+`070700e4690643d48e4a1a20d9e69b9d9b201c0b35a15942c562197398149598`.
+Venv riêng không dùng system-site-packages; runtime cài wheel bằng pip
+`--no-index --no-deps --require-hashes`. Công cụ pytest/jsonschema và các
+phụ thuộc có sẵn được chép offline, so từng tệp với RECORD của distribution;
+không là thư viện runtime gói. Ảnh Chromium + KttCore giả, chỉ DEMO.
+Bảng băm nguồn tính trước, kiểm kê bytes thực tính sau cùng.
 
 ## OCR-10 — 24/11/2026
 
@@ -53,14 +68,14 @@ lock vẫn giữ các hash phát hành đã có của OCR-6.
 | `sql/kiem_ke.json` | OCR-9, tạo từ bytes thực của mọi tệp gói trừ chính kiểm kê; không băm chuẩn hóa thay bytes thực. |
 | `CHANGELOG.md` | Giữ lịch sử OCR-0…OCR-6; bổ sung OCR-8 và SDK25, phiên bản 1.0.12. |
 | `NGUON.md` | Bảng nguồn nội bộ, một hàng mỗi tệp; không tự băm để tránh tự tham chiếu. |
-| `README.md` | Hướng dẫn SDK 2.5.0; OCR-5 bổ sung DEMO; OCR-8 cập nhật nối NGAN-0, cấu hình trong ngăn và so băm LF. |
+| `README.md` | Hướng dẫn SDK >=2.7.0, kiểm SDK 2.8.0; OCR-5 bổ sung DEMO; OCR-8 cập nhật nối NGAN-0, cấu hình trong ngăn và so băm LF. |
 | `contract/cau_hinh_may.schema.json` | Viết mới theo `GIAO-CODEX-THU-TU.md` §2 và `GIAO-CODEX-e_ocr.md` §2; thư viện chuẩn Python |
 | `contract/van_ban_tai_lieu.schema.json` | Chép từ `_chung/contract/van_ban_tai_lieu.schema.json`, chỉ chuẩn hóa xuống dòng LF, định nghĩa theo `LOAI-DU-LIEU-RIENG.md` §2.1; test so SHA-256 chuẩn hóa LF |
 | `demo/DEMO-bang-3-trang.pdf` | JSON DEMO từ OCR-0 minh họa schema/cấu hình. Hai PDF lớp chữ 3 trang (không bảng/có bảng ô trống và gộp ngang) sinh bằng mã thuần `tests/demo/tao_pdf.py`, chuyển thể bộ sinh `ma-nguon/tests/test_lop_chu.py`; nhãn ảnh DEMO và chữ ẩn ToUnicode, không font hệ thống/model. Test OCR-3 còn có cấu trúc DEMO gộp cả ngang/dọc, không là hồ sơ thật |
 | `demo/DEMO-lop-chu-3-trang.pdf` | JSON DEMO từ OCR-0 minh họa schema/cấu hình. Hai PDF lớp chữ 3 trang (không bảng/có bảng ô trống và gộp ngang) sinh bằng mã thuần `tests/demo/tao_pdf.py`, chuyển thể bộ sinh `ma-nguon/tests/test_lop_chu.py`; nhãn ảnh DEMO và chữ ẩn ToUnicode, không font hệ thống/model. Test OCR-3 còn có cấu trúc DEMO gộp cả ngang/dọc, không là hồ sơ thật |
 | `demo/cau_hinh.demo.json` | JSON DEMO từ OCR-0 minh họa schema/cấu hình. Hai PDF lớp chữ 3 trang (không bảng/có bảng ô trống và gộp ngang) sinh bằng mã thuần `tests/demo/tao_pdf.py`, chuyển thể bộ sinh `ma-nguon/tests/test_lop_chu.py`; nhãn ảnh DEMO và chữ ẩn ToUnicode, không font hệ thống/model. Test OCR-3 còn có cấu trúc DEMO gộp cả ngang/dọc, không là hồ sơ thật |
 | `demo/van_ban_tai_lieu.demo.json` | JSON DEMO từ OCR-0 minh họa schema/cấu hình. Hai PDF lớp chữ 3 trang (không bảng/có bảng ô trống và gộp ngang) sinh bằng mã thuần `tests/demo/tao_pdf.py`, chuyển thể bộ sinh `ma-nguon/tests/test_lop_chu.py`; nhãn ảnh DEMO và chữ ẩn ToUnicode, không font hệ thống/model. Test OCR-3 còn có cấu trúc DEMO gộp cả ngang/dọc, không là hồ sơ thật |
-| `e_ocr/__init__.py` | Khung theo API v1; OCR-8 đồng bộ metadata 1.0.8. |
+| `e_ocr/__init__.py` | Khung theo API v1; MAN đồng bộ metadata 1.1.0. |
 | `e_ocr/abbyy.py` | Chuyển vai trò backend của `ma-nguon/abbyy.py` ở OCR-1; OCR-4 thêm đọc lại đúng mã, callback chốt trước dọn, biên nhận từ chối và dọn khi hủy/lỗi; chỉ ChuaRo giữ kết quả. Không nhập cổng/lượt bền cũ Bỏ lib/cong_ocr.py, kiểm phiên/ACL và cầu nối phụ thuộc Core cũ. |
 | `e_ocr/ban_giao.py` | Thay vai trò bàn giao của `ma-nguon/ban_giao.py` bằng `viec.tai_tep_ra` SDK 2.0. Không chép `CongOCR`, cơ chế ACK/lease/nhật ký nội dung hoặc import SDK cũ; không giữ nội dung trên đĩa |
 | `e_ocr/bang.py` | Chuyển quy tắc ô trống/ô gộp, không suy bảng từ text và trần 100 hàng/40 cột từ `ma-nguon/bang.py`; đổi parser DOCX cũ sang đường kẻ/ký tự PDF sẵn có; xuất Word qua mô-đun riêng |
@@ -78,8 +93,10 @@ lock vẫn giữ các hash phát hành đã có của OCR-6.
 | `e_ocr/vendor/mask_ocr/extraction.py` | Chuyển phần `paragraph_text`, `word_blocks`, `extract_docx` từ tệp cùng tên; giữ kiểm OPC/ảnh nhúng, trần và cảnh báo. PDF dùng lõi lớp chữ hiện có; ảnh cần caller cấp Tesseract qua `image_reader` |
 | `e_ocr/vendor/mask_ocr/layout.py` | Chép riêng `word_layout` từ tệp cùng tên, giữ ô rỗng/gridSpan/vMerge và thứ tự. Bỏ parser PDF MuPDF, phần review và nhánh append của runtime khác |
 | `e_ocr/xuat_word.py` | Chuyển thể quy tắc ô trống/ô gộp từ ma-nguon/bang.py và vendor/mask_ocr/layout.py; ZIP/XML thư viện chuẩn. OCR-5 đăng ký namespace w/xml chuẩn; không đổi thuật toán bảng. |
-| `engine.json` | Phiếu 2.0, phiên bản 1.0.12; sáu DEMO PDF quét/PNG cho ba năng lực, nguon=chi_tesseract; giữ nguyên hợp đồng kỹ thuật. |
+| `engine.json` | Phiếu 2.0, phiên bản 1.1.0; sáu DEMO PDF quét/PNG cho ba năng lực, nguon=chi_tesseract; giữ nguyên hợp đồng kỹ thuật. |
 | `cau_hinh.schema.json` | Chuyển schema cấu hình máy cũ sang bản khai cấu hình trong ngăn; không thêm bí mật hoặc trường máy thật. |
+| `ui/index.js` | MAN: điểm vào quản trị SDK 2.7, gọi màn và nạp CSS nội bộ. |
+| `ui/style.css` | MAN: CSS tách từ màn UI-OCR, thêm trạng thái thẻ và màn hẹp. |
 | `ui/cau_hinh.js` | Viết mới OCR-8, JavaScript chuẩn và KttCore; form/DOM dùng textContent, không mạng ngoài hoặc thư viện frontend. |
 | `requirements.lock` | Ghim phiên bản và SHA-256 wheel Windows x64, Linux x86_64; thư viện PyPI; SDK do Core cấp, không ghim trong lock. |
 | `e_ocr/nhat_ky.py` | Viết mới OCR-5, thư viện chuẩn + SDK: ContextVar cách ly số đo, JSON stderr chỉ mã cố định; chuyển lỗi bất ngờ thành LoiNghiepVu an toàn, giữ lỗi transport/hủy/chưa rõ. |
@@ -136,7 +153,7 @@ chiếu. Kiểm kê SQL tính bytes thực, có cả NGUON.md, chỉ bỏ chính
 ```text
 6beb62195291ac96a8b00005b52b380a2c55b5e1d7f8156c5cd69d5711ca708a  .gitattributes
 3d169a8fe9eb70b92846c6bbd491da696c6ce1d46fd94dc9b78942e95be06fba  cau_hinh.schema.json
-7ee490892dd8fc2ac0ed9328d15db7daa90125ff7992107b0efd8e8479ec8358  CHANGELOG.md
+44894703c6143efbfd081cd8480c34770535dcb661b08a6909506958b9c5a452  CHANGELOG.md
 1b56ef1a5de686b4359857b68ad86bd909d250714fbc7f43c44e0e78887b0f04  contract/cau_hinh_may.schema.json
 81a4e0852004e3fac5ee7e2ed23d07b5d704decaeecc2bce170dafd56042b977  contract/van_ban_tai_lieu.schema.json
 e6a148a20c0bda845df9beff217e86657f63c6c75bc3fa0a0e292d389f6551cd  demo/cau_hinh.demo.json
@@ -152,18 +169,18 @@ c5a46dc43d03e3306d2e532c9465cea330e429fa16da62909ef2b6659a5d3259  demo/DEMO-dap-
 3b4fe5051351530778e101cd857e85d2b0b0804a0bd5655f58708a8f3159c642  demo/DEMO-vung-da-cat.png
 c36869332d46eea25ff7f2b265da081d2c8ab6f345dced1b38cce56ffeff316e  demo/DEMO-vung.png
 76c99fe7d0a0c286f5e210c569233f4195cae188cb71ca56d0b04036b06d872e  demo/van_ban_tai_lieu.demo.json
-9fb4f8d4c8d52f787a133d967ae7557f3d21c56afc1309c6fdaae6fb2397de24  e_ocr/__init__.py
+c6d8f81ccec1496538885d3f211c1de989968e84a8ac31eaf13359aa6f8f26d1  e_ocr/__init__.py
 56b2968c588e22b70196ffad44cfec2a5e54f8b8647bec710af76d6e43e9bf35  e_ocr/abbyy.py
 73d301dcaa535454871daaa3685819001c55cccabc881619971f8322244ad606  e_ocr/ban_giao.py
 5c4b72197bce24e15f56f29540d46d94ddeac9968523e5c0ccfdac6f718d13ea  e_ocr/bang.py
 298732214730d25b21e98b63e6af92f4159c4c2f1a9599de0a86719ec6023046  e_ocr/cau_hinh_may.py
-3511418610da1eb23ddfccdb6d855defcd8108692253f3ebf3309a9ccd692448  e_ocr/chay.py
+3cda4b9970fdd64be3db0ebbada35bf3d471c24afb4a20aecaaaef2c4d01dbd7  e_ocr/chay.py
 888babb18678e1829ab266ba3f7a981ffe597db2cae1f34bda81c534813f6e8f  e_ocr/chon_nguon.py
 16dbcd9625c7cdf4d19df1cfbac7ff7a619bc2f008eecb99b1232f421c2e6a0d  e_ocr/kho_tam.py
 4c62933d2aca7beaa2391ef00dbf422b236deeaa4605982b18983b3d12082c13  e_ocr/lop_chu.py
 ea3374d5930033d65e237d7f3a694c0fb18157558f199d547361b2641903b58e  e_ocr/luot_abbyy.py
 28603912217c0ac6b6d6d5b5c3982ac0a3b436970f26d7a26afc0bc619b6f9b2  e_ocr/nhat_ky.py
-d0d980205aeed5a6353e33fc8ae601dfcdc318d364543bcef54f575870407da3  e_ocr/quan_tri.py
+50178683ec50bbe9d414a677ae52a9db4621c9e1590d739e2210316a2d5bbd82  e_ocr/quan_tri.py
 003d5fa38cf8351c1be2bc61e77d45eeb9bdaaa8e3f0ba397a67530c59b9e875  e_ocr/tesseract.py
 52b593637d0acc780f5da0a75b24b1938c431b0bbe39b5068a830fb1e9fddc4b  e_ocr/van_ban.py
 44e314dab34037d5f9060eb80be0a03e440c2a4fe0da68641eb9c4db31da210d  e_ocr/vendor/mask_ocr/__init__.py
@@ -172,12 +189,13 @@ d0d980205aeed5a6353e33fc8ae601dfcdc318d364543bcef54f575870407da3  e_ocr/quan_tri
 aac81c7cf8d09c7eace619fb4543b69dd7211c1095e88a65940b0b7291ba953e  e_ocr/vendor/mask_ocr/layout.py
 7f0205ee63a89a6634e1443b165e06968884b07bd5c3aa27129d3dad9a728c66  e_ocr/vendor/mask_ocr/LICENSE
 fd93371ac4f2124b78cf7933b26400b4854627b12fa5ba9773edf3baac56bd3e  e_ocr/xuat_word.py
-2a6ad363f48cbb1a278885f0acb76346aca1e9f78d33f3cce56bf1febdc325bc  engine.json
-186de0edff3ed0d80da41fc554da9f03ee4e084c3115ef2848f8fce6f9418a42  KHAI-SDK-2.1.json
-c6292790d2ea9d96ce77c01c54fc792240d4618b05bf2c8ce515e185eec9934c  README.md
+46b78fcc8b874cef077fd0cb6c3209a186455bfa28ebe3fd7d2b655c01221a3e  engine.json
+33cccd6b5cff67c70bb6de6ddac8e17bcd9352ca109a9ddc69741738f087ab41  README.md
 a460111dcf886a0996ea00309d922e3b55ce6d59178abdc9080439e7ef3b22cc  requirements.lock
 ef41e4e79fc3e2c198040cbb2d7ad46be3b55c9aa46f91453040b267b824fe2b  sql/001_tao_ngan.sql
-39603a9db08faa2554036b56e09aff8116ebde83b30d0fe22c88e29f8a7b7f64  ui/cau_hinh.js
+6b71659ffa51a0ebc78445f5a267f5f5caa49690834586bcd00cc41978559bb9  ui/cau_hinh.js
+fb4bd4a503fa530a9aa7c8acf3bdd10836a9302036b9c0843fe9f3907c075aa0  ui/index.js
+abefa12f58f327c27e67e8c2b3b67dd92688a375296a435c59e61436337d5a60  ui/style.css
 19f705ada2530c1167abacb171925dd886168931e0a7b78f5bffcae5c6b5be75  wheels/cffi-2.0.0-cp313-cp313-win_amd64.whl
 3946fa46a0cf3e4c8cb1cc52f56bb536310d34f25f01ca9b6c16afa767dab110  wheels/charset_normalizer-3.4.7-cp313-cp313-win_amd64.whl
 e5dfc1e64de5677cec922ffa8da89c546d0415bf6efdf081842e5d44c84e1f0e  wheels/cryptography-49.0.0-cp311-abi3-win_amd64.whl

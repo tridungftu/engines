@@ -1,7 +1,7 @@
 """Kiểm nguồn OCR, không gửi tài liệu, không ghi cấu hình hoặc hạn mức.
 
-SDK 2.5.0 chưa có cổng quản trị. Core nối các hàm trong THAO_TAC theo
-KHAI-SDK-2.1.json khi mở cổng chung; không đăng ký thành năng lực OCR.
+Đăng ký qua cổng thao tác quản trị SDK >= 2.7.0 trong chay.py;
+không đăng ký thành năng lực OCR.
 """
 
 import os

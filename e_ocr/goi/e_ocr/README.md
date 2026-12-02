@@ -1,6 +1,6 @@
-# Engine nhận dạng văn bản — SDK25
+# Engine nhận dạng văn bản — MAN
 
-Gói độc lập theo SDK 2.5.0, phiên bản engine 1.0.12. Ba năng lực
+Gói độc lập, SDK >=2.7.0 <3.0.0, kiểm bằng SDK 2.8.0; phiên bản engine 1.1.0. Ba năng lực
 `ocr.doc_tai_lieu@1`, `ocr.doc_van_ban@1` và `ocr.xuat_word@1` dùng chung
 lõi đọc lớp chữ PDF hoặc ABBYY Hot Folder cục bộ, dự phòng Tesseract.
 Xuất Word dựng DOCX và gửi qua `viec.tai_tep_ra`. **Đã kiểm bằng Core giả
@@ -16,8 +16,8 @@ từ `_chung/contract/van_ban_tai_lieu.schema.json`, so băm sau chuẩn hóa LF
 
 ## Cài và kiểm
 
-Core chạy CPython 3.13 win_amd64 và tự cấp SDK 2.5.x; khoảng khai báo
-`>=2.4.0 <3.0.0` vì `phu_thuoc_python` có từ SDK 2.4.0. Engine chỉ dùng
+Core chạy CPython 3.13 win_amd64 và tự cấp SDK; khoảng khai báo
+`>=2.7.0 <3.0.0` để dùng màn và thao tác quản trị. Engine chỉ dùng
 cửa công khai. Thư viện ngoài SDK giữ nguyên phiên bản trong
 `requirements.lock` ASCII: mỗi dòng một pin và các hash Windows/Linux.
 `wheels/` kèm đúng một wheel Windows/thuần Python cho mỗi pin, không kèm SDK.
@@ -25,8 +25,8 @@ Core tự cài ngoại tuyến bằng `--require-hashes --only-binary :all: --no
 vào thư mục `.thu-vien` riêng cạnh gói. Không cài thư viện vào cây gói đã băm.
 Nguồn/băm xem `NGUON.md`.
 
-Phát triển dùng `.venv` đã cài wheel SDK 2.5.0 từ
-`docs/goi-gui-engine/sdk-2.5.0/`, đối chiếu `SHA256SUMS.txt`.
+Phát triển dùng `.venv` đã cài wheel SDK 2.8.0 từ
+`docs/goi-gui-engine/sdk-2.8.0/`, đối chiếu `SHA256SUMS.txt`.
 Kiểm máy sạch trên Windows: chạy `e_ocr\tests\KIEM-MAY-SACH.cmd` hoặc
 `.venv\Scripts\python -B -X utf8 e_ocr/tests/kiem_may_sach.py`.
 Công cụ tạo venv mới, cài SDK từ repo và wheel của gói vào thư mục riêng,
@@ -55,7 +55,7 @@ thật với `vie+eng`. Máy thiếu bộ đọc chạy công cụ test từ rep
 `.venv\Scripts\python e_ocr/tests/chay_demo.py`; công cụ tự dùng Tesseract
 giả và ghi rõ khi thiếu executable/ngôn ngữ. `--gia` ép dùng giả cho CI.
 Nguồn giả chỉ ở ngoài gói, không tự thay nguồn trong engine. Công cụ cách
-ly cấu hình và dữ liệu DEMO bằng CoreGia SDK 2.5.0 riêng, dùng `dat_cau_hinh`.
+ly cấu hình và dữ liệu DEMO bằng CoreGia SDK 2.8.0 riêng, dùng `dat_cau_hinh`.
 CLI chuẩn nhận cấu hình mặc định từ schema qua SDK, đủ chạy Tesseract;
 không có nhánh thay thế cổng ngăn/cấu hình trong engine.
 
@@ -257,7 +257,7 @@ của mọi tệp gói trừ chính kiểm kê; `.gitattributes` giữ LF qua ch
 `KHAI-SDK-2.1.json`, `ngan.py`, `cau_hinh.py` được chuyển nguyên bản sang
 `e_ocr/LUU-TRU/OCR-9/`; bỏ hai test so băm cổng tạm.
 
-SDK 2.5.0 chưa nhận kiểu `json` trong ngăn: `da_nhan`, `dang_giu`,
+Thiết kế OCR-9 giữ kiểu `van_ban` cho các map trong ngăn: `da_nhan`, `dang_giu`,
 `theo_ngay` được tuần tự hóa JSON text ≤64 KiB qua trường `van_ban`,
 quá trần từ chối cả lô. Các trường `so` từ Core là chuỗi numeric, engine
 chuyển sang số nguyên có kiểm, không cắt phần lẻ. SDK chưa nhận
@@ -302,7 +302,7 @@ nhận khác mã, thiếu trường, báo đã tiêu trang hoặc xung đột v�
 này **chưa kiểm ABBYY thật**, cần xác nhận khi nối nguồn ở OCR-7; không có
 biên nhận xác nhận thì tiếp tục giữ hạn mức.
 
-Ngăn SDK 2.5.0 do Core giữ bền; các kiểm tra hiện tại dùng CoreGia,
+Ngăn SDK do Core giữ bền; các kiểm tra hiện tại dùng CoreGia,
 chưa chứng minh lưu qua khởi động lại Core thật hoặc phân quyền CSDL thật.
 Không dùng hàm `ocr_*_luot` hoặc cổng riêng cũ.
 
@@ -332,16 +332,34 @@ Nếu Core cung cấp `tac.kiem_huy` thì Tesseract kiểm hủy trong lúc ch�
 Màn chỉ hiển thị câu tiếng Việt cố định theo mã kết quả, không hiện lỗi
 thô, stdout/stderr hoặc thông tin bí mật. Lát OCR không có bí mật/API key.
 
-SDK 2.5.0 chưa nạp màn hoặc đăng ký thao tác quản trị. Khai dự kiến ở
-`KHAI-SDK-2.1.json`; `diem_vao` trong tệp này chỉ là gợi ý nối hàm cho
-lead Core, chưa phải khóa SDK. Không thêm các khóa đó vào `engine.json`
-và không đăng ký nút kiểm thành năng lực xử lý việc OCR. Core cần mở cổng
-chung D (nạp màn + cấu hình/CAS) và E (việc quản trị, quyền Admin, thời hạn
-15 giây). Khi cổng chưa có, màn báo chờ hỗ trợ; không báo đã kiểm thành công.
+Màn và hai thao tác đã chuyển sang hợp đồng quản trị SDK 2.7.0 ở lát
+MAN ngày 02/12/2026, theo mục bên dưới. Khai dự kiến trước đây lưu nguyên
+nội dung trong `e_ocr/LUU-TRU/MAN/KHAI-SDK-2.1.json`, ngoài gói chạy.
 
-Đã kiểm bằng Core giả (CoreGia) qua adapter **chỉ trong test**, máy giả
-và KttCore giả. Kiểm Node: `node e_ocr/tests/ui/test_cau_hinh.mjs` từ gốc
-repo. Script `e_ocr/tests/ui/chup_man.mjs` dựng Chromium với KttCore giả,
-chặn toàn bộ mạng và chụp bốn ảnh DEMO tại `e_ocr/docs/anh-ui-ocr/`.
-Chạy bằng Node, truyền thư mục `playwright-core` đã cài làm đối số đầu
-tiên (hoặc dùng module có sẵn); không thêm dependency vào gói engine.
+## Màn quản trị trên Core — MAN
+
+`engine.json` khai một màn `ui/index.js` (quyền `admin`), gồm ba thẻ
+**ABBYY Hot Folder / Tesseract dự phòng / Hạn mức ABBYY**. Điểm vào là
+`hienThi(root, {sdk, engine, signal, goc_tai_nguyen})`, trả `{dung}`;
+Core cấp SDK hoặc màn dùng `KttCore.engine("e_ocr", {signal})`. CSS là
+`ui/style.css`, mọi tài nguyên đều khai trong phiếu, không nhúng style/script.
+
+Hai thao tác `kiem_hot_folder` và `kiem_tesseract` được đăng ký bằng
+`@app.thao_tac_quan_tri`, mỗi thao tác có hạn 15 giây; giữ nguyên các phép
+kiểm của UI-OCR và đầu vào bản nháp nêu trên. Màn đọc `cau_hinh`/phiên CAS
+đúng phong bì Core, tìm ngăn bằng `ngan.tim(bang, loc, {gioi_han:100,tiep})`;
+không ghi ngăn. Lượt chưa rõ chỉ hiện tổng số/ngày, không đọc bảng pháp nhân.
+Đóng màn hủy signal, sự kiện và timer; bỏ các phản hồi đến muộn. Core trả
+`DANG_CHAY` thì hiện đang kiểm và khóa nút, không tự gửi lại; đóng/mở hoặc
+thay bản nháp để kiểm lại sau khi thao tác đã hoàn tất. Không có trình soạn
+D2 riêng: tham số nguồn đọc là enum do Core dựng; không có thành phần soạn
+Cài đặt bước chờ cửa SDK trong lát này.
+
+Đã kiểm bằng Core giả (CoreGia) trên SDK 2.8.0, máy giả và KttCore/DOM giả.
+`node --test e_ocr/tests/ui/test_cau_hinh.mjs` kiểm qua điểm vào mới;
+`tests/ui/chup_man.mjs` nạp ES module/CSS thật trong Chromium với SDK giả,
+chụp sáu ảnh DEMO rộng/hẹp ở `e_ocr/docs/anh-man/`, chặn mọi mạng ngoài.
+Truyền thư mục `playwright-core` có sẵn làm đối số đầu tiên; không thêm
+thư viện vào gói. Chưa nghiệm thu cài gói/quét tĩnh/quyền Admin trên Core thật.
+CoreGia chưa tự cắt thao tác theo hạn khai báo; test timeout nguồn giả
+không thay thế nghiệm thu Core cưỡng chế hạn 15 giây.

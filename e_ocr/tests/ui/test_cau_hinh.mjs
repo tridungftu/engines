@@ -3,7 +3,10 @@ import {readFile} from "node:fs/promises";
 import test from "node:test";
 
 const nguon = await readFile(new URL("../../goi/e_ocr/ui/cau_hinh.js", import.meta.url), "utf8");
-const {mount} = await import("data:text/javascript;base64," + Buffer.from(nguon).toString("base64"));
+const moduleCauHinh = "data:text/javascript;base64," + Buffer.from(nguon).toString("base64");
+const diemVao = (await readFile(new URL("../../goi/e_ocr/ui/index.js", import.meta.url), "utf8"))
+  .replace("'./cau_hinh.js'", JSON.stringify(moduleCauHinh));
+const {hienThi} = await import("data:text/javascript;base64," + Buffer.from(diemVao).toString("base64"));
 const khai = JSON.parse(await readFile(new URL("../../goi/e_ocr/engine.json", import.meta.url), "utf8"));
 const schema = JSON.parse(await readFile(new URL("../../goi/e_ocr/cau_hinh.schema.json", import.meta.url), "utf8"));
 globalThis.fetch = () => { throw Error("Không cho phép mạng trong test UI."); };
@@ -23,28 +26,40 @@ class Nut {
   set textContent(v) { this.chu = String(v); this.children = []; }
   get textContent() { return this.chu + this.children.map(n => n.textContent).join(" "); }
   setAttribute(k, v) { this[k] = v; }
-  addEventListener(ten, ham) { this.events[ten] = ham; }
+  getAttribute(k) { return this[k] ?? null; }
+  focus() { this.ownerDocument.activeElement = this; }
+  addEventListener(ten, ham, {signal} = {}) {
+    this.events[ten] = ham;
+    signal?.addEventListener("abort", () => { delete this.events[ten]; }, {once:true});
+  }
   async bam(ten = "click") { await this.events[ten]?.({preventDefault() {}}); }
 }
 function tim(goc, ham) { return ham(goc) ? goc : goc.children.map(n => tim(n, ham)).find(Boolean); }
 function duyet(goc) { return [goc, ...goc.children.flatMap(duyet)]; }
 
-async function dung({cauHinh = {}, phien = 4, loiLuu = null, loiDoc = false, loiNgan = false, loiPhan = null, tt = null, chuaRo = null, bang = {}, thaoTac = async ma => ({dat: true, ma: ma === "kiem_hot_folder" ? "HOT_FOLDER_TRUY_CAP_DUOC" : "TESSERACT_DU_NGON_NGU"})} = {}) {
+async function dung({cauHinh = {}, phien = 4, loiLuu = null, loiDoc = false, signal, docCho, luuCho, dungSdk = false, loiNgan = false, loiPhan = null, tt = null, chuaRo = null, bang = {}, thaoTac = async ma => ({dat: true, ma: ma === "kiem_hot_folder" ? "HOT_FOLDER_TRUY_CAP_DUOC" : "TESSERACT_DU_NGON_NGU"})} = {}) {
   let luc = Date.parse("2026-11-15T12:00:00Z"), soLuu = 0, daDong = false, chuKy;
   const lenh = [];
   const doc = {createElement: ten => new Nut(ten, doc)};
   const goc = new Nut("div", doc);
-  const gia = {engine(ma) {
+  let signalCong;
+  const gia = {engine(ma, opts) {
+    signalCong = opts?.signal;
     assert.equal(ma, "e_ocr");
     return {
-      thao_tac: thaoTac,
+      thao_tac: thaoTac ? async (...args) => {
+        const kq = await thaoTac(...args);
+        return kq?.trang_thai ? kq : {trang_thai: "XONG", ket_qua: kq};
+      } : null,
       cau_hinh: {
         async doc() {
+          if (docCho) await docCho;
           if (loiDoc) throw Error("DEMO đường dẫn riêng");
-          return cauHinh == null ? null : {gia_tri: structuredClone(cauHinh), phien_ban_cau_hinh: phien};
+          return cauHinh == null ? null : {cau_hinh: structuredClone(cauHinh), phien_ban_cau_hinh: phien};
         },
         async luu(giaTri, phienCu) {
           soLuu++;
+          if (luuCho) await luuCho;
           if (loiLuu) throw loiLuu;
           assert.equal(phienCu, phien);
           cauHinh = structuredClone(giaTri);
@@ -53,25 +68,26 @@ async function dung({cauHinh = {}, phien = 4, loiLuu = null, loiDoc = false, loi
         },
       },
       ngan: {
-        async doc(tenBang, khoa) {
-          kiemPhamVi(tenBang, khoa);
-          lenh.push({ten: tenBang, khoa});
-          assert.equal(tenBang, "trang_thai_engine");
-          assert.ok(["abbyy", "chua_ro", "han_muc"].includes(khoa.ma));
-          if (loiNgan || loiPhan === khoa.ma) throw Error("DEMO lỗi nguồn riêng");
-          if (khoa.ma === "han_muc") {
-            const dangGiu = Object.assign({}, ...(bang.han_muc_ngay ?? []).map(b => b.dang_giu ?? {}));
-            return {gia_tri: {dang_giu: JSON.stringify(dangGiu)}, row_version: 1};
-          }
-          const b = khoa.ma === "abbyy" ? tt : chuaRo;
-          return b == null ? null : {gia_tri: khoa.ma === "chua_ro"
-            ? {...b, so_luot: String(b.so_luot), theo_ngay: JSON.stringify(b.theo_ngay)} : b, row_version: 1};
+        async doc(tenBang, id) {
+          kiemPhamVi(tenBang, id);
+          throw Error("Màn phải tìm theo khóa nghiệp vụ bằng tim, doc chỉ nhận ID.");
         },
-        async tim(ten, {loc, gioi_han, tiep}) {
+        async tim(ten, loc, {gioi_han, tiep} = {}) {
           kiemPhamVi(ten, loc);
           lenh.push({ten, loc, tiep});
           if (loiNgan || loiPhan === ten) throw Error("DEMO lỗi nguồn riêng");
-          assert.equal(gioi_han, 500);
+          assert.equal(gioi_han, 100);
+          if (ten === "trang_thai_engine") {
+            const khoa = loc;
+            lenh.at(-1).khoa = khoa;
+            assert.ok(["abbyy", "chua_ro", "han_muc"].includes(khoa.ma));
+            if (loiPhan === khoa.ma) throw Error("DEMO lỗi nguồn riêng");
+            const dangGiu = Object.assign({}, ...(bang.han_muc_ngay ?? []).map(b => b.dang_giu ?? {}));
+            const b = khoa.ma === "han_muc" ? {dang_giu: JSON.stringify(dangGiu)}
+              : khoa.ma === "abbyy" ? tt : chuaRo && {...chuaRo, so_luot: String(chuaRo.so_luot), theo_ngay: JSON.stringify(chuaRo.theo_ngay)};
+            // API quản trị trả các hàng phẳng (không wrapper gia_tri của Python).
+            return {danh_sach: b ? [b] : [], tiep:null};
+          }
           const ds = (bang[ten] ?? []).filter(b => Object.entries(loc).every(([k, v]) => b[k] === v));
           const dau = Number(tiep ?? 0);
           // Chỉ trả một hàng để bắt buộc màn đọc hết phân trang.
@@ -80,11 +96,13 @@ async function dung({cauHinh = {}, phien = 4, loiLuu = null, loiDoc = false, loi
       },
     };
   }};
-  const man = await mount(goc, {KttCore: gia, dongHo: () => luc,
+  const api = dungSdk ? gia.engine("e_ocr") : undefined;
+  const man = await hienThi(goc, {KttCore: gia, sdk:api, engine:{ma:"e_ocr"}, signal,
+    goc_tai_nguyen:"https://core.demo/assets/bam-demo/", dongHo: () => luc,
     lapLai(ham, n) { assert.equal(n, 30000); chuKy = ham; return 123; },
     dungLap(ma) { assert.equal(ma, 123); daDong = true; },
   });
-  return {goc, man, lenh, ngan: gia.engine("e_ocr").ngan,
+  return {goc, man, lenh, signalCong: () => signalCong, ngan: gia.engine("e_ocr").ngan,
     input: ma => tim(goc, n => n.name === ma),
     form: () => tim(goc, n => n.tagName === "form"),
     button: text => tim(goc, n => n.tagName === "button" && n.textContent === text),
@@ -193,9 +211,9 @@ test("KttCore giả từ chối bảng pháp nhân thiếu ngữ cảnh", async 
   for (const phap_nhan_id of [undefined, null, "", "   ", 1]) {
     const loc = {phap_nhan_id};
     await assert.rejects(a.ngan.doc("luot_abbyy", loc), {ma: "NGAN_KHONG_HOP_LE"});
-    await assert.rejects(a.ngan.tim("luot_abbyy", {loc, gioi_han: 500}), {ma: "NGAN_KHONG_HOP_LE"});
+    await assert.rejects(a.ngan.tim("luot_abbyy", loc, {gioi_han: 100}), {ma: "NGAN_KHONG_HOP_LE"});
   }
-  assert.deepEqual(await a.ngan.tim("luot_abbyy", {loc: {phap_nhan_id: "DEMO-P"}, gioi_han: 500}),
+  assert.deepEqual(await a.ngan.tim("luot_abbyy", {phap_nhan_id: "DEMO-P"}, {gioi_han: 100}),
     {danh_sach: [], tiep: null});
   a.man.destroy();
 });
@@ -353,4 +371,82 @@ test("schema mọi cấp có mô tả, ví dụ; annotation không đổi hợp 
   kiem(schema);
   assert.match(schema.description, /Cấu trúc:.*abbyy.*thoi_han_giay.*tesseract.*Ví dụ đầy đủ/);
   assert.doesNotMatch(nguon, /\bAnh\s+(?:hãy|cần|vào)|\bbạn\b/);
+});
+
+test("MAN: ba thẻ, bàn phím, CSS khai ngoài và sdk Core cấp", async () => {
+  const a = await dung({dungSdk:true});
+  const tabs = duyet(a.goc).filter(n => n.role === "tab");
+  const panels = duyet(a.goc).filter(n => n.role === "tabpanel");
+  assert.equal(tabs.length, 3);
+  assert.deepEqual(panels.map(n => n.hidden), [false, true, true]);
+  await tabs[1].bam();
+  assert.deepEqual(panels.map(n => n.hidden), [true, false, true]);
+  tabs[1].events.keydown({key:"End", preventDefault() {}});
+  assert.equal(a.goc.ownerDocument.activeElement, tabs[2]);
+  assert.equal(tabs[2]["aria-selected"], "true");
+  assert.ok(duyet(a.goc).some(n => n.tagName === "link" && n.href === "https://core.demo/assets/bam-demo/ui/style.css"));
+  assert.ok(duyet(a.goc).every(n => !["script", "style"].includes(n.tagName)));
+  a.man.dung(); a.man.dung();
+  assert.equal(a.goc.textContent, "");
+});
+
+for (const ma of ["kiem_hot_folder", "kiem_tesseract"]) {
+  test(`MAN: ${ma} đang chạy/lỗi/quá hạn không báo đạt, không gửi trùng`, async () => {
+    const ten = ma === "kiem_hot_folder" ? "Kiểm tra Hot Folder" : "Kiểm tra Tesseract";
+    for (const trang_thai of ["DANG_CHAY", "LOI", "HUY"]) {
+      let soLan = 0;
+      const a = await dung({cauHinh:{abbyy:{thu_muc_vao:"C:/DEMO/nhan",thu_muc_ra:"C:/DEMO/tra"}},
+        thaoTac: async () => {soLan++; return {trang_thai, loi:{ma:"QUA_THOI_HAN",thong_diep:"DEMO-bi-mat"}};}});
+      await a.button(ten).bam();
+      assert.equal(duyet(a.goc).some(n => n["data-muc"] === "dat"), false);
+      assert.doesNotMatch(a.goc.textContent, /DEMO-bi-mat|QUA_THOI_HAN/);
+      if (trang_thai === "DANG_CHAY") {
+        assert.match(a.goc.textContent, /Core đang kiểm tra/);
+        await a.button(ten).bam(); assert.equal(soLan,1);
+      }
+      a.man.dung();
+    }
+  });
+}
+
+test("MAN: signal hủy SDK, timer, sự kiện và bỏ phản hồi thao tác đến muộn", async () => {
+  const controller = new AbortController();
+  let tra, signalTac;
+  const a = await dung({signal:controller.signal, thaoTac: (_, __, opts) => {
+    signalTac = opts.signal; return new Promise(r => {tra=r;});
+  }});
+  const bam = a.button("Kiểm tra Tesseract");
+  const doi = bam.bam();
+  controller.abort();
+  assert.equal(signalTac.aborted,true);
+  assert.equal(a.daDong(),true);
+  tra({dat:true,ma:"TESSERACT_DU_NGON_NGU"}); await doi;
+  await bam.bam();
+  await a.chuKy()();
+  assert.equal(a.goc.textContent, "");
+  assert.equal(a.goc.children.length, 0);
+});
+
+test("MAN: hủy khi đang khởi tạo không dựng lại màn hoặc tạo timer", async () => {
+  const controller = new AbortController();
+  let tra;
+  const cho = new Promise(r => {tra=r;});
+  const doi = dung({signal:controller.signal,docCho:cho});
+  controller.abort(); tra();
+  const a = await doi;
+  assert.equal(a.goc.children.length,0);
+  assert.equal(a.chuKy(),undefined);
+  a.man.dung();
+});
+
+test("MAN: hủy khi đang lưu không vẽ thông báo hay đọc ngăn tiếp", async () => {
+  const controller = new AbortController();
+  let tra;
+  const cho = new Promise(r => {tra=r;});
+  const a = await dung({signal:controller.signal,luuCho:cho});
+  const doi = a.form().bam("submit");
+  const soDoc = a.lenh.length;
+  controller.abort(); tra(); await doi;
+  assert.equal(a.goc.children.length,0);
+  assert.equal(a.lenh.length,soDoc);
 });

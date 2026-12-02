@@ -165,7 +165,8 @@ def test_core_gia_kiem_truoc_openpyxl(demo,monkeypatch,nl,ten,ma):
 
 @pytest.mark.parametrize('gui_kem',[True,False])
 @pytest.mark.parametrize('mime,trang_thai',[
-    (None, 'LOI'), ('application/vnd.ms-excel.sheet.macroenabled.12', 'XONG')])
+    (None, 'XONG'), ('application/vnd.ms-excel.sheet.macroenabled.12', 'XONG'),
+    ('text/plain', 'LOI')])
 def test_mime_xlsm_sdk(demo,gui_kem,mime,trang_thai):
     core=CoreGia()
     tep=core.them_tep('DEMO.xlsm',(demo/'sach-DEMO.xlsx').read_bytes(),mime)
@@ -177,7 +178,7 @@ def test_mime_xlsm_sdk(demo,gui_kem,mime,trang_thai):
     k=core.xem(viec_id)
     assert k['trang_thai']==trang_thai
     if trang_thai=='LOI':
-        assert k['loi']['ma']=='DAU_VAO_KHONG_HOP_LE' and k['ket_qua'] is None
+        assert k['loi']['ma']=='LOAI_TEP_KHONG_NHAN' and k['ket_qua'] is None
     assert tep['mime']==mime_goc
 
 

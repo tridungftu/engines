@@ -10,8 +10,8 @@ if not exist "%PY_GOC%" set "PY_GOC=python"
 set "BANH=%~1"
 if not defined BANH set "BANH=%ROOT%\e_kiem_excel\goi\e_kiem_excel\wheels"
 for %%I in ("%BANH%") do set "BANH=%%~fI"
-set "WHEEL=%ROOT%\docs\goi-gui-engine\sdk-2.5.0\kho_tri_thuc_sdk-2.5.0-py3-none-any.whl"
-"%PY_GOC%" -B -c "import hashlib,sys; assert hashlib.sha256(open(sys.argv[1], 'rb').read()).hexdigest()=='b235b513deb557f65f5a90c81e1d81e9b51799093fdaefb3bb5c5e1e954d2b55'" "%WHEEL%" || exit /b 1
+set "WHEEL=%ROOT%\docs\goi-gui-engine\sdk-2.8.0\kho_tri_thuc_sdk-2.8.0-py3-none-any.whl"
+"%PY_GOC%" -B -c "import hashlib,sys; assert hashlib.sha256(open(sys.argv[1], 'rb').read()).hexdigest()=='070700e4690643d48e4a1a20d9e69b9d9b201c0b35a15942c562197398149598'" "%WHEEL%" || exit /b 1
 if not exist "%ROOT%\.venv" mkdir "%ROOT%\.venv" || exit /b 1
 for /f "delims=" %%I in ('call "%PY_GOC%" -B -c "import tempfile,sys; print(tempfile.mkdtemp(prefix='kiem-excel-DEMO-', dir=sys.argv[1]))" "%ROOT%\.venv"') do set "TMP_DEMO=%%I"
 if not defined TMP_DEMO exit /b 1

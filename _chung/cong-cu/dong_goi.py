@@ -21,14 +21,14 @@ import zipfile
 SDK = "2.2.0"
 WHEEL = f"kho_tri_thuc_sdk-{SDK}-py3-none-any.whl"
 THU_MUC_SDK = f"docs/goi-gui-engine/sdk-{SDK}"
-# Bản SDK được kèm theo đợt phát hành; gói khai >=2.4.0 phải đi với SDK 2.5.0.
-CAC_SDK = ("2.2.0", "2.5.0")
+# Bản SDK được kèm theo đợt phát hành; gói khai >=2.4.0 đi với SDK 2.5.0 hoặc 2.8.0, >=2.7.0 đi với 2.8.0.
+CAC_SDK = ("2.2.0", "2.5.0", "2.8.0")
 CAC_ENGINE = ("e_hoa_don", "e_hoi_ai", "e_ocr", "e_trich_xuat", "e_doi_chieu", "e_tra_cuu", "e_mask", "e_kiem_excel", "e_phan_luong")
 TEP_GOC = {"engine.json", "README.md", "CHANGELOG.md", "NGUON.md",
            "requirements.lock", "cau_hinh.schema.json", ".gitattributes"}
 TEN_CAM = {".venv", "__pycache__", ".pytest-tmp", ".pytest_cache", "luu-tru"}
 # Gói kèm thư viện (phu_thuoc_python) cần SDK 2.4.0 trở lên phía Core.
-KHOANG_SDK = (">=2.2.0 <3.0.0", ">=2.4.0 <3.0.0")
+KHOANG_SDK = (">=2.2.0 <3.0.0", ">=2.4.0 <3.0.0", ">=2.7.0 <3.0.0")
 THOI_GIAN = (1980, 1, 1, 0, 0, 0)
 
 
@@ -203,7 +203,7 @@ def kiem_thu_vien(cac_tep, phieu, nen="windows"):
             raise LoiDongGoi("Gói có wheels/ nhưng phiếu chưa khai phu_thuoc_python.")
         return
     if (khai != {"lock": "requirements.lock", "wheels": "wheels"}
-            or phieu["tuong_thich"]["sdk"] != ">=2.4.0 <3.0.0"):
+            or phieu["tuong_thich"]["sdk"] not in (">=2.4.0 <3.0.0", ">=2.7.0 <3.0.0")):
         raise LoiDongGoi("Khai báo thư viện phải là lock requirements.lock, wheels wheels, SDK >=2.4.0.")
     raw = cac_tep["requirements.lock"]
     if any(b not in (10, 13) and not 32 <= b <= 126 for b in raw):
@@ -313,6 +313,8 @@ def dong_goi(repo, engines, ra, nhan, ref="HEAD", sdk=SDK, nen="windows"):
             raise LoiDongGoi("Phiếu sai mã, phiên bản hoặc khoảng SDK.")
         if phieu["tuong_thich"]["sdk"] == ">=2.4.0 <3.0.0" and sdk == "2.2.0":
             raise LoiDongGoi("Gói kèm thư viện cần SDK 2.4.0 trở lên; đóng gói với --sdk 2.5.0.")
+        if phieu["tuong_thich"]["sdk"] == ">=2.7.0 <3.0.0" and sdk != "2.8.0":
+            raise LoiDongGoi("Gói cần SDK 2.7.0 trở lên (màn/thao tác quản trị); đóng gói với --sdk 2.8.0.")
         kiem_ke_sql(cac_tep, phieu)
         kiem_thu_vien(cac_tep, phieu)
         if nen == "linux":

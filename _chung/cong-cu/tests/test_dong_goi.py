@@ -509,3 +509,37 @@ def test_phong_sai_cho_van_bi_chan(repo, tmp_path):
     tao_moc(repo)
     with pytest.raises(dg.LoiDongGoi):
         xuat(repo, tmp_path / "ra")
+
+
+W28 = "kho_tri_thuc_sdk-2.8.0-py3-none-any.whl"
+
+
+def them_sdk28(repo):
+    sdk = repo / "docs/goi-gui-engine/sdk-2.8.0"
+    sdk.mkdir(parents=True)
+    (sdk / W28).write_bytes(b"DEMO wheel 2.8")
+    (sdk / "SHA256SUMS.txt").write_bytes(f"{dg.sha256(b'DEMO wheel 2.8')}  {W28}\n".encode())
+
+
+def dat_khoang(repo, khoang):
+    p = duong_goi(repo) / "engine.json"
+    m = json.loads(p.read_bytes())
+    m["tuong_thich"]["sdk"] = khoang
+    p.write_text(json.dumps(m), encoding="utf-8")
+
+
+def test_khoang_27_dong_goi_voi_sdk_28(repo, tmp_path):
+    them_sdk28(repo)
+    dat_khoang(repo, ">=2.7.0 <3.0.0")
+    tao_moc(repo)
+    xuat(repo, tmp_path / "ra", sdk="2.8.0")
+    assert (tmp_path / "ra" / W28).read_bytes() == b"DEMO wheel 2.8"
+
+
+@pytest.mark.parametrize("sdk", ["2.2.0", "2.5.0"])
+def test_khoang_27_tu_choi_sdk_cu(repo, tmp_path, sdk):
+    them_sdk28(repo)
+    dat_khoang(repo, ">=2.7.0 <3.0.0")
+    tao_moc(repo)
+    with pytest.raises(dg.LoiDongGoi, match="2.8.0"):
+        xuat(repo, tmp_path / "ra", sdk=sdk)

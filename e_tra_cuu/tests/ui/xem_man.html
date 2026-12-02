@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'none'">
+<title>DEMO MAN · KttCore giả</title>
+<link rel="stylesheet" href="../../goi/e_tra_cuu/ui/style.css">
+<style>body{margin:0;padding:28px;background:#f4f6fa}body>p{max-width:1040px;margin:0 auto 20px;font:14px 'Segoe UI',sans-serif;color:#65778b}@media(max-width:640px){body{padding:16px}}</style>
+<p>DEMO · KttCore giả · 02/12/2026 · Chưa nối khung Core thật</p>
+<main></main>
+<script type="module">
+  import {hienThi} from '../../goi/e_tra_cuu/ui/index.js';
+  const p = '11111111-1111-4111-8111-111111111111';
+  const row = {id:'22222222-2222-4222-8222-222222222222',phap_nhan_id:p,ma_dot:'DEMO-MAN',trang_thai:'da_do',
+    chi_so:JSON.stringify({tra_loi_dung:{tu_so:12,mau_so:12},trich_dan_dung:{tu_so:12,mau_so:12},tu_choi_dung:{tu_so:6,mau_so:6},phan_loai_dung:{tu_so:20,mau_so:20}}),bao_cao:JSON.stringify({tep_id:'tep-DEMO'})};
+  let cauHinh = {phien_ban:1,quy_tac_nhom:{tep_id:'tep-quy-tac-DEMO',bam:'sha256:'+'a'.repeat(64)}}, phien = 1;
+  globalThis.KttCore = {engine(ma, {phap_nhan_id, signal} = {}) {
+    if (ma !== 'e_tra_cuu') throw Error('Sai engine DEMO');
+    const kiem = () => {if(signal?.aborted) throw Error('Đã hủy'); if(phap_nhan_id!==p) throw {status:403};};
+    return {cau_hinh:{
+      async doc() {return structuredClone({cau_hinh:cauHinh,phien_ban_cau_hinh:phien});},
+      async luu(v, ver) {if(ver!==phien) throw {status:409}; cauHinh=structuredClone(v); return {phien_ban_cau_hinh:++phien};}
+    }, ngan:{
+      async tim(bang, loc = {}, trang = {}) {kiem();if(bang!=='dot_kiem'||(trang.gioi_han??100)>100)throw Error('Sai API DEMO');return {danh_sach:[structuredClone(row)],tiep:null};},
+      async doc(bang, id) {kiem();if(bang!=='dot_kiem'||id!==row.id)throw Error('Sai ID DEMO');return {ban_ghi:structuredClone(row),row_version:1};}
+    }};
+  }};
+  const controller = new AbortController();
+  await hienThi(document.querySelector('main'), {engine:{ma:'e_tra_cuu'},signal:controller.signal,goc_tai_nguyen:'../../goi/e_tra_cuu/'});
+  const query = new URLSearchParams(location.search);
+  if (query.has('trang_thai')) {
+    document.querySelectorAll('[role="tab"]')[1].click();
+    document.querySelector('[name="phap_nhan_id"]').value=p;
+    const form = document.querySelector('[name="phap_nhan_id"]').closest('form');
+    form.dispatchEvent(new Event('submit',{cancelable:true}));
+  }
+  if (query.has('nang_cao')) document.querySelector('details').open=true;
+  document.documentElement.dataset.ketQua='da-dung-bang-KttCore-gia';
+</script>
+</html>

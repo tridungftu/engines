@@ -1,10 +1,11 @@
-"""Điểm vào SDK 2.2.0; cấu hình chụp theo việc, dữ liệu qua ngăn Core."""
+"""Điểm vào SDK >=2.7.0; cấu hình chụp theo việc, dữ liệu qua ngăn Core."""
 
 from copy import deepcopy
 import json
 import math
 from pathlib import Path
 import re
+from time import monotonic
 
 from kho_tri_thuc_sdk.engine import ChuaRo, Engine, LoiDuongTruyen, LoiNghiepVu, ViecDaHuy
 
@@ -116,7 +117,7 @@ app = Engine.tu_khai_bao("engine.json")
 
 
 def ghi_bai_do_demo(viec, ung_dung, *, ma_dot=None, gia_tri=None, cac_dot=None):
-    """Seam thuần cho test/cửa Core sau này, KHÔNG đăng ký API quản trị SDK.
+    """Seam thuần ghi bài đo; được bọc bởi thao tác quản trị SDK.
 
     Core kiểm quyền trước khi gọi; pháp nhân chỉ lấy từ ngữ cảnh việc.
     Không nhận pháp nhân từ dữ liệu bài đo, không ghi tự động từ pipeline.
@@ -132,6 +133,32 @@ def ghi_bai_do_demo(viec, ung_dung, *, ma_dot=None, gia_tri=None, cac_dot=None):
     if cac_dot is not None:
         return cap_nhat_cac_dot(ngan_viec, cac_dot)
     return lay_hoac_tao_dot(ngan_viec, ma_dot, gia_tri)
+
+
+@app.thao_tac_quan_tri("ghi_bai_do_demo")
+def thao_tac_ghi_bai_do_demo(tac):
+    """Giữ hai cách ghi đã kiểm; không nhận pháp nhân từ payload."""
+    dau_vao = tac.dau_vao
+    if set(dau_vao) == {"ma_dot", "gia_tri"}:
+        lenh = {"ma_dot": dau_vao["ma_dot"], "gia_tri": dau_vao["gia_tri"]}
+    elif set(dau_vao) == {"cac_dot"}:
+        lenh = {"cac_dot": dau_vao["cac_dot"]}
+    else:
+        raise LoiNghiepVu("TC_BAI_DO_KHONG_HOP_LE", "Bài đo DEMO không hợp lệ. Kiểm tra lại báo cáo.")
+    tac.kiem_huy()
+    bat_dau = monotonic()
+    try:
+        ket_qua = ghi_bai_do_demo(tac, app, **lenh)
+    except (LoiNghiepVu, LoiDuongTruyen, ViecDaHuy):
+        raise
+    except Exception:
+        raise LoiNghiepVu("ENGINE_LOI_XU_LY", "Chưa ghi được bài đo DEMO. Kiểm tra trạng thái tại Core trước khi thử lại.") from None
+    tac.kiem_huy()
+    if monotonic() - bat_dau >= 10:
+        raise LoiNghiepVu("QUA_THOI_HAN", "Ghi bài đo vượt thời hạn. Đọc lại trạng thái tại Core trước khi thử lại.")
+    cac_ket_qua = ket_qua if isinstance(ket_qua, list) else [ket_qua]
+    return {"ket_qua": [{"id": k.id, "row_version": k.row_version, "da_tao": k.da_tao}
+                         for k in cac_ket_qua]}
 
 
 def dang_ky_nang_luc(ung_dung):

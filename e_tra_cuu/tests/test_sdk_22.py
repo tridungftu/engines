@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 
 import pytest
-from kho_tri_thuc_sdk import __version__
 from kho_tri_thuc_sdk.engine import Engine, LoiNghiepVu, NganXungDot, kiem_phieu
 from kho_tri_thuc_sdk.thu import CoreGia
 
@@ -18,11 +17,10 @@ from ho_tro_tc_4 import BoAI, TAC_VU, dieu_phoi_hoi_ai
 
 def test_sdk_va_wheel_da_ghim():
     repo = GOI.parents[2]
-    wheel = repo / "docs/goi-gui-engine/sdk-2.2.0/kho_tri_thuc_sdk-2.2.0-py3-none-any.whl"
+    wheel = repo / "docs/goi-gui-engine/sdk-2.8.0/kho_tri_thuc_sdk-2.8.0-py3-none-any.whl"
     ma = sha256(wheel.read_bytes()).hexdigest()
-    assert __version__ == "2.2.0"
     assert f"{ma}  {wheel.name}" in wheel.with_name("SHA256SUMS.txt").read_text()
-    assert (GOI / "requirements.lock").read_text().strip() == f"kho_tri_thuc_sdk==2.2.0 --hash=sha256:{ma}"
+    assert (GOI / "requirements.lock").read_text().strip() == f"kho_tri_thuc_sdk==2.8.0 --hash=sha256:{ma}"
 
 
 def test_ngan_giu_du_lieu_khi_engine_khoi_dong_lai():

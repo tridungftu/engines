@@ -283,7 +283,7 @@ def chay_bo_do():
     for ca in corpus["kich_ban"]:
         quan_sat[ca["ma"]] = chay_ca(ca, corpus)
     cau_hinh_dot = {m: q["xuat"]["bam_cau_hinh"] for m, q in quan_sat.items()}
-    report = {"phien_ban": 1, "nhan": "DEMO", "moi_truong": "CoreGia SDK 2.2.0 / Local giả",
+    report = {"phien_ban": 1, "nhan": "DEMO", "moi_truong": "CoreGia SDK / Local giả",
         "da_duyet_nghiep_vu": False, "nhom_duoc_kich_hoat": [], "accuracy_model_that": None,
         "nguong_tin_cay_that": None, "core_that": "chua_kiem", "ly_do_chua_do_that": "Chưa có phép đo Core/model thật và bộ câu hỏi nghiệp vụ được duyệt.",
         "bam_bo_ca": bam((DEMO / "bo-ca-DEMO.json").read_bytes()),

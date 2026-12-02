@@ -3,11 +3,11 @@
   "loai": "engine",
   "ma": "e_doi_chieu",
   "ten": "Đối chiếu bản ký",
-  "phien_ban": "0.9.2",
+  "phien_ban": "0.10.0",
   "tuong_thich": {
     "core": ">=2.0.0 <3.0.0",
     "api": "v1",
-    "sdk": ">=2.4.0 <3.0.0"
+    "sdk": ">=2.7.0 <3.0.0"
   },
   "che_do_chay": "cuc_bo",
   "diem_vao": {
@@ -19,6 +19,12 @@
     "thu_muc": "."
   },
   "phu_thuoc_python": {"lock": "requirements.lock", "wheels": "wheels"},
+  "thao_tac_quan_tri": [],
+  "giao_dien_quan_tri": {
+    "diem_vao": "ui/index.js",
+    "tai_nguyen": ["ui/index.js", "ui/cau_hinh.js", "ui/loi_ocr.js", "ui/quan_tri.css"],
+    "quyen": "admin"
+  },
   "nang_luc": [
     {
       "ma": "doi_chieu.doc_docx@1",

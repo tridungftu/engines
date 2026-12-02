@@ -24,7 +24,7 @@ def test_bam_nguon_du_tep_khop_quy_uoc_lf():
     for bam, ten in bang:
         tep = that[ten]
         raw = tep.read_bytes()
-        if tep.suffix in {".py", ".md", ".json", ".js", ".sql", ".lock"} or tep.name == ".gitattributes":
+        if tep.suffix in {".py", ".md", ".json", ".js", ".css", ".sql", ".lock"} or tep.name == ".gitattributes":
             raw = raw.replace(b"\r\n", b"\n")
         assert sha256(raw).hexdigest() == bam, ten
 

@@ -1,3 +1,14 @@
+# Nguồn hiện hành MAN — 02/12/2026
+
+MAN 0.10.0: mã màn tái dùng UI-DC nội bộ; thêm điểm vào quản trị và CSS
+riêng, không thư viện mới, không thay pin/hash/wheel Pillow. Kiểm bằng
+SDK 2.8.0 wheel repo (SHA-256
+`070700e4690643d48e4a1a20d9e69b9d9b201c0b35a15942c562197398149598`,
+khớp SHA256SUMS.txt). `.venv` dùng system-site-packages cho công cụ test
+đã cấp; SDK và Pillow cài offline vào venv. Không tính đây là máy sạch
+đầy đủ. Các mục DC/SDK25 dưới đây giữ lịch sử; bản khai màn đã chuyển
+nguyên bytes sang `../../LUU-TRU/MAN/KHAI-SDK-2.1.json`.
+
 # Nguồn của gói Đối chiếu
 
 ## SDK25 — nguồn hiện hành, 22/11/2026
@@ -38,7 +49,7 @@ quyền phân phối, không suy thành giấy phép nguồn mở.
 <!-- DC-12-METADATA:DAU -->
 | Dependency | Nguồn khai trong metadata | Giấy phép | SHA-256 METADATA đã cài |
 |---|---|---|---|
-| `kho_tri_thuc_sdk==2.5.0` | wheel nội bộ trong repo | Nội bộ; chưa khai SPDX | `e2555310e7ec6a3069551b025599980806ae23304aca37eaa909ee138400be53` |
+| `kho_tri_thuc_sdk==2.8.0` | wheel nội bộ trong repo | Nội bộ; chưa khai SPDX | `e698c3487f6635827be276175524a3c4850bdd30d69c53bae26a3de4b84eb75a` |
 | `Pillow==12.3.0` | https://python-pillow.github.io | MIT-CMU | `2c4378001803cfac65809a50722d46e0da4ce8061e717f103e5d52734bab30f5` |
 | `pytest==9.1.1` | https://docs.pytest.org/en/latest/ | MIT | `c5d032518012789cabc870d46589aca3aeda36cf9fa4399ee88bda3d10438451` |
 | `packaging==26.3` | https://github.com/pypa/packaging | Apache-2.0 OR BSD-2-Clause | `70fdb89fc4d4a9a043bf7372b8972bcc883fddff34ab55e9cf80d73875384763` |
@@ -159,7 +170,7 @@ trừ chính kiểm kê. Tệp Word DEMO giữ nguyên bytes, không chuẩn hó
 |---|---|
 | `.gitattributes` | `ad36c2053c730c976bf6646750d57a0cbc0bb0d627c85bd3efd83887924186d6` |
 | `cau_hinh.schema.json` | `7d778dcd893cafe594e928eb277a04acf22f8e90132897203202c69b4b5361fc` |
-| `CHANGELOG.md` | `314644722d3e1d173c8c65d2a0811f2956b6feb836e8fd05ce16d45074e44c1d` |
+| `CHANGELOG.md` | `8f6f95a586d3576e9cd6591b99e01f4196b86c19265de60706b687e008464eee` |
 | `demo/DEMO-ban-chot.docx` | `e086e49c1dfad0cdfc702ab141a9de6123cbd123e4c7110df975b673e194bcaa` |
 | `demo/README.md` | `c55d1d9bb7381dd821b4a4c1fea1b129af974ae3c7f83acf35de6ef45fac64bf` |
 | `e_doi_chieu/__init__.py` | `a427fe739dab3a98c108b79f40f7a53328d504300979b71ccc900892064948b3` |
@@ -183,10 +194,9 @@ trừ chính kiểm kê. Tệp Word DEMO giữ nguyên bytes, không chuẩn hó
 | `e_doi_chieu/tu_dien.py` | `4ac5ec887ae9a732f2a69675ae69b9b28801a583b4310cb5986830e8ca874481` |
 | `e_doi_chieu/vi_tri.py` | `0efdfb41d3cc56e857ab74e49c8f8cbaa7f0d075267581f60ffb33232d148a97` |
 | `e_doi_chieu/xac_nhan.py` | `f56a2ce8328332c9411ebfd41a7847534fef415c55f7239cafeb14c76120613a` |
-| `engine.json` | `07a5db8d2a89f418cc7642b9eb2f84464061e9708ee7a26d2d57f4a3360515ad` |
+| `engine.json` | `f55dfd49ab5770b54154ba179dffcbb2d0399e6c887ae31b42027eb61ae4cda6` |
 | `ho_so_doi_chieu.schema.json` | `9114bf674c4d16189050eb3130453838b7bc1c2c22f6208a05e866df84adf776` |
-| `KHAI-SDK-2.1.json` | `b75e655661fe9928dfe028a45b87e1b59224220c620a9a0f8b9ff1032b6e9142` |
-| `README.md` | `aa0e9861651d94192f9ac0e5f8200f9ceb9731b8d9c400aa3958ad86af853123` |
+| `README.md` | `7d1a8ccbe78c737e6b3e20abb092c7b22d6ddb9c7d0157a97810d10eaee4f8d5` |
 | `requirements.lock` | `92b91342b1e77058fcaf93e69ef214c93f2453bd441b21e7a9207ab09f28e798` |
 | `sql/001_tao_ngan.sql` | `e71934770ec9664fa902782bd849a4a1d375e428602cff959691154ddb5f5f8e` |
 | `sql/002_xac_nhan.sql` | `276c8e0b24218e5396a27d6f2a2a678be5732b7e9e4890cfd5cf3bbb0eb0f540` |
@@ -197,9 +207,11 @@ trừ chính kiểm kê. Tệp Word DEMO giữ nguyên bytes, không chuẩn hó
 | `tham_chieu_ngan_0/cau_hinh.py` | `7fa55d80426ddfe67359009b1a8cde02ef2a85984ad0bad9658442cec75e2252` |
 | `tham_chieu_ngan_0/ngan.py` | `2a2d7468e034717c93e15385833209026c56e59b6007e23c538d4a31125947e0` |
 | `tra_loi_ai.schema.json` | `5ff270d3b997c5d5498be0f2b29cd851ad06cf8dbff81dab571b8eaaf97ca76f` |
-| `ui/cau_hinh.js` | `277b4d15699b0d9856dd6d867258926f1520c1e3782427f401f8a2936f2dc4a6` |
+| `ui/cau_hinh.js` | `cea3164a26a4aaa16961421ac32b1635482c2c372cf9b837f4530936b3169cf7` |
+| `ui/index.js` | `65abddce2c0da451a3417f35c5ab828e0ea614ca7e2d85299babb2859b6a0723` |
 | `ui/ket_qua.js` | `db596791e2e7f96188c3a18684c550792d346a811837333f8e5609868da95d51` |
-| `ui/loi_ocr.js` | `cd1d4e50013c514d0c1c038f23c0455bc3b33e6131ead6e9a12bde2a209dd480` |
+| `ui/loi_ocr.js` | `44e223c43f5c24c66b2c41fc605daf7a95f84369328c7d1fd4a79896bdd42d2c` |
+| `ui/quan_tri.css` | `15054d13b05bfde5fbdec4acefd09e9951a63b35944af58c6ff6b72f634395e7` |
 | `ui/soan_quy_tac.js` | `0bc4fbb76dbbda87b362393f303e73cc964129d296a87e038f7410a6044f7ba0` |
 | `van_ban_tai_lieu.schema.json` | `81a4e0852004e3fac5ee7e2ed23d07b5d704decaeecc2bce170dafd56042b977` |
 | `wheels/pillow-12.3.0-cp313-cp313-win_amd64.whl` | `1cca606cd25738df4ed873d5ad46bbdb3d83b5cbca291f6b4ff13a4df6b0bbe8` |

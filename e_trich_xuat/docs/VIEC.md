@@ -1007,3 +1007,110 @@ Thời gian thực tế TS-TX: **21/11/2026 21:42–22:17 (UTC+07), khoảng 0,5
 - SDK 2.2.0 `thu`: 4/5 đạt, exit 1; ví dụ hậu kiểm trả `DANG_CHAY` do thiếu hồ sơ tham chiếu, thuộc C-TX-06 đã ghi nhận. Kiểm chung chưa đạt.
 - Không có nút kiểm máy ngoài hoặc bí mật trong phạm vi UI-TX.
 - Cần Core: hỗ trợ nạp màn engine và hiển thị mô tả schema trong ô cấu hình chung (cửa D); xử lý C-TX-06 cho ví dụ hậu kiểm.
+
+
+## MAN — 02/12/2026, PR: chờ lead mở
+
+Kết luận: **Đạt phạm vi lát MAN** — bản **0.6.0** đã nối màn ngân sách và
+thao tác kiểm bộ tham số theo hợp đồng SDK 2.7; **đã kiểm bằng Core giả
+(CoreGia)** trên SDK 2.8.0. CLI chuẩn còn lỗi cũ C-TX-06 (4/5); chưa nạp
+hoặc nghiệm thu quyền/deadline trên Core thật. Không thay xử lý việc để
+làm xanh DEMO hậu kiểm.
+
+### Đã làm và phân loại màn
+
+| Thành phần | Phân loại | Kết quả MAN |
+|---|---|---|
+| `ui/cau_hinh.js` | Quản trị engine: ngân sách token | Bật qua `ui/index.js`; khai `giao_dien_quan_tri`, quyền `admin` |
+| `ui/soan_bo_tham_so.js` | Thành phần nhúng quản lý bộ tham số của module / Cài đặt bước | Giữ nguyên bytes, không khai trong màn/tài nguyên quản trị; chờ cửa nhúng Core |
+| `soan_bo.ham_thao_tac` | Bộ kiểm E1 thuần, ba lệnh đọc/nhập/kiểm | Đăng ký `@app.thao_tac_quan_tri("soan_bo_tham_so")`, 30 giây; giữ nguyên hàm/hành vi |
+
+- Engine chỉ có một màn quản trị hiện hữu; không thêm thẻ trạng thái/kiểm
+  dịch vụ giả. Điểm vào xuất `hienThi(root, {sdk, engine, signal,
+  goc_tai_nguyen})`, trả hàm dọn; ưu tiên SDK Core cấp, dự phòng KttCore
+  có signal. Hủy/tháo màn gỡ listener, dọn DOM, bỏ phản hồi muộn.
+- Đọc đúng phản hồi trình duyệt `{cau_hinh, phien_ban_cau_hinh}`, sửa khóa
+  `gia_tri` của màn cũ. Sau CAS 409, khóa Lưu đến khi tải lại cấu hình;
+  lỗi đọc có nút thử lại. Không đổi schema/nghiệp vụ ngân sách.
+- Tách CSS nhúng ra `ui/quan_tri.css`; chỉ khai ba tài nguyên quản trị.
+  Quét tĩnh bảo thủ theo AI-15: không mạng ngoài, primitive HTML động,
+  code động, lưu browser hay script/style nhúng. Không dùng hàm `_` SDK.
+- Nâng minor 0.5.3 → 0.6.0 và snapshot phiên bản kết quả DEMO tương ứng;
+  khoảng SDK `>=2.7.0 <3.0.0`. Bốn năng lực/tham số/đầu vào/đầu ra và mã
+  xử lý việc giữ nguyên. Runtime sửa/thêm **5 tệp** (kể cả manifest).
+- Chuyển `KHAI-SDK-2.1.json` nguyên bytes vào `LUU-TRU/MAN/`; đối chiếu
+  Git HEAD sau chuẩn hóa LF khớp. Giữ nguyên bộ kiểm và thành phần TS-TX,
+  requirements.lock và toàn bộ wheel Windows/Linux. Không dependency mới.
+- Test/công cụ ghim đường dẫn SDK cũ chuyển sang wheel 2.8.0, bỏ assertion
+  khóa số phiên bản SDK. Bộ Node cấu hình gọi điểm vào mới; thay adapter
+  năng lực giả của test TS-TX bằng `CoreGia.chay_thao_tac` thật.
+- Cập nhật README, CHANGELOG, NGUON/bảng băm; ảnh DEMO và kiểm kê bằng
+  chứng tại `docs/anh-man/`. Không có ngăn/migration nên không có kiểm kê
+  SQL; kiểm kê ảnh được ghi sau cùng bởi công cụ chụp.
+
+### Kết quả kiểm thật
+
+Môi trường: Windows x64, Python **3.13.14**, SDK **2.8.0**, Node **24.18.0**.
+Venv `.venv` cách ly system-site-packages; SDK cài offline đúng SHA-256
+`070700e4690643d48e4a1a20d9e69b9d9b201c0b35a15942c562197398149598`.
+Chín dependency runtime cài từ wheels/lock với hash; sáu gói kiểm đúng
+lock được đóng lại tạm từ distribution môi trường công cụ rồi cài offline
+vào venv. Chi tiết nguồn tại NGUON.md; `pip check` exit 0, không tải mạng.
+
+| Lệnh | Kết quả |
+|---|---|
+| `.venv/Scripts/python -B -X utf8 -m kho_tri_thuc_sdk.thu e_trich_xuat/goi/e_trich_xuat` | **4/5 ĐẠT, exit 1**; hậu kiểm độc lập từng ô DEMO → `DANG_CHAY`, mất quyền giữ việc; lỗi cũ C-TX-06 thiếu hồ sơ tham chiếu |
+| `.venv/Scripts/python -B -X utf8 -m pytest e_trich_xuat/tests -q --tb=short --basetemp=.pytest-tmp-man-chot` | **553 passed, 0 failed, 0 skipped**, 37,53 giây, exit 0 |
+| `.venv/Scripts/python -B -X utf8 e_trich_xuat/tests/kiem_doc_lap.py` | **ĐẠT, exit 0**, không import Core/kênh cũ, bytecode hoặc liên kết |
+| `node --test e_trich_xuat/tests/ui/*.test.mjs` | **24/24 passed, 0 skipped**, exit 0; 13 ca cấu hình/MAN + 11 ca TS-TX giữ nguyên |
+| `node e_trich_xuat/tests/ui/chup_anh_man.mjs` | **5/5 ảnh**, 0 lỗi JavaScript; CSP không script/style nhúng, không tràn ngang; kiểm dọn DOM bằng signal |
+| `.venv/Scripts/python -B -X utf8 _chung/cong-cu/sinh_danh_muc_engine.py --kiem` | **exit 1**, danh mục chung chưa khớp phiên bản mới; không ghi `_chung/**` theo giới hạn lát |
+| `git diff --check` | exit 0 |
+
+Ca mới kiểm ba lệnh thao tác thành công, đầu vào lỗi an toàn, nguồn E1 giả
+ném lỗi/timeout không báo thành công, đúng trần 64 KiB UTF-8/vượt một byte,
+trần kết quả 256 KiB, đọc/lưu CAS, chặn gửi lặp, hủy lúc đang đọc/lưu,
+không nhận phản hồi muộn, quét mã cấm và kiểm kê ảnh. Nguồn E1 là kiểm
+thuần, không gọi dịch vụ ngoài: ca timeout dùng nguồn giả ném TimeoutError
+và trả LOI chuẩn SDK, **không chứng nhận cắt cưỡng bức sau 30 giây** vì
+CoreGia chưa mô phỏng deadline này. Không thay hành vi handler để giả lập.
+
+Ảnh đã xem trực quan; tất cả gắn nhãn DEMO/KttCore giả:
+
+- [Màn rộng 1240 px](anh-man/MAN-rong.png), [màn hẹp 390 px](anh-man/MAN-hep.png).
+- [CAS xung đột](anh-man/MAN-xung-dot.png), [chưa cấu hình](anh-man/MAN-chua-cau-hinh.png), [lỗi đọc](anh-man/MAN-loi-doc.png).
+- [Kiểm kê bằng chứng](anh-man/kiem_ke.json); HTML/JS/CSS trang QA dùng tài nguyên thật qua HTTP loopback, không tải mạng ngoài.
+
+### Cần Core — MAN
+
+1. **C-MAN-TX-01, thành phần soạn bộ:** SDK 2.7/2.8 chưa có cửa khai thành
+   phần tùy biến nhúng vào quản lý bộ của module/Cài đặt bước. Cần host
+   nạp `ui/soan_bo_tham_so.js`, truyền `tham_so`, định danh module/loại/bản,
+   phiên bản CAS, callback lưu; nhận `bo_tham_so_json` + `bam_bo_tham_so`,
+   giữ tham số khác và bytes JSON sau băm. Bộ/lịch sử/kích hoạt thuộc module.
+   Không tự chế khóa manifest hoặc đưa thành phần này vào màn Admin Core.
+2. **C-MAN-TX-02, vận chuyển dữ liệu:** cửa E đã có nhưng **tổng đầu vào
+   JSON ≤64 KiB**. Hàm thuần vẫn nhận Excel ≤2 MiB/snapshot ≤64 KiB; base64
+   hoặc JSON bọc vượt trần bị Core từ chối trước handler, không cắt/chia
+   ngầm. Cần cửa tham chiếu tệp phù hợp và quyền module để hỗ trợ đầy đủ
+   TS-TX. Khi host nhúng được mở cần xử lý phong bì thao tác 2.7
+   `{trang_thai, ket_qua}`, không coi phong bì là kết quả bộ kiểm thuần.
+3. Cửa quản trị mới là **Admin Core**; không thay quyền Admin module/CAS
+   nguyên tử của module. Lead kiểm nạp gói, quyền và deadline 30 giây trên
+   Core thật; không có dịch vụ ngoài/bí mật mới cần Anh cấp.
+4. Giữ **C-TX-06** về tệp phụ CLI chuẩn; phần khai màn của C-TX-08 đã làm,
+   phần nghiệm thu Core thật còn mở. Linux chưa chạy trong phiên Windows.
+5. Lead sinh lại `_chung/docs/DANH-MUC-ENGINE-CHO-MODULE.md` bằng
+   `python _chung/cong-cu/sinh_danh_muc_engine.py` khi gộp. Không sinh tại
+   đây vì lệnh giao MAN cấm sửa `_chung/**`; không sửa tay danh mục.
+
+Lệch khỏi phiếu / quyết định tạm: chỉ một màn quản trị nên không tạo nhiều
+thẻ rỗng. Trình soạn và trần hàm thuần giữ nguyên; ghi giới hạn cửa E thay
+vì nới hợp đồng. Kiểm timeout bằng nguồn E1 giả, deadline thực chờ Core.
+Các lượt kiểm đang phát triển có lỗi assertion/cổng UI/bảng băm cũ; đã sửa
+và lượt đầy đủ cuối xanh như bảng trên. Không sửa SDK/Core/engine khác.
+Không xóa tệp (khai cũ được chuyển lưu trữ), không commit/push.
+
+Thời gian thực tế: **02/12/2026 12:38–12:54 (UTC+07), 0.28 giờ**;
+ước tính trong phiếu **2–4 giờ/engine**. Mốc cuối là chốt mã, kiểm và hồ sơ;
+PR: **chờ lead mở**.

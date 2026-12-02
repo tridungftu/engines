@@ -1,10 +1,10 @@
-# Trích thông tin hợp đồng — SDK25, bản 0.5.3 (Core cấp SDK 2.5.x)
+# Trích thông tin hợp đồng — bản 0.6.0 (SDK ≥ 2.7.0)
 
 LX-TX: lock dùng chung Windows/Linux; ba wheel biên dịch Linux ở
 `../../wheels-linux/`, ngoài gói Windows. Công cụ đóng gói của lead thay
 wheel theo nền; wheel thuần Python dùng chung từ `wheels/`.
 
-SDK25 dùng cửa công khai của SDK do Core cấp, giữ năng lực và nghiệp vụ hiện có. Xem [`../../cong-cu/README.md`](../../cong-cu/README.md) và
+MAN dùng cửa công khai của SDK do Core cấp, giữ năng lực và nghiệp vụ hiện có. Xem [`../../cong-cu/README.md`](../../cong-cu/README.md) và
 [`../../docs/TX-6-KET-QUA.md`](../../docs/TX-6-KET-QUA.md).
 Chỉ **đã kiểm bằng Core giả (CoreGia)**; T3/N1 máy thật chưa đo/chưa kiểm.
 
@@ -110,10 +110,10 @@ dùng Word, không OCR/AI hoặc gọi engine khác. Số lượt Cloud: **0**.
 Các DOCX hiếm có `vMerge continue` chứa chữ, `w:tr` không có `w:tc`, hoặc
 lệch `gridSpan` bị từ chối **cả tài liệu**, không bỏ riêng dòng/ô lỗi.
 
-## Cấu hình và kiểm SDK 2.5.0
+## Cấu hình và kiểm SDK 2.8.0
 
 `engine.json` khai `cau_hinh.schema: "cau_hinh.schema.json"`, yêu cầu SDK
-`>=2.4.0 <3.0.0`. Core kiểm schema và điền mặc định ngân sách **16.000**;
+`>=2.7.0 <3.0.0`. Core kiểm schema và điền mặc định ngân sách **16.000**;
 handler đọc đúng `viec.cau_hinh`, sao chép vào hồ sơ để thay đổi sau đó
 không ảnh hưởng việc cũ. Thiếu trường bắt buộc vẫn trả `CHUA_CAU_HINH`.
 Không có cache cấu hình nên không cần `@app.khi_doi_cau_hinh`.
@@ -122,10 +122,10 @@ Không còn bảng `cau_hinh` hoặc bảng ngăn TX khác; vì vậy không kha
 `ngan_du_lieu`, `du_lieu.goi_migration`, không có SQL/kiểm kê SQL.
 `KHAI-SDK-2.1.json`, `ngan.py`, `cau_hinh.py` tạm và script cổng DEMO cũ
 được giữ nguyên tại `../../LUU-TRU/TX-7/`, không nằm trên đường chạy.
-Màn `ui/cau_hinh.js` tiếp tục dùng
-`KttCore.engine("e_trich_xuat").cau_hinh.doc()/luu(gia_tri, phien_ban)`.
-SDK 2.5.0 chưa nhận khóa `giao_dien_quan_tri`; lead Core cần nối/review
-màn theo cổng chung (C-TX-08), không thêm khóa ngoài schema manifest.
+Màn ngân sách đã khai ở `giao_dien_quan_tri` với điểm vào `ui/index.js`.
+Cổng trình duyệt 2.7 dùng `cau_hinh.doc()` trả `{cau_hinh, phien_ban_cau_hinh}`
+và `cau_hinh.luu(gia_tri, phien_ban_cau_hinh)`. C-TX-08 phần khai màn được
+xử lý trong MAN; nghiệm thu nạp gói/quyền trên Core thật do lead kiểm tiếp.
 
 **Giới hạn SDK còn mở:**
 
@@ -147,7 +147,7 @@ kho wheel offline đã chuẩn bị cho nền tảng đang chạy:
 
 ```text
 python -m venv .venv
-.venv/Scripts/python -m pip install --no-index --no-deps docs/goi-gui-engine/sdk-2.5.0/kho_tri_thuc_sdk-2.5.0-py3-none-any.whl
+.venv/Scripts/python -m pip install --no-index --no-deps docs/goi-gui-engine/sdk-2.8.0/kho_tri_thuc_sdk-2.8.0-py3-none-any.whl
 .venv/Scripts/python -I -X utf8 -m pip install --isolated --no-index --find-links e_trich_xuat/goi/e_trich_xuat/wheels --require-hashes --only-binary :all: --no-deps -r e_trich_xuat/goi/e_trich_xuat/requirements.lock
 .venv/Scripts/python -m pip install --no-index --no-deps --find-links KHO_WHEEL_TEST -r e_trich_xuat/tests/requirements.lock
 .venv/Scripts/python -B -X utf8 -m kho_tri_thuc_sdk.thu e_trich_xuat/goi/e_trich_xuat
@@ -157,17 +157,17 @@ python -m venv .venv
 
 Ba lệnh cuối dùng Python trong `.venv` (`Scripts/python` trên Windows,
 `bin/python` trên Linux). Dùng `-B` hoặc `PYTHONDONTWRITEBYTECODE=1` để giữ
-gói sạch bytecode. SDK25 kiểm với Python 3.13.14, SDK 2.5.0 và phụ thuộc
+gói sạch bytecode. MAN kiểm với Python 3.13.14, SDK 2.8.0 và phụ thuộc
 offline. SDK do Core cấp, không có trong lock. Nguồn phụ thuộc/lock ở `NGUON.md`.
 
-Các test dùng ngăn/cấu hình của `CoreGia` 2.5.0, `dat_cau_hinh`,
+Các test dùng ngăn/cấu hình công khai của `CoreGia`, `dat_cau_hinh`,
 `gay_xung_dot_ngan`, `xem_ngan`, không dùng ngăn RAM tự viết. Giữ các ca
 hành vi cũ; ca xóa/RAM đổi sang cấm xóa/trạng thái và Core giữ dữ liệu qua
 app mới. Các ca trần byte của lõi dùng phiếu test riêng để đi tới handler,
 vì SDK mới đã chặn mọi chuỗi metadata dài trước handler; trần gói thật
 không đổi. Helper nạp hồ sơ DEMO chỉ phục vụ unit fixture, không có cổng
 CLI thay thế. **đã kiểm bằng Core giả (CoreGia)**; Linux/Core thật chưa kiểm.
-Kết quả SDK25 và giới hạn CLI chuẩn được ghi tại `../../docs/VIEC.md`.
+Kết quả MAN và giới hạn CLI chuẩn được ghi tại `../../docs/VIEC.md`.
 TX-7 **chưa đạt nghiệm thu** vì C-TX-06; kết quả cuối tại `../../docs/VIEC.md`.
 
 
@@ -195,7 +195,7 @@ Không ghi kết quả/bộ/lịch sử lên máy engine. E6/N1/Core thật chư
 Giữ hai chuỗi DOCX lõi thật hoặc PDF/OCR giả → chuẩn bị → Local AI giả →
 hậu kiểm → xuất `truong`, kiểm tệp JSON/Excel và snapshot sau đổi cấu hình.
 Node kiểm UI bằng KttCore giả; MayChuGia kiểm HTTP loopback, stdin, hủy,
-ACK lặp. Công cụ TX-6 chuyển cách nạp cấu hình sang CoreGia 2.5.0;
+ACK lặp. Công cụ TX-6 dùng cách nạp cấu hình công khai của CoreGia;
 không gọi model thật, không phát sinh lượt Cloud. T3/N1 máy thật chưa đo.
 `tests/kiem_may_sach.py --tao-venv` cài SDK vào venv mới và thư viện từ lock vào khu riêng. Tham số `--kho-wheel KHO_WHEEL` chọn kho CI ngoại tuyến
 bằng kho offline; trả lỗi nếu CLI chuẩn chưa đạt, không quy đổi thành đạt.
@@ -234,7 +234,7 @@ nhiệm đọc bộ ban đầu cùng phiên bản CAS và kiểm CAS nguyên t�
 bước (prompt, chọn trường...) do host giữ và ghép cùng hai trường xuất.
 
 Màn chỉ gọi `KttCore.engine("e_trich_xuat").thao_tac("soan_bo_tham_so", dauVao)`.
-Hàm thuần dự kiến `e_trich_xuat.soan_bo.ham_thao_tac(tac)` nhận `tac.dau_vao`:
+Hàm thuần `e_trich_xuat.soan_bo.ham_thao_tac(tac)` nhận `tac.dau_vao`:
 
 | Lệnh | Dữ liệu bắt buộc | Ý nghĩa |
 |---|---|---|
@@ -288,10 +288,46 @@ Mẫu bộ tối thiểu (dùng màn để tính băm sau khi sửa):
 {"phien_ban":1,"module":"module_demo","loai_hop_dong":"DEMO","phien_ban_bo":"demo-1","quy_tac":[],"cac_dong":[{"ma":"TT-01","nhom":"Thông tin chung","mo_ta":"Trích tên hợp đồng DEMO","tk":"tên","bk":"","dung":true,"muc":1,"bat_buoc":"","loai_tru":"","luon_cloud":false}]}
 ```
 
-Khai dự kiến tại `KHAI-SDK-2.1.json` mục TS-TX; không đổi `engine.json`.
-Core cần D2 + thao tác E có kiểm quyền; module cần host nhúng và callback
-CAS. Chưa có decorator quản trị ở SDK 2.5.0 nên không đăng ký giả vào runtime.
-Adapter CoreGia chỉ trong test. **đã kiểm bằng Core giả (CoreGia)**.
+Khai cũ được giữ nguyên tại `../../LUU-TRU/MAN/KHAI-SDK-2.1.json`.
+MAN đã đăng ký cửa E Admin Core cho `soan_bo_tham_so`; cửa nhúng D2 và
+phân quyền/lưu CAS theo module vẫn chờ Core. Thành phần soạn giữ nguyên
+tệp, chưa khai thành màn quản trị. **đã kiểm bằng Core giả (CoreGia)**.
 Ảnh dựng bằng KttCore giả: `../../docs/anh-ts-tx/`; tái dựng trang bằng
 `python -B e_trich_xuat/tests/ui/dung_anh_ts_tx.py`. Không có máy ngoài hoặc
 bí mật trong lát này; ca kết nối/mask 4 ký tự cuối không áp dụng cho TS-TX.
+
+## Màn quản trị trên Core — MAN
+
+Bản **0.6.0**, 02/12/2026, yêu cầu SDK `>=2.7.0 <3.0.0`, đã kiểm SDK 2.8.0.
+`ui/index.js` xuất `hienThi(root, {sdk, engine, signal, goc_tai_nguyen})`;
+ưu tiên `sdk` Core cấp, dự phòng `KttCore.engine(ma, {signal})`, trả hàm dọn.
+Engine hiện có đúng một màn quản trị ngân sách; không có màn trạng thái
+hoặc kiểm dịch vụ để gộp thêm thẻ. CSS ở `ui/quan_tri.css`, cả ba tài nguyên
+được liệt kê trong manifest. Không có script/style nhúng hoặc ghi ngăn.
+Hủy bằng signal tháo listener, dọn DOM và bỏ phản hồi đọc/lưu muộn.
+Sau CAS 409, phải bấm **Tải lại cấu hình** trước khi lưu tiếp.
+
+`@app.thao_tac_quan_tri("soan_bo_tham_so")` gọi nguyên hàm kiểm bộ hiện có,
+thời hạn khai **30 giây**, ba lệnh `doc_bo`, `nhap_excel`, `kiem_bo`.
+Cửa trả kết quả thao tác `{trang_thai, ket_qua}`; nội dung `ket_qua` giữ
+hành vi `{dat, bo, tham_so, loi, canh_bao}` cũ. Thao tác này dành cho Admin
+Core; chưa thay cửa quản lý bộ tham số theo module.
+
+**Giới hạn cửa E:** toàn bộ JSON UTF-8 đầu vào ≤64 KiB, đầu ra ≤256 KiB.
+Trần Excel 2 MiB và snapshot 64 KiB của hàm thuần vẫn giữ, nhưng payload
+base64/JSON vượt 64 KiB bị Core từ chối trước handler. Không cắt bộ, không
+chia yêu cầu hay tự chế cửa tải tệp. Cần Core bổ sung cách gửi tham chiếu
+tệp/host nhúng D2 theo quyền module để dùng đầy đủ trình soạn TS-TX.
+`ui/soan_bo_tham_so.js` giữ nguyên bytes, không khai vào `tai_nguyen` quản trị.
+
+Kiểm thêm: `node --test e_trich_xuat/tests/ui/*.test.mjs` và
+`node e_trich_xuat/tests/ui/chup_anh_man.mjs` (Chrome headless có sẵn,
+chỉ localhost DEMO; không là dependency runtime). Ảnh rộng/hẹp, thiếu
+cấu hình, lỗi đọc và CAS ở `../../docs/anh-man/`; `kiem_ke.json` tại đó
+kiểm bytes của bằng chứng. Không có SQL/ngăn riêng nên không có kiểm kê SQL.
+Mã manifest/đăng ký/màn/CSS thay đổi trong **5 tệp runtime**; công cụ/test
+và tài liệu ngoài runtime không đổi năng lực hoặc xử lý việc.
+
+**đã kiểm bằng Core giả (CoreGia)**; CLI chuẩn vẫn 4/5, lỗi C-TX-06 cũ.
+CoreGia chưa mô phỏng cắt cưỡng bức sau 30 giây; test nguồn giả ném timeout
+xác minh không báo thành công. Cần lead kiểm deadline và quyền trên Core thật.

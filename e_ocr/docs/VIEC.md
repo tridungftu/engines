@@ -4,6 +4,7 @@ Trạng thái dùng một trong: **Chờ làm / Đang làm / Chờ Anh / Chờ C
 
 | # | Việc | Mã yêu cầu | Trạng thái | Ghi chú |
 |---|---|---|---|---|
+| MAN | Bật màn và thao tác quản trị SDK >=2.7.0, kiểm SDK 2.8.0 | Anh Dũng 02/12/2026 | Xong 02/12/2026 trong phạm vi CoreGia/KttCore giả | PR: **chờ lead mở**, nhánh `codex/e_ocr-man`; không commit/push |
 | OCR-10 | Văn bản thuần không dò bảng; bảng kẻ không đều hạ thành đoạn văn | Quyết định Anh 24/11/2026 | Xong 24/11/2026 trong phạm vi CoreGia | PR: **chờ lead mở**, nhánh `codex/e_ocr-ocr-10`; không commit/push |
 | SDK25 | SDK 2.5.0 do Core cấp; lock/wheel, máy sạch và cửa SDK công khai | Phiếu SDK25 22/11/2026 | Xong 22/11/2026 trong phạm vi Windows/CoreGia | PR: **chờ lead mở**, nhánh `codex/e_ocr-sdk25`; không commit/push; bằng chứng bên dưới |
 | UI-OCR | Ba thẻ ABBYY / Tesseract / Hạn mức, hai nút kiểm nguồn và mô tả schema | AGENTS §4.13–14, phiếu UI §4 | Xong 21/11/2026 trong phạm vi CoreGia/KttCore giả | PR: **chờ lead mở**, nhánh `codex/e_ocr-ui-ocr`; không commit/push. Bằng chứng và Cần Core tại mục UI-OCR bên dưới |
@@ -23,6 +24,71 @@ Trạng thái dùng một trong: **Chờ làm / Đang làm / Chờ Anh / Chờ C
 | 4 | Bài máy test còn lại ca 1, 6, 8 | OCR-11 | Chờ Core / thiết kế | Ca 3 đã kiểm bằng Core giả ở OCR-5; ca 1 chờ thẻ trạng thái, ca 6 chờ Đối chiếu, ca 8 chờ bí mật/cầu nối có khóa |
 | 5 | Lát 9: ABBYY thật trên máy hiện tại bằng PDF DEMO (Anh đã cho phép mở kết nối tạm) | OCR-12 | Chờ làm | Không chép `in\ out\ jobs\ state\` |
 | 6 | Ghép Core (K1–K6) → nghiệm thu tổng thể | — | Chờ Core |  |
+
+## MAN — 02/12/2026
+
+Kết luận: **Đạt trong phạm vi được giao**, đã kiểm bằng Core giả (CoreGia)
+và KttCore giả trên SDK 2.8.0. Phiên bản **1.1.0**, PR: **chờ lead mở**,
+nhánh `codex/e_ocr-man`. Chỉ thay đổi `e_ocr/**`, không commit/push.
+
+Đã làm:
+- Phân loại màn UI-OCR: cấu hình máy, trạng thái, hạn mức và lượt chưa rõ
+  đều là quản trị; gộp một điểm vào `ui/index.js`, ba thẻ ABBYY/Tesseract/
+  Hạn mức. Không có thành phần soạn D2 riêng chờ Core; tham số enum nguồn
+  đọc vẫn do Core dựng, không khai cửa tự chế.
+- Hai thao tác `kiem_hot_folder` / `kiem_tesseract` đăng ký qua decorator
+  SDK, thời hạn 15 giây. Giữ nguyên hàm kiểm và đầu vào bản nháp; không
+  ghi cấu hình/ngăn/hạn mức, không gửi tài liệu OCR trong thao tác quản trị.
+- Đọc đúng phong bì cấu hình `cau_hinh`, CAS; dùng ngăn chỉ đọc theo API
+  `tim(bang, loc, trang)` (100 dòng/trang, đọc hết phân trang). Không dùng
+  `doc` với khóa nghiệp vụ. Nhận `XONG/LOI/DANG_CHAY`, không báo kiểm đạt giả.
+- CSS ngoài, đủ tài nguyên trong manifest, quét tĩnh mô phỏng Core theo
+  AI-15 (có ca âm). Hủy signal, sự kiện, timer và bỏ phản hồi đến muộn;
+  ba thẻ có bàn phím, tự mở thẻ có ô lỗi khi lưu.
+- Chuyển nguyên bytes `KHAI-SDK-2.1.json` sang `LUU-TRU/MAN/`. Giữ nguyên
+  năng lực, DEMO, schema cấu hình, ngăn/migration và lock/tám wheel.
+  53 băm nguồn, kiểm kê 54 tệp theo bytes thực tính sau cùng.
+- `.venv` riêng, Python 3.13.14, SDK 2.8.0 cài wheel offline và so SHA-256;
+  tám thư viện runtime cài từ wheel bằng require-hashes. Công cụ test có
+  sẵn chép offline, đối chiếu RECORD; không dùng system-site-packages.
+
+Kết quả thật (mã thoát của từng lệnh đều **0**, **0 skipped**):
+
+```text
+> .venv/Scripts/python -B -m kho_tri_thuc_sdk.thu e_ocr/goi/e_ocr
+6/6 [ĐẠT]; Engine e_ocr 1.1.0: mọi ví dụ chạy thử DEMO đều đạt.
+
+> .venv/Scripts/python -B -m pytest e_ocr/tests -q --basetemp=.pytest-tmp-man
+412 passed in 73.08s (0:01:13)
+
+> .venv/Scripts/python -B -X utf8 e_ocr/tests/kiem_doc_lap.py
+[ĐẠT] Gói e_ocr độc lập; không import Core/kênh cũ, không có tệp biên dịch sẵn.
+
+> node --test e_ocr/tests/ui/test_cau_hinh.mjs
+28 tests; 28 pass; 0 fail; 0 skipped.
+
+> .venv/Scripts/python -B -X utf8 e_ocr/tests/kiem_may_sach.py
+[ĐẠT] Máy sạch: SDK 2.8.0, thư viện riêng, 6/6 DEMO bằng Core giả (CoreGia) và Tesseract giả.
+```
+
+CLI SDK dùng **Tesseract thật vie+eng** với dữ liệu DEMO; pytest và máy
+sạch dùng các nguồn giả theo từng ca. Không chạy ABBYY/Core thật hoặc Linux.
+Không có lỗi DEMO cũ tái hiện ở lần này. Log và sáu ảnh ở [anh-man](anh-man/),
+bản rộng 1160px và hẹp 390px, đã xem ảnh: không tràn ngang, ba thẻ đúng.
+Chromium nạp ES module/CSS đã khai, SDK giả; 0 mạng ngoài, 0 lỗi trang,
+kiểm lưu/CAS/tải lại/nguồn/signal. [Ảnh hẹp](anh-man/05-abbyy-hep-loi.png).
+
+Lệch khỏi phiếu / quyết định tạm: không đổi nghiệp vụ. Năm tệp triển khai
+(chay.py, quan_tri.py, UI cấu hình/điểm vào/CSS); __init__.py chỉ nâng bản.
+Không sinh danh mục `_chung/docs/DANH-MUC-ENGINE-CHO-MODULE.md` vì phiếu MAN
+cấm sửa `_chung/**`; lead cần sinh lại khi tích hợp chung trước PR/CI.
+
+Cần Core / Chờ Anh: xem mục **Cần Core** đã cập nhật: kiểm hạn thao tác
+trong CoreGia và cửa SDK tra tiếp DANG_CHAY. Không có câu chờ Anh mới.
+Nghiệm thu cài gói/quét tĩnh/quyền Admin/hạn 15 giây trên Core thật còn lại.
+
+Thời gian thực tế: **12:38:00–12:54:06 ngày 02/12/2026**, khoảng **0.27 giờ**;
+ước tính phiếu **2–4 giờ**. Mốc kết thúc gồm cập nhật báo cáo và kiểm băm cuối.
 
 ## OCR-10 — 24/11/2026
 
@@ -140,7 +206,7 @@ Không commit/push; lead commit và mở PR.
 Thời gian thực tế: **0.57 giờ**, **22/11/2026 18:29:00–19:03:28**
 (giờ Việt Nam), so với **2–4 giờ ước tính** trong phiếu.
 
-## UI-OCR — 21/11/2026
+## UI-OCR — 21/11/2026 (lịch sử; cửa quản trị đã xử lý ở MAN)
 
 PR: **chờ lead mở**, nhánh `codex/e_ocr-ui-ocr`. Bắt đầu **21:26 ngày
 21/11/2026** theo lead; phiếu UI §4 ước tính **3 giờ**.
@@ -326,10 +392,18 @@ Cập nhật OCR-9, 15/11/2026; các mục OCR-8 cần ngăn/cấu hình đã đ
   `van_ban` chứa JSON ≤64 KiB cho `da_nhan`, `dang_giu`, `theo_ngay`, kiểm
   cấu trúc/số đếm; SQL dùng `text`, UI giải mã cùng biểu diễn. Khi thêm kiểu
   `json` cần thống nhất migration tiếp theo, không tự đổi hợp đồng SDK.
-- **SDK 2.2.0 chưa nhận `giao_dien_quan_tri` trong manifest.** Màn hiện có
-  `ui/cau_hinh.js` vẫn dùng `KttCore.engine("e_ocr").cau_hinh` với CAS, chỉ
-  đọc bảng phạm vi engine. Cần Core nạp màn, cấp `admin_core`, gọi `destroy`
-  khi đóng và kiểm trên trình duyệt thật; chưa tuyên bố màn đã nối.
+- **MAN 02/12/2026 đã khai màn và hai thao tác quản trị SDK 2.7.0.**
+  Màn ABBYY/Tesseract/Hạn mức đã bật trong manifest; không còn chờ cửa D/E.
+  Chưa nghiệm thu cài gói, quét tĩnh và phân quyền Admin trên Core thật.
+  Engine không có trình soạn D2 riêng cần cửa Core; enum nguồn đọc do Core dựng.
+- **Giới hạn CoreGia 2.8.0:** không tự cắt thao tác theo thời hạn manifest
+  (đã quan sát dịch vụ giả chạy 1,1 giây với hạn DEMO 1 giây vẫn trả XONG).
+  Test timeout trong MAN kiểm nguồn giả trả quá hạn/không kiểm đạt; cần
+  Core/SDK bổ sung cưỡng chế hạn để CoreGia tương đương Core thật. Giữ hạn
+  15 giây đã khai và cần nghiệm thu trên Core thật; không sửa SDK trong lát.
+- **DANG_CHAY:** API trình duyệt 2.7 được giao chưa có hàm tra tiếp trạng
+  thái thao tác theo `viec_id` dù HTTP đã có. Màn hiện đang kiểm, khóa nút,
+  không tự gửi lại; cần cửa SDK tra tiếp nếu muốn tự cập nhật kết quả muộn.
 - Cần lead/Core cài gói migration ba bảng `eng_e_ocr`, kiểm quyền pháp nhân,
   nâng gói và khởi động lại Core DEMO để xác nhận lưu bền. Đã kiểm bằng
   Core giả (CoreGia), không thay nghiệm thu PostgreSQL/Core thật.

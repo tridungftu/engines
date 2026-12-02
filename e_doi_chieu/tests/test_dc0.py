@@ -20,7 +20,7 @@ def test_cong_tam_da_luu_tru_khong_nam_trong_goi():
         assert (luu / ten).is_file()
         assert not (GOI / "e_doi_chieu" / ten).exists()
     # DC-10/11: bản khai chỉ màn/quyền, không khôi phục ngăn tạm vào runtime.
-    khai = json.loads((GOI / "KHAI-SDK-2.1.json").read_text(encoding="utf-8"))
+    khai = json.loads((ROOT / "e_doi_chieu/LUU-TRU/MAN/KHAI-SDK-2.1.json").read_text(encoding="utf-8"))
     assert "ngan_du_lieu" not in khai
     assert [m["ma"] for m in khai["giao_dien_quan_tri"]] == ["cau_hinh", "ket_qua", "loi_ocr"]
 
@@ -55,7 +55,7 @@ def test_chon_ngan_va_schema(monkeypatch):
 
 def test_manifest_khung():
     phieu = json.loads((GOI / "engine.json").read_text(encoding="utf-8"))
-    assert phieu["tuong_thich"]["sdk"] == ">=2.4.0 <3.0.0"
+    assert phieu["tuong_thich"]["sdk"] == ">=2.7.0 <3.0.0"
     assert "cau_hinh" not in {b["bang"] for b in phieu["ngan_du_lieu"]}
     assert phieu["chay_thu_demo"]
     assert [n["ma"] for n in phieu["nang_luc"]] == ["doi_chieu.doc_docx@1", "doi_chieu.nhan_cap@1", "doi_chieu.so_van_ban@1", "doi_chieu.phat_hien_sua_tay@1", "doi_chieu.chuan_bi_ai@1", "doi_chieu.phan_loai_diem_lech@1", "doi_chieu.xuat_ket_qua@1"]

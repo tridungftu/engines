@@ -10,14 +10,29 @@ const ngayGio = luc => new Intl.DateTimeFormat("vi-VN", {
 }).format(new Date(luc));
 
 export async function mount(goc, {
-  KttCore = globalThis.KttCore, dongHo = () => Date.now(),
+  sdk, signal, KttCore = globalThis.KttCore, dongHo = () => Date.now(),
   lapLai = globalThis.setInterval, dungLap = globalThis.clearInterval,
 } = {}) {
-  const cong = KttCore.engine("e_ocr");
+  const dieuKhien = new AbortController();
+  const cong = sdk ?? KttCore.engine("e_ocr", {signal: dieuKhien.signal});
   const doc = goc.ownerDocument;
   let phien = null, cauHinh = structuredClone(macDinh), daDong = false;
   const o = {}, loiO = {}, trangThaiKiem = {}, nutKiem = {}, lanKiem = {};
   let dangLuu = false, dangTai = false;
+  let chuKy;
+  function destroy() {
+    if (daDong) return;
+    daDong = true;
+    dieuKhien.abort();
+    signal?.removeEventListener("abort", destroy);
+    if (chuKy !== undefined) dungLap(chuKy);
+    goc.replaceChildren();
+  }
+  if (signal?.aborted) return {refresh() {}, destroy};
+  signal?.addEventListener("abort", destroy, {once: true});
+  function nghe(el, ten, ham) {
+    el.addEventListener(ten, ev => { if (!daDong) return ham(ev); }, {signal: dieuKhien.signal});
+  }
   function nut(ten, text, cha = goc) {
     const n = doc.createElement(ten);
     if (text !== undefined) n.textContent = text;
@@ -25,33 +40,35 @@ export async function mount(goc, {
     return n;
   }
   goc.replaceChildren();
-  goc.className = "ocr-ui";
-  const kieu = nut("style");
-  kieu.textContent = `
-    .ocr-ui{font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#203850;max-width:1100px;margin:auto;padding:24px;box-sizing:border-box;background:#f4f6f9}
-    .ocr-ui *{box-sizing:border-box}.ocr-ui h2{font-size:26px;margin:0 0 6px}.ocr-ui p{margin:8px 0 16px}.ocr-ui .ocr-mo-ta,.ocr-ui small{color:#60758b}
-    .ocr-ui .ocr-the{background:white;border:1px solid #d9e2ec;border-radius:12px;margin:24px 0;overflow:hidden;min-width:0}
-    .ocr-ui .ocr-dau{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 28px;border-bottom:1px solid #d9e2ec;flex-wrap:wrap}
-    .ocr-ui h3{font-size:21px;margin:0}.ocr-ui h4{font-size:17px;margin:18px 0 8px}.ocr-ui .ocr-than{padding:24px 28px}
-    .ocr-ui .ocr-luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}.ocr-ui label{display:block;font-weight:600}
-    .ocr-ui input:not([type=checkbox]),.ocr-ui select{display:block;width:100%;margin:8px 0;padding:12px 14px;font:inherit;color:inherit;background:white;border:1px solid #cbd8e7;border-radius:7px;min-width:0}
-    .ocr-ui input[type=checkbox]{accent-color:#203e5b;width:20px;height:20px;margin:0 10px 0 0;vertical-align:middle}
-    .ocr-ui small{display:block;font-size:14px;font-weight:400}.ocr-ui .ocr-loi{color:#a12d26;min-height:0;font-size:14px;font-weight:400}
-    .ocr-ui [aria-invalid=true]{border-color:#b63f35!important}.ocr-ui .ocr-nhan{border:1px solid #d9e2ec;border-radius:6px;padding:6px 10px;font-size:14px;background:#f4f6f9;color:#60758b}
-    .ocr-ui .ocr-nhan[data-muc=dat]{color:#08736b;background:#edf8f1;border-color:#d0eadd}.ocr-ui .ocr-nhan[data-muc=loi]{color:#a12d26;background:#fff2ef;border-color:#efd2cd}
-    .ocr-ui .ocr-nut{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px}.ocr-ui button{font:inherit;color:#203e5b;background:white;border:1px solid #cbd8e7;border-radius:7px;padding:11px 18px;cursor:pointer}
-    .ocr-ui button[type=submit]{background:#203e5b;color:white;border-color:#203e5b}.ocr-ui button:disabled{opacity:.55;cursor:default}
-    .ocr-ui button:focus-visible,.ocr-ui input:focus-visible,.ocr-ui select:focus-visible{outline:3px solid #588ac0;outline-offset:3px}
-    .ocr-ui .ocr-canh-bao{padding:12px 16px;background:#fff8e8;border:1px solid #efdba9;border-radius:7px;color:#8f5a00;font-size:14px}
-    .ocr-ui ul{padding-left:22px}.ocr-ui [role=status]{overflow-wrap:anywhere}
-    @media(max-width:640px){.ocr-ui{padding:14px}.ocr-ui .ocr-luoi{grid-template-columns:1fr}.ocr-ui .ocr-dau,.ocr-ui .ocr-than{padding:18px}.ocr-ui .ocr-nhan{max-width:100%}}
-  `;
+  goc.className = `${goc.className ?? ""} ocr-ui`.trim();
   nut("h2", "Cấu hình OCR");
   nut("p", "Ưu tiên ABBYY; dùng Tesseract khi nguồn ưu tiên không xử lý được.").className = "ocr-mo-ta";
   const form = nut("form");
   form.noValidate = true;
+  const cacThe = [], thanhThe = nut("div", undefined, form);
+  thanhThe.className = "ocr-cac-the";
+  thanhThe.setAttribute("role", "tablist");
+  thanhThe.setAttribute("aria-label", "Quản trị OCR");
+  function chonThe(i) {
+    cacThe.forEach(({bam, panel}, j) => {
+      bam.setAttribute("aria-selected", String(i === j));
+      bam.tabIndex = i === j ? 0 : -1; panel.hidden = i !== j;
+    });
+  }
   function the(tieuDe, bieuTuong, cha = form) {
     const the = nut("section", undefined, cha); the.className = "ocr-the";
+    const i = cacThe.length, bam = nut("button", tieuDe, thanhThe);
+    bam.type = "button"; bam.id = `ocr-the-${i}`; the.id = `ocr-noi-dung-${i}`;
+    bam.setAttribute("role", "tab"); bam.setAttribute("aria-controls", the.id);
+    the.setAttribute("role", "tabpanel"); the.setAttribute("aria-labelledby", bam.id);
+    cacThe.push({bam, panel: the});
+    nghe(bam, "click", () => chonThe(i));
+    nghe(bam, "keydown", ev => {
+      const j = ev.key === "Home" ? 0 : ev.key === "End" ? cacThe.length - 1
+        : ev.key === "ArrowRight" ? (i + 1) % cacThe.length
+        : ev.key === "ArrowLeft" ? (i + cacThe.length - 1) % cacThe.length : null;
+      if (j !== null) { ev.preventDefault(); chonThe(j); cacThe[j].bam.focus(); }
+    });
     const dau = nut("div", undefined, the); dau.className = "ocr-dau";
     nut("h3", bieuTuong + "  " + tieuDe, dau);
     const nhan = nut("span", "Chưa kiểm tra", dau); nhan.className = "ocr-nhan";
@@ -81,7 +98,7 @@ export async function mount(goc, {
     loi.setAttribute("aria-live", "polite");
     input.setAttribute("aria-describedby", goiY.id + " " + loi.id);
     o[ma] = input; loiO[ma] = loi;
-    input.addEventListener("input", () => {
+    nghe(input, "input", () => {
       const hopLe = kiemNhap();
       if (hopLe && thongBao.textContent === "Cần sửa các trường được đánh dấu trước khi lưu.") thongBao.textContent = "";
       const nhom = Object.hasOwn(macDinh.abbyy, ma) ? "abbyy" : "tesseract";
@@ -112,6 +129,7 @@ export async function mount(goc, {
   nutKiem.tesseract = nut("button", "Kiểm tra Tesseract", tessNut); nutKiem.tesseract.type = "button";
   nut("p", "Kiểm bộ cài và ngôn ngữ đã chọn; không nhận dạng tài liệu.", tess.than).className = "ocr-mo-ta";
   const muc = the("Hạn mức ABBYY", "◷"); muc.nhan.textContent = "30 ngày gần nhất";
+  chonThe(0);
   truong("han_muc_trang_30_ngay", "Hạn mức trang trong 30 ngày", "number", luoi(muc.than), "Từ 0 đến 5.000 trang; đặt 0 để chuyển sang nguồn dự phòng.", "5000", 0, 5000);
   const hanMuc = nut("p", "Đang đọc hạn mức…", muc.than); hanMuc.setAttribute("role", "status");
   nut("h4", "Các lượt đang chờ đối chiếu", muc.than);
@@ -154,14 +172,20 @@ export async function mount(goc, {
     TESSERACT_QUA_THOI_HAN: "Kiểm tra quá thời hạn · thử lại Tesseract",
   };
   for (const [nhom, ma] of [["abbyy", "kiem_hot_folder"], ["tesseract", "kiem_tesseract"]]) {
-    nutKiem[nhom].addEventListener("click", async () => {
+    nghe(nutKiem[nhom], "click", async () => {
       if (nutKiem[nhom].disabled || !kiemNhap(nhom, nhom === "abbyy")) return;
       const lan = lanKiem[nhom] = (lanKiem[nhom] ?? 0) + 1;
       nutKiem[nhom].disabled = true;
       const nhan = trangThaiKiem[nhom]; nhan.textContent = "Đang kiểm tra…"; nhan.setAttribute("data-muc", "cho");
       try {
-        const kq = await cong.thao_tac(ma, {[nhom]: giaTriNhap()[nhom]});
+        const tt = await cong.thao_tac(ma, {[nhom]: giaTriNhap()[nhom]}, {signal: dieuKhien.signal});
         if (daDong || lan !== lanKiem[nhom]) return;
+        if (tt?.trang_thai === "DANG_CHAY") {
+          nhan.textContent = "Core đang kiểm tra. Chưa có kết quả; không gửi lại thao tác đang chạy.";
+          return;
+        }
+        if (tt?.trang_thai !== "XONG") throw Error("Chưa có kết quả kiểm.");
+        const kq = tt.ket_qua;
         const maDat = nhom === "abbyy" ? "HOT_FOLDER_TRUY_CAP_DUOC" : "TESSERACT_DU_NGON_NGU";
         const maLoi = nhom === "abbyy" ? ["HOT_FOLDER_KHONG_TRUY_CAP"] : ["TESSERACT_CHUA_DUNG_DUOC", "TESSERACT_QUA_THOI_HAN"];
         const hopLe = (kq?.dat === true && kq?.ma === maDat) || (kq?.dat === false && maLoi.includes(kq?.ma));
@@ -173,14 +197,17 @@ export async function mount(goc, {
           ? "Chờ Core hỗ trợ nút kiểm tra nguồn OCR."
           : "Không kiểm tra được nguồn. Kiểm tra engine rồi thử lại.";
         nhan.setAttribute("data-muc", "loi");
-      } finally { if (!daDong && lan === lanKiem[nhom]) nutKiem[nhom].disabled = false; }
+      } finally {
+        if (!daDong && lan === lanKiem[nhom] && !nhan.textContent.startsWith("Core đang kiểm tra")) nutKiem[nhom].disabled = false;
+      }
     });
   }
 
   async function taiCauHinh() {
     const data = await cong.cau_hinh.doc();
+    if (daDong) return;
     phien = data?.phien_ban_cau_hinh ?? null;
-    const giaTri = data?.gia_tri ?? {};
+    const giaTri = data?.cau_hinh ?? {};
     cauHinh = {
       abbyy: {...macDinh.abbyy, ...giaTri.abbyy},
       tesseract: {...macDinh.tesseract, ...giaTri.tesseract},
@@ -204,20 +231,21 @@ export async function mount(goc, {
     const ds = [];
     let tiep = null;
     do {
-      const trang = await cong.ngan.tim(bang, {loc, gioi_han: 500, tiep});
-      ds.push(...trang.danh_sach.map(b => b.gia_tri));
+      const trang = await cong.ngan.tim(bang, loc, {gioi_han: 100, tiep});
+      if (daDong) return [];
+      ds.push(...trang.danh_sach.map(b => b.gia_tri ?? b));
       tiep = trang.tiep;
     } while (tiep != null);
     return ds;
   }
 
   async function refresh() {
+    if (daDong) return;
     await Promise.all([
       (async () => {
         try {
-          const tt = await cong.ngan.doc("trang_thai_engine", {ma: "abbyy"});
+          const [b] = await timHet("trang_thai_engine", {ma: "abbyy"});
           if (daDong) return;
-          const b = tt?.gia_tri;
           const luc = Date.parse(b?.luc_kiem);
           if (!Number.isFinite(luc) || dongHo() - luc > 90000 || luc > dongHo() + 5000) {
             trangThai.textContent = "ABBYY: chưa có cập nhật gần đây.";
@@ -233,12 +261,12 @@ export async function mount(goc, {
       (async () => {
         try {
           const [ngay, mocHanMuc] = await Promise.all([
-            timHet("han_muc_ngay", {}), cong.ngan.doc("trang_thai_engine", {ma: "han_muc"}),
+            timHet("han_muc_ngay", {}), timHet("trang_thai_engine", {ma: "han_muc"}),
           ]);
           if (daDong) return;
           const moc = Math.floor(dongHo() / 1000) - 30 * 86400;
           let daDung = 0;
-          const dangGiu = Object.values(JSON.parse(mocHanMuc?.gia_tri?.dang_giu ?? "{}"))
+          const dangGiu = Object.values(JSON.parse(mocHanMuc[0]?.dang_giu ?? "{}"))
             .reduce((a, b) => a + b, 0);
           for (const b of ngay) {
             const dauNgay = Date.parse(b.ngay + "T00:00:00Z") / 1000;
@@ -254,9 +282,8 @@ export async function mount(goc, {
       })(),
       (async () => {
         try {
-          const tt = await cong.ngan.doc("trang_thai_engine", {ma: "chua_ro"});
+          const [b] = await timHet("trang_thai_engine", {ma: "chua_ro"});
           if (daDong) return;
-          const b = tt?.gia_tri;
           danhSach.replaceChildren();
           const soLuot = Number(b?.so_luot ?? 0);
           if (!soLuot) nut("li", "Không có lượt chưa rõ kết quả.", danhSach);
@@ -279,11 +306,13 @@ export async function mount(goc, {
     ]);
   }
 
-  form.addEventListener("submit", async event => {
+  nghe(form, "submit", async event => {
     event.preventDefault();
     if (luu.disabled) return;
     if (dangLuu || dangTai) return;
     if (!kiemNhap()) {
+      const maLoi = Object.keys(o).find(ma => o[ma].getAttribute("aria-invalid") === "true");
+      chonThe(maLoi === "han_muc_trang_30_ngay" ? 2 : Object.hasOwn(macDinh.tesseract, maLoi) ? 1 : 0);
       thongBao.textContent = "Cần sửa các trường được đánh dấu trước khi lưu.";
       return;
     }
@@ -292,11 +321,13 @@ export async function mount(goc, {
     luu.disabled = true;
     try {
       const ketQua = await cong.cau_hinh.luu(moi, phien);
+      if (daDong) return;
       phien = ketQua.phien_ban_cau_hinh;
       cauHinh = moi;
       thongBao.textContent = "Đã lưu cấu hình OCR.";
       await refresh();
     } catch (loi) {
+      if (daDong) return;
       if (loi?.ma === "NGAN_XUNG_DOT" || loi?.status === 409) {
         thongBao.textContent = "Cấu hình đã được người khác sửa. Hãy bấm Tải lại cấu hình trước khi lưu lại.";
         dangLuu = false; taiLai.disabled = false;
@@ -307,15 +338,16 @@ export async function mount(goc, {
     dangLuu = false; taiLai.disabled = false;
     if (!daDong) luu.disabled = false;
   });
-  taiLai.addEventListener("click", async () => {
+  nghe(taiLai, "click", async () => {
     if (dangTai || dangLuu || daDong) return;
     dangTai = true; taiLai.disabled = true; luu.disabled = true;
     try {
       await taiCauHinh();
+      if (daDong) return;
       thongBao.textContent = "Đã tải lại cấu hình.";
       await refresh();
     } catch {
-      thongBao.textContent = "Chưa đọc được cấu hình. Hãy thử lại.";
+      if (!daDong) thongBao.textContent = "Chưa đọc được cấu hình. Hãy thử lại.";
     } finally {
       dangTai = false;
       if (!daDong) taiLai.disabled = false;
@@ -324,11 +356,11 @@ export async function mount(goc, {
   try {
     await taiCauHinh();
   } catch {
-    thongBao.textContent = "Chưa đọc được cấu hình. Hãy bấm Tải lại cấu hình.";
+    if (!daDong) thongBao.textContent = "Chưa đọc được cấu hình. Hãy bấm Tải lại cấu hình.";
   }
   await refresh();
-  const chuKy = lapLai(() => { if (!daDong) void refresh(); }, 30000);
-  return {refresh, destroy() { daDong = true; dungLap(chuKy); goc.replaceChildren(); }};
+  if (!daDong) chuKy = lapLai(() => { if (!daDong) void refresh(); }, 30000);
+  return {refresh, destroy};
 }
 
 export default mount;

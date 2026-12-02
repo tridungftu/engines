@@ -12,8 +12,8 @@ from phu_thuoc_python import doc_lock, kiem_goi_phu_thuoc
 sys.dont_write_bytecode = True
 GOC = Path(__file__).resolve().parents[2]
 GOI = GOC / "e_trich_xuat/goi/e_trich_xuat"
-THU_MUC_SDK = GOC / "docs/goi-gui-engine/sdk-2.5.0"
-WHEEL_SDK = THU_MUC_SDK / "kho_tri_thuc_sdk-2.5.0-py3-none-any.whl"
+THU_MUC_SDK = GOC / "docs/goi-gui-engine/sdk-2.8.0"
+WHEEL_SDK = THU_MUC_SDK / "kho_tri_thuc_sdk-2.8.0-py3-none-any.whl"
 NEN = "windows" if sys.platform == "win32" else "linux"
 
 
@@ -36,7 +36,8 @@ def main(bo_demo=None, thu_vien=None, kho_wheel=None):
     assert sys.prefix != sys.base_prefix, "Cần venv mới."
     cfg = Path(sys.prefix, "pyvenv.cfg").read_text(encoding="utf-8")
     assert "include-system-site-packages = false" in cfg.lower()
-    assert version("kho_tri_thuc_sdk") == "2.5.0", "Venv kiểm cần wheel SDK 2.5.0 đã cấp."
+    from kho_tri_thuc_sdk.engine import Engine
+    assert callable(getattr(Engine, "thao_tac_quan_tri", None)), "SDK cần cửa thao tác quản trị 2.7 trở lên."
     kiem_bam_sdk()
     kiem_goi_phu_thuoc(GOI, NEN, kho_wheel)
     for ten, ghim in doc_lock(GOI / "requirements.lock").items():
@@ -75,7 +76,7 @@ def main(bo_demo=None, thu_vien=None, kho_wheel=None):
     if sdk.returncode:
         print("[CHƯA ĐẠT] CLI SDK chuẩn còn thiếu nạp tệp phụ DEMO (C-TX-06).")
         return sdk.returncode
-    print("[ĐẠT] Venv mới: SDK 2.5.0, thư viện cài offline từ lock vào khu riêng; DEMO chuẩn đạt.")
+    print("[ĐẠT] Venv mới: SDK có cửa quản trị 2.7 trở lên, thư viện cài offline từ lock vào khu riêng; DEMO chuẩn đạt.")
     print("đã kiểm bằng Core giả (CoreGia); chưa chứng nhận máy OS sạch, Linux/CI/Core thật.")
     return 0
 

@@ -18,8 +18,8 @@ GOI = Path(__file__).resolve().parents[1] / "goi/e_doi_chieu"
 
 def test_sdk_va_wheel_dung_ban():
     # Kiem ban phat hanh offline, khong rang buoc phien ban SDK dang chay.
-    sdk = GOI.parents[2] / "docs/goi-gui-engine/sdk-2.5.0"
-    wheel = sdk / "kho_tri_thuc_sdk-2.5.0-py3-none-any.whl"
+    sdk = GOI.parents[2] / "docs/goi-gui-engine/sdk-2.8.0"
+    wheel = sdk / "kho_tri_thuc_sdk-2.8.0-py3-none-any.whl"
     expected = next(l.split()[0] for l in (sdk / "SHA256SUMS.txt").read_text().splitlines()
                     if l.endswith(wheel.name))
     assert hashlib.sha256(wheel.read_bytes()).hexdigest() == expected

@@ -1,8 +1,11 @@
-# Đối chiếu bản ký — SDK 2.5.0, DC-11, phiên bản 0.9.2 chưa phát hành
+# Đối chiếu bản ký — MAN, phiên bản 0.10.0 chưa phát hành
 
-Core cấp SDK 2.5.x khi chạy. Dependency Pillow giữ nguyên phiên bản/băm,
+Core cấp SDK >=2.7.0 <3.0.0 khi chạy; lát MAN kiểm trên SDK 2.8.0. Dependency Pillow giữ nguyên phiên bản/băm,
 Core cài offline từ `requirements.lock` và `wheels/`; SDK không nằm trong lock.
 Kiểm SDK25 bằng Python 3.13, SDK 2.5.0 và Core giả (CoreGia); chưa nối Core thật.
+
+Các mục DC/SDK25 bên dưới giữ lịch sử triển khai. Hợp đồng màn hiện hành
+ở mục **Màn quản trị trên Core — MAN** cuối tài liệu.
 
 ## Học lỗi OCR có duyệt — DC-11
 
@@ -22,7 +25,7 @@ Core giả (CoreGia), chỉ DEMO, 0 Cloud; chưa nghiệm thu Core thật.
 ## Màn và xác nhận — DC-10
 
 Hai màn `ui/cau_hinh.js`, `ui/ket_qua.js` dùng `KttCore.engine("e_doi_chieu")`,
-nạp như màn module. Khai màn/quyền đề nghị tại `KHAI-SDK-2.1.json` mới;
+nạp như màn module. Khai màn/quyền đề nghị tại `../../LUU-TRU/MAN/KHAI-SDK-2.1.json` (lưu trữ MAN);
 không thêm khóa UI chưa được SDK hỗ trợ vào manifest 2.0. Cấu hình lưu
 qua schema/CAS, xung đột khóa lưu tới khi tải lại. Bảy trường bộ kiểm
 đã ghim được giữ nguyên, không hiển thị mã/băm/phiên bản trong form giới
@@ -78,8 +81,8 @@ DC-6 của AI-12; hậu kiểm Đối chiếu vẫn kiểm riêng offset/map ngu
 sàn mức. Đã kiểm bằng Core giả (CoreGia), gồm handler Hỏi AI từ main với
 provider Local giả; 0 Cloud, chưa chứng nhận chất lượng model/Core thật.
 
-SDK chưa hỗ trợ cột `json`, khóa UI `giao_dien_quan_tri` trong phiếu hoặc
-cấu hình riêng từng ví dụ CLI. DEMO hiện chỉ đọc Word nên không cần cấu
+Ghi chú lịch sử SDK25: chưa hỗ trợ cột `json` và cấu hình riêng từng ví dụ CLI.
+MAN đã khai cửa màn quản trị chính thức, xem mục MAN bên dưới. DEMO hiện chỉ đọc Word nên không cần cấu
 hình. Bản khai cũ giữ lịch sử; DC-10 phía trên đã có hai màn, màn danh
 mục OCR còn DC-11. Quyền tệp con/provenance OCR vùng, xác nhận chỉ-thêm
 và mapping chặn hiệu lực tiếp tục cần Core.
@@ -748,3 +751,34 @@ TS-DC trong `../../docs/VIEC.md`.
 node --test e_doi_chieu/tests/ui/ts_dc.test.mjs
 node e_doi_chieu/tests/ui/dung_anh_ts_dc.mjs
 ```
+
+## Màn quản trị trên Core — MAN
+
+Bản 0.10.0 khai một `giao_dien_quan_tri` quyền `admin`, điểm vào
+`ui/index.js`, hai thẻ **Cấu hình** và **Lỗi OCR thường gặp**. Core nạp
+`hienThi(root, {sdk, engine, signal, goc_tai_nguyen})`; dọn màn hủy các
+lượt đọc/lưu qua signal, không vẽ phản hồi cũ. CSS là tài nguyên riêng
+`ui/quan_tri.css`; chỉ bốn tệp quản trị khai trong danh sách tài nguyên.
+Cấu hình đọc/lưu CAS qua SDK, giữ hành vi/trần của UI-DC.
+
+Danh mục OCR chỉ đọc: nhập mã UUID pháp nhân do quản trị Core cấp rồi
+bấm **Xem danh mục**. Màn gọi `KttCore.engine` với `phap_nhan_id` rõ ràng,
+Core kiểm quyền; đổi mã lập tức hủy lượt cũ và xóa danh mục. Phân trang
+qua `ngan.tim(ngan, loc, trang)` đúng SDK 2.7. Không suy quyền từ UUID.
+SDK màn quản trị chưa có cửa liệt kê/chọn pháp nhân theo tên; cần Core
+bổ sung bộ chọn chung để thay thao tác nhập mã này.
+
+`thao_tac_quan_tri` rỗng: không có hàm kiểm dịch vụ/quản trị độc lập.
+`loi_ocr.de_xuat/duyet` và `xac_nhan.py` cần cổng tin cậy C-DC-03/Q14
+(danh tính, quyền hồ sơ, thời điểm, nguồn đã duyệt), chưa thể đăng ký
+bằng `tac.dau_vao/ngan/cau_hinh`. Không tạo thao tác giả hoặc nhận quyền
+người dùng tự khai; ca thành công/lỗi/quá hạn dịch vụ quản trị không áp dụng.
+
+Giữ nguyên `ui/ket_qua.js` cho hồ sơ/module và `ui/soan_quy_tac.js` cho
+Cài đặt bước TS-DC. SDK 2.7/2.8 chưa có cửa nạp hai thành phần này:
+không khai chúng làm màn quản trị. Bản khai cũ được chuyển nguyên bytes
+vào `../../LUU-TRU/MAN/`, không xóa. Chi tiết cần Core tại
+`../../docs/VIEC.md`, mục MAN.
+
+Đã kiểm bằng Core giả (CoreGia), DOM/KttCore giả; ảnh DEMO màn rộng/hẹp
+ở `../../docs/anh-man/`. Chưa kiểm trong trình duyệt Core thật.

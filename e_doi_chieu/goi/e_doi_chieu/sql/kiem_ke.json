@@ -1,5 +1,5 @@
 {
-  "phien_ban": "0.9.2",
+  "phien_ban": "0.10.0",
   "tep": [
     {
       "duong_dan": ".gitattributes",
@@ -13,8 +13,8 @@
     },
     {
       "duong_dan": "CHANGELOG.md",
-      "bytes": 29478,
-      "sha256": "314644722d3e1d173c8c65d2a0811f2956b6feb836e8fd05ce16d45074e44c1d"
+      "bytes": 30097,
+      "sha256": "8f6f95a586d3576e9cd6591b99e01f4196b86c19265de60706b687e008464eee"
     },
     {
       "duong_dan": "demo/DEMO-ban-chot.docx",
@@ -133,8 +133,8 @@
     },
     {
       "duong_dan": "engine.json",
-      "bytes": 10041,
-      "sha256": "07a5db8d2a89f418cc7642b9eb2f84464061e9708ee7a26d2d57f4a3360515ad"
+      "bytes": 10241,
+      "sha256": "f55dfd49ab5770b54154ba179dffcbb2d0399e6c887ae31b42027eb61ae4cda6"
     },
     {
       "duong_dan": "ho_so_doi_chieu.schema.json",
@@ -142,19 +142,14 @@
       "sha256": "9114bf674c4d16189050eb3130453838b7bc1c2c22f6208a05e866df84adf776"
     },
     {
-      "duong_dan": "KHAI-SDK-2.1.json",
-      "bytes": 2149,
-      "sha256": "b75e655661fe9928dfe028a45b87e1b59224220c620a9a0f8b9ff1032b6e9142"
-    },
-    {
       "duong_dan": "NGUON.md",
-      "bytes": 36962,
-      "sha256": "c3b70c61a0f443667ac3abf2aa215494811a73d9bfcdd3c0cac879d0ab7bac2b"
+      "bytes": 37682,
+      "sha256": "6b727ea2b67c388c6838f3e3c6de81002fc0ba643729b5fee5231e3b1b47dcbb"
     },
     {
       "duong_dan": "README.md",
-      "bytes": 51554,
-      "sha256": "aa0e9861651d94192f9ac0e5f8200f9ceb9731b8d9c400aa3958ad86af853123"
+      "bytes": 53847,
+      "sha256": "7d1a8ccbe78c737e6b3e20abb092c7b22d6ddb9c7d0157a97810d10eaee4f8d5"
     },
     {
       "duong_dan": "requirements.lock",
@@ -208,8 +203,13 @@
     },
     {
       "duong_dan": "ui/cau_hinh.js",
-      "bytes": 13220,
-      "sha256": "277b4d15699b0d9856dd6d867258926f1520c1e3782427f401f8a2936f2dc4a6"
+      "bytes": 11336,
+      "sha256": "cea3164a26a4aaa16961421ac32b1635482c2c372cf9b837f4530936b3169cf7"
+    },
+    {
+      "duong_dan": "ui/index.js",
+      "bytes": 4958,
+      "sha256": "65abddce2c0da451a3417f35c5ab828e0ea614ca7e2d85299babb2859b6a0723"
     },
     {
       "duong_dan": "ui/ket_qua.js",
@@ -218,8 +218,13 @@
     },
     {
       "duong_dan": "ui/loi_ocr.js",
-      "bytes": 4154,
-      "sha256": "cd1d4e50013c514d0c1c038f23c0455bc3b33e6131ead6e9a12bde2a209dd480"
+      "bytes": 3932,
+      "sha256": "44e223c43f5c24c66b2c41fc605daf7a95f84369328c7d1fd4a79896bdd42d2c"
+    },
+    {
+      "duong_dan": "ui/quan_tri.css",
+      "bytes": 3844,
+      "sha256": "15054d13b05bfde5fbdec4acefd09e9951a63b35944af58c6ff6b72f634395e7"
     },
     {
       "duong_dan": "ui/soan_quy_tac.js",

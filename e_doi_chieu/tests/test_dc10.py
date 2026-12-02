@@ -158,7 +158,7 @@ def test_mau_ngan_0_nguyen_ban_lf_va_khai_man_khong_vao_manifest():
         a = (GOI / "tham_chieu_ngan_0" / ten).read_bytes().replace(b"\r\n", b"\n")
         b = (GOI.parents[2] / "_chung/mau-ma" / ten).read_bytes().replace(b"\r\n", b"\n")
         assert sha256(a).digest() == sha256(b).digest()
-    assert "giao_dien_quan_tri" not in chay.app.phieu
+    assert chay.app.phieu["giao_dien_quan_tri"]["diem_vao"] == "ui/index.js"
     assert not any("xac_nhan" in n["ma"] for n in chay.app.phieu["nang_luc"])
 
 

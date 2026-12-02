@@ -1782,3 +1782,85 @@ Báo cáo bàn giao SDK25:
 - Thời gian thực tế: 18:29–19:03 ngày 22/11/2026 (Asia/Saigon), khoảng 0.57 giờ; ước tính phiếu 2–4 giờ.
 - Lệch khỏi phiếu / phương án tạm: chưa chạy máy sạch đầy đủ vì thiếu tài nguyên offline; không đổi pin, không tải mạng, không commit/push.
 - Cần Core / Chờ Anh mới phát sinh: lead cấp wheel/hash 12 gói test/QA đã ghim; không phát sinh API Core mới. PR: **chờ lead mở**.
+
+
+## MAN — 02/12/2026 · PR: chờ lead mở
+
+Trạng thái: Đạt phạm vi MAN trên SDK 2.8.0. Bắt đầu 12:38 (Asia/Saigon),
+ước tính 2–4 giờ. Đã kiểm bằng Core giả (CoreGia); không commit/push.
+
+- Gói 0.9.2 → 0.10.0, SDK >=2.7.0 <3.0.0; giữ năng lực, nghiệp vụ,
+  lock và wheels. Cấu hình + lỗi OCR chỉ đọc gộp vào một màn quản trị.
+- Đổi điểm vào theo 2.7, CSS riêng, signal hủy lượt cũ khi dọn/đổi pháp
+  nhân; đọc ngăn đúng ba tham số SDK. Cấu hình vẫn giữ CAS và trần cũ.
+- Bản khai cũ chuyển nguyên bytes vào LUU-TRU/MAN. Màn kết quả hồ sơ và
+  trình soạn TS-DC giữ nguyên, không khai vào tài nguyên quản trị.
+- Không có thao tác quản trị độc lập đủ hợp đồng để đăng ký. Hàm duyệt
+  OCR hiện có cần cổng C-DC-03/Q14 tin cậy ngoài `tac` SDK; ca kiểm dịch
+  vụ thành công/lỗi/quá hạn không áp dụng. Không có dịch vụ ngoài/bí mật.
+- Phạm vi 5 tệp gói mã/phiếu (index, CSS, cấu hình, OCR, engine.json).
+  Công cụ máy sạch sửa pin SDK theo yêu cầu MAN; test/tài liệu/kiểm kê riêng.
+
+### Cần Core — MAN
+
+- **TS-DC / ui/soan_quy_tac.js:** cửa nạp trình soạn Cài đặt bước cho
+  `doi_chieu.so_van_ban@1`, đọc/lưu CAS nguyên tử `bo_quy_tac_json` và
+  `bam_bo_quy_tac`, giữ tham số khác. SDK 2.7/2.8 mới có schema tham số,
+  chưa có cửa nạp trình soạn tùy biến. Không tự chế cửa D2.
+- **ui/ket_qua.js:** thành phần kết quả hồ sơ/module cần ngữ cảnh lượt,
+  quyền tệp và cổng C-DC-03/04 xác nhận/đề nghị module đã mô tả ở DC-10;
+  không thể thay bằng quyền admin của màn quản trị.
+- **loi_ocr.de_xuat/duyet:** cần danh tính/quyền/giờ do Core xác thực theo
+  hồ sơ, bộ Q14 đã chứng thực và ngữ cảnh pháp nhân tin cậy. SDK `tac`
+  chưa cung cấp cổng đó; giữ lõi và ca kiểm đã có, không nhận từ payload.
+- **Danh mục OCR:** đã bật cửa đọc theo pháp nhân, đang nhập UUID rõ ràng.
+  Cần bộ chọn pháp nhân theo tên trong khung quản trị/API công khai để
+  thao tác thuận tiện. Màn không tự suy pháp nhân/quyền từ bản ghi.
+- Không sinh/sửa `_chung/docs/DANH-MUC-ENGINE-CHO-MODULE.md` do lệnh MAN
+  cấm sửa `_chung/**`; lead cần sinh lại danh mục cùng PR từ manifest mới.
+
+### Kết quả kiểm — MAN
+
+Môi trường: Python 3.13.14, SDK 2.8.0 wheel repo có SHA-256 khớp;
+Pillow 12.3.0 cài offline từ wheel của gói. `.venv` dùng system-site-packages
+cho công cụ test đã được cấp, không tải mạng và không coi là máy sạch đầy đủ.
+Không khóa phiên bản SDK đang chạy, không dùng hàm nội bộ SDK.
+
+| Lệnh kiểm cuối | Kết quả thật |
+|---|---|
+| `.venv/Scripts/python -B -m kho_tri_thuc_sdk.thu e_doi_chieu/goi/e_doi_chieu` | 1/1 ĐẠT; mã 0 |
+| `.venv/Scripts/python -B -m pytest e_doi_chieu/tests -q --tb=short --basetemp=.pytest-tmp-man-cuoi` | 1203 passed, 0 skipped; 147,60 giây; mã 0 |
+| `.venv/Scripts/python -B e_doi_chieu/tests/kiem_doc_lap.py` | ĐẠT: kiểm độc lập; mã 0 |
+| `node --test` với toàn bộ `e_doi_chieu/tests/ui/*.test.mjs` (PowerShell mở rộng danh sách) | 72 passed, 0 failed, 0 skipped; mã 0 |
+| `node e_doi_chieu/tests/ui/chup_anh_man.mjs` | 6 ảnh DEMO rộng/hẹp/CAS/Nâng cao; không tràn ngang, không lỗi JS/CSP; dọn DOM đạt; mã 0 |
+| `cap_nhat_kiem_ke.py`, đối chiếu `test_kiem_ke_sql_du_tat_ca_bytes_va_sha` | 49 tệp khớp bytes/SHA-256; test cuối 1 passed |
+| `cong-cu/kiem_may_sach.py --chi-runtime` | Đủ wheel/hash/tag trên Windows; mã 0; chỉ chạy khô, chưa cài máy sạch mới |
+| `git diff --check` | Mã 0 |
+
+Ảnh và cách chụp: `docs/anh-man/README.md`. Đã xem ảnh cấu hình rộng và
+danh mục OCR hẹp. Quét tĩnh mô phỏng Core gồm 10 ca từ chối và kiểm tài
+nguyên/import; không thay nghiệm thu nạp gói trên Core thật.
+
+Lượt kiểm đầu dừng để cập nhật hai giả định manifest cũ. Lượt đầy đủ kế
+tiếp có 3 lỗi test: DC-11 giả định SDK chưa có decorator và hai ca DC-6
+đăng ký thiếu năng lực/thao tác trong manifest AI-15 hiện hành. Đã sửa
+chỉ giả lập: handler hỏi theo yêu cầu vẫn là mã thật; các cửa khác dùng
+hàm cấm gọi qua decorator công khai SDK. Lượt đầy đủ cuối xanh như bảng.
+Ca hash/tag SDK máy sạch chuyển từ wheel 2.5.0 sang 2.8.0 được kiểm riêng
+lần cuối: 1 passed. Không sửa runtime nghiệp vụ, SDK, Core hoặc engine khác.
+
+Báo cáo bàn giao MAN:
+
+- Kết luận: Đạt — đã bật hai thẻ quản trị và kiểm bằng Core giả (CoreGia).
+- Đã làm: manifest/điểm vào SDK 2.7, signal/CAS, đọc ngăn theo pháp nhân,
+  CSS riêng, lưu trữ bản khai, bản 0.10.0, nguồn/băm/kiểm kê và ảnh DEMO.
+- Kết quả kiểm: thu 1/1 ĐẠT; pytest 1203 passed, 0 skipped; Node 72/72;
+  độc lập ĐẠT; sáu ảnh không tràn ngang.
+- Thời gian thực tế: 12:38–12:52 ngày 02/12/2026 (Asia/Saigon), khoảng
+  0,23 giờ; ước tính phiếu 2–4 giờ.
+- Lệch khỏi phiếu / phương án tạm: thao tác quản trị rỗng do thiếu cổng
+  tin cậy C-DC-03/Q14; nhập UUID pháp nhân theo API công khai hiện có;
+  chưa sinh danh mục chung vì lát MAN cấm sửa `_chung/**`.
+- Cần Core / Chờ Anh: các cửa TS-DC, kết quả hồ sơ, duyệt OCR và bộ chọn
+  pháp nhân ở mục Cần Core — MAN; lead sinh lại danh mục trước mở PR.
+  Không phát sinh câu xin quyết định Anh. PR: **chờ lead mở**; không commit/push.

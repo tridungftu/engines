@@ -1,5 +1,6 @@
 """AI-9: Local HTTP giả + CoreGia; không đo recall hoặc model/Core thật."""
 from copy import deepcopy
+from local_gia import gan_tien_do
 import json
 import unicodedata
 
@@ -208,15 +209,15 @@ def test_chon_model_du_phong_local_tu_ngan(local):
 @pytest.mark.parametrize("giai_doan", ["truoc_gui", "sau_post", "truoc_tra"])
 def test_huy_khong_nop_ket_qua(local, monkeypatch, giai_doan):
     core = core_demo()
-    goc = core._tien_do
+    goc = core.duong_truyen(chay.app.ma).tien_do
     ma = []
     def tien_do(engine, viec_id, phan_tram, cau):
         ma.append(viec_id)
         if (giai_doan == "truoc_gui" and phan_tram == 10 or
                 giai_doan == "truoc_tra" and phan_tram == 90):
             core.huy(viec_id)
-        return goc(engine, viec_id, phan_tram, cau)
-    monkeypatch.setattr(core, "_tien_do", tien_do)
+        return goc(viec_id, phan_tram, cau)
+    gan_tien_do(core, monkeypatch, tien_do)
     if giai_doan == "sau_post":
         local.khi_nhan = lambda m, p: core.huy(ma[0]) if m == "POST" else None
     local.tra_loi = phan_hoi_demo()

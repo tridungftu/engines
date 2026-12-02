@@ -23,7 +23,10 @@ def tao_ngan(pham_vi="engine"):
                    {"ma": "dem", "kieu": "so"}, {"ma": "nhan", "kieu": "van_ban"}]}]
     ung_dung = Engine(phieu, thu_muc_goi=app.thu_muc_goi)
     core = CoreGia(ung_dung)
-    return core, ung_dung, NganEngine(core.duong_truyen(app.ma), ung_dung._cfg)
+    app_ngan = Engine(phieu, thu_muc_goi=app.thu_muc_goi)
+    app_ngan.nang_luc(phieu["nang_luc"][0]["ma"])(lambda viec: {})
+    core.chay(app_ngan)
+    return core, ung_dung, app_ngan.ngan
 
 
 def test_lo_nguyen_tu_cas_va_rollback():
@@ -127,13 +130,13 @@ def test_khong_con_ngan_thay_the_hay_canh_bao_ram(capsys):
 
 def test_doc_cau_hinh_dien_mac_dinh_khong_ghi_nguoc_va_nap_lai():
     core = core_demo()
-    assert core._doc_cau_hinh(app.ma)["cau_hinh"] == {"quy_tac_model": []}
+    assert core.duong_truyen(app.ma).doc_cau_hinh()["cau_hinh"] == {"quy_tac_model": []}
     gia_tri = {"local_ai": {"url": "http://127.0.0.1:12345", "timeout_giay": 1}}
     core.dat_cau_hinh(app.ma, gia_tri)
-    ch = core._doc_cau_hinh(app.ma)["cau_hinh"]
+    ch = core.duong_truyen(app.ma).doc_cau_hinh()["cau_hinh"]
     assert ch["quy_tac_model"] == [] and "quy_tac_model" not in gia_tri
     nap_cau_hinh("http://127.0.0.1:12346", thoi_han=2)
-    assert core._doc_cau_hinh(app.ma)["cau_hinh"]["local_ai"]["timeout_giay"] == 2
+    assert core.duong_truyen(app.ma).doc_cau_hinh()["cau_hinh"]["local_ai"]["timeout_giay"] == 2
 
 
 def test_uu_tien_ban_chup_cau_hinh_cua_viec():

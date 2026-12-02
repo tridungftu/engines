@@ -1,10 +1,11 @@
+from local_gia import gan_tien_do
 from local_gia import core_demo
 """Hồi quy cả ba handler: hoàn tất, mạng Local và trạng thái gửi POST."""
 import socket
 import threading
 
 import pytest
-from kho_tri_thuc_sdk.engine import ChuaRo
+from kho_tri_thuc_sdk.engine import ChuaRo, LoiDuongTruyen
 
 from e_hoi_ai import ai_cuc_bo, chay
 from e_hoi_ai.nha_cung_cap import NhaCungCapLocal
@@ -174,9 +175,18 @@ def test_context_overflow_da_tra_loi_khong_fallback(local):
 @pytest.mark.parametrize("url", ["http://cloud.demo.invalid:12345", "http://8.8.8.8:12345",
     "https://127.0.0.1:12345", "http://127.0.0.1:12345/v1?proxy=DEMO"])
 def test_url_dns_public_va_proxy_tu_choi_truoc_post(local, url):
-    nap_cau_hinh(url)
-    kq = goi_handler(local, "mask")
-    assert kq["trang_thai"] == "LOI" and local.so_luot_hoi == 0
+    # Khi jsonschema được cài đủ, Core từ chối ngay các URL sai schema.
+    # IP public khớp định dạng URL nhưng vẫn bị hàng rào runtime từ chối.
+    with pytest.raises(ai_cuc_bo.LocalAIKhongSanSang):
+        ai_cuc_bo.kiem_url(url)
+    if url == "http://8.8.8.8:12345":
+        nap_cau_hinh(url)
+        assert goi_handler(local, "mask")["trang_thai"] == "LOI"
+    else:
+        with pytest.raises(LoiDuongTruyen) as loi:
+            nap_cau_hinh(url)
+        assert loi.value.ma == "NGAN_DU_LIEU_SAI"
+    assert local.so_luot_hoi == 0
 
 
 @pytest.mark.parametrize("duong", ["/api/tags", "/v1/chat/completions"])
@@ -296,12 +306,12 @@ def test_mat_lease_khong_nop_hoac_ket_thuc(local, monkeypatch, phan_tram):
     from kho_tri_thuc_sdk.engine import LoiDuongTruyen
     from kho_tri_thuc_sdk.thu import CoreGia
     core = core_demo()
-    goc = core._tien_do
+    goc = core.duong_truyen(chay.app.ma).tien_do
     def mat_lease(ma, viec_id, pt, cau):
         if pt == phan_tram:
             raise LoiDuongTruyen("MAT_LEASE", http_status=409)
-        return goc(ma, viec_id, pt, cau)
-    monkeypatch.setattr(core, "_tien_do", mat_lease)
+        return goc(viec_id, pt, cau)
+    gan_tien_do(core, monkeypatch, mat_lease)
     local.tra_loi = phan_hoi_demo()
     kq = hoi_mask(core=core)
     assert kq["ket_qua"] is None and core.so_lan_ghi["ket_qua"] == core.so_lan_ghi["ket_thuc"] == 0

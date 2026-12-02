@@ -4,6 +4,7 @@ Trạng thái dùng một trong: **Chờ làm / Đang làm / Chờ Anh / Chờ C
 
 | # | Việc | Mã yêu cầu | Trạng thái | Ghi chú |
 |---|---|---|---|---|
+| AI-15 | Bật màn Máy AI/Cloud AI và ba thao tác quản trị cửa D/E | Anh Dũng 02/12/2026; SDK ≥ 2.7.0 | Xong phạm vi AI-15 — 02/12/2026 | Gói 0.14.0, SDK 2.8.0: pytest 744 passed, 0 skipped; Node 54/54, độc lập và kiểm kê 32/32 đạt, 5 ảnh DEMO. Đã kiểm bằng Core giả (CoreGia); CLI 0/5 CHUA_CAU_HINH là nợ AI-11. Lead sinh danh mục khi gộp theo ghi chú bên dưới. PR: **chờ lead mở**. |
 | AI-13 | Hỏi theo nguyên prompt của module, không ghép khung engine | Quyết định Anh Dũng 24/11/2026 | Chờ Core — 24/11/2026 | Mã 0.13.0 đã triển khai; đã kiểm bằng Core giả (CoreGia). Pytest 721 passed, 0 skipped; Local giả 5/5 DEMO + AI-9 1/1; Node 45/45; độc lập và kiểm kê 31/31 đạt. CLI chuẩn 0/5 CHUA_CAU_HINH, nợ AI-11. Chi tiết ở mục AI-13 bên dưới. PR: **chờ lead mở**. |
 | AI-12 | Tương thích khuôn TC bốn tác vụ và DC-6; tách metadata/giá trị trích | Lệnh lead 15/11/2026 17:08; AI-2 | Chờ Core — 15/11/2026 | Phần AI-12 đạt 5/5 fixture; pytest 637 passed, 0 skipped (63 ca AI-12); DEMO 3/3 + AI-9 1/1, độc lập mã 0, kiểm kê 27/27 khớp. CLI chuẩn 0/3 CHUA_CAU_HINH/mã 1, nợ AI-11. Đã kiểm bằng Core giả (CoreGia); đề xuất annotation ở sổ loại chung §8 chờ lead duyệt. PR: **chờ lead mở**. |
 | AI-11 | Chuyển ngăn/cấu hình và gói sang SDK 2.2.0 | CHUYEN-SDK-2.2 §2, §4 | Chờ Core — 15/11/2026 | Phần chuyển đổi xong; đã kiểm bằng Core giả (CoreGia). Pytest 574 passed, 0 skipped; độc lập mã 0; kiểm kê SQL 26/26 khớp. CLI SDK thu 0/3, mã 1: thiếu cửa cấu hình DEMO/Local giả; không thay cổng nghiệm thu. PR: **chờ lead mở**. |
@@ -125,6 +126,72 @@ git diff --check => exit 0.
 **Thời gian thực tế AI-13:** 24/11/2026 10:39–11:08 (Asia/Saigon), khoảng 0.48 giờ; ước tính trong phiếu 2–3 giờ.
 
 **Cần lead:** theo lệnh giao, không sửa `_chung/**`; lead thêm chuỗi mẫu cho năng lực mới vào công cụ danh mục và chạy `python _chung/cong-cu/sinh_danh_muc_engine.py`, đưa danh mục sinh vào cùng PR. Không commit/push trong worktree này.
+
+## AI-15 — 02/12/2026 (PR: chờ lead mở)
+
+**Phạm vi:** gói 0.14.0, `tuong_thich.sdk = ">=2.7.0 <3.0.0"`; không đổi bốn năng lực hỏi AI, không bật Cloud. Nhánh `codex/e_hoi_ai-ai-15`, không commit/push. Bắt đầu **11:55**, kết thúc **12:24 ngày 02/12/2026 (UTC+7)**; thời gian thực tế **0,49 giờ**, ước tính phiếu **3–5 giờ**.
+
+**Đã làm:** khai ba thao tác và decorator gọi hàm quản trị có sẵn; kiểm/cập nhật model hạn Core 5 giây, tự tìm 30 giây. Tổng GET mỗi lượt kiểm dùng ngân sách 4,5 giây, không nhân lên theo bốn API. Chỉ metadata, catalog CAS, không POST nội dung, không quét subnet. `ui/index.js` theo hợp đồng `hienThi`, hai thẻ Máy AI/Cloud AI, dùng sdk/signal, dọn màn và bỏ qua phản hồi cũ. Tách CSS ngoài; khai đủ 4 tài nguyên trong phiếu, không script/style nhúng. Màn hiển thị trạng thái/thời điểm, danh sách model để chọn; model mất vẫn giữ lựa chọn và có câu “không còn trên máy”.
+
+**Cloud:** giữ nguyên khóa UI-AI-2. SDK trình duyệt 2.7/2.8 thực tế không cung cấp `.bi_mat.trang_thai/.luu/.xoa` với CAS của đề xuất cũ; vì vậy trên SDK hiện hành ô key/nút ghi/xóa khóa và báo chưa đọc được két. Test KttCore giả vẫn giữ toàn bộ đường metadata/CAS khi cổng đó có. Không khai bí mật hoặc thao tác Cloud mới.
+
+**Nguồn/môi trường:** wheel SDK 2.8.0 ở bộ phát hành do lead cấp chỉ đọc, SHA-256 `070700e4690643d48e4a1a20d9e69b9d9b201c0b35a15942c562197398149598` khớp, cài `.venv` bằng `--no-index --no-deps`; không chép wheel vào repo. Phụ thuộc SDK/pytest sao offline từ distribution cùng bản đã cài, ghim trong `tests/requirements.lock`. Test cũ chuyển từ hàm/thuộc tính riêng SDK sang `duong_truyen().doc_cau_hinh()`, vòng `chay()` và cổng `tien_do` public. Khi đủ jsonschema, cấu hình URL sai bị Core chặn sớm; test kiểm cả schema lẫn hàng rào runtime, không nới schema.
+
+**Ảnh:** `docs/anh-ai-15/` có Máy AI rộng/hẹp/mất kết nối và Cloud AI rộng/hẹp, HTML/JS/CSS DEMO kèm theo. Dựng từ chính UI của gói bằng `node e_hoi_ai/tests/ui/chup_anh_ai_15.mjs`, Chrome headless/CDP và HTTP loopback, CSP không cho script/style nhúng; đã kiểm không tràn ngang. Mọi dữ liệu là DEMO; chưa nghiệm thu Core/model thật hoặc Linux.
+
+**Lệch khỏi quy tắc lát nhỏ:** 6 tệp mã chạy (2 Python, 3 JS, 1 CSS) liên quan trực tiếp một hợp đồng D/E; giữ một lát theo phiếu AI-15 đã giao để kiểm điểm vào, giao tiếp, CSP và thao tác cùng nhau. Không mở rộng năng lực nghiệp vụ. `KHAI-SDK-2.1.json` chuyển nguyên byte vào `LUU-TRU/AI-15/`, không xóa nội dung.
+
+**Cần lead:** đã chạy `python _chung/cong-cu/sinh_danh_muc_engine.py --kiem`, mã 1 vì danh mục chưa khớp phiên bản mới. Lệnh AI-15 cấm sửa `_chung/**` nên không sinh đè tệp chung. Lead cần chạy `python _chung/cong-cu/sinh_danh_muc_engine.py` trong bước gộp và đưa danh mục vào cùng PR. Không yêu cầu thay đổi chuỗi mẫu/năng lực.
+
+### Cần Core — AI-15
+
+- Cửa D/E đã có trong SDK ≥ 2.7 và đã nối phía engine; các nợ “chưa có cửa màn/thao tác” ở AI-11/UI-AI-1/UI-AI-2 bên dưới là lịch sử, được thay bởi AI-15. Cần kiểm trên Core thật, không cần route riêng cho Hỏi AI.
+- Giữ nợ AI-11: CLI SDK 2.8.0 chuẩn không có cấu hình Local DEMO/fixture; ghi nguyên kết quả `CHUA_CAU_HINH` của 5 ví dụ, không sửa runtime hoặc SDK để làm xanh giả. Bộ Local giả là bằng chứng bổ sung.
+- Két metadata/CAS và nhật ký Cloud theo đề xuất UI-AI-2 vẫn là nợ cũ; không nối API khác hoặc bật Cloud trong AI-15. Bản khai lịch sử hiện ở `LUU-TRU/AI-15/KHAI-SDK-2.1.json`.
+
+### Kết quả kiểm cuối AI-15
+
+**Kết luận:** đạt phạm vi AI-15 theo phiếu (phiếu cho phép ghi nhận lỗi CLI cũ); chưa đạt toàn bộ cổng CLI chung của AGENTS.md §5 vì nợ AI-11. **Đã kiểm bằng Core giả (CoreGia)**, Local HTTP/KttCore giả; chưa kiểm Core/model thật hoặc Linux. Windows x64, Python 3.13.14, Node 24.18.0, SDK 2.8.0, venv `.venv`; `PYTHONUTF8=1`, `PYTHONDONTWRITEBYTECODE=1`.
+
+```text
+.venv/Scripts/python -B -m kho_tri_thuc_sdk.thu e_hoi_ai/goi/e_hoi_ai
+[LỖI] Hỏi số tiền và ngày thanh toán DEMO: "Engine chưa được cấu hình. Admin vào Quản lý engine › Hỏi AI › Cấu hình."
+[LỖI] Hỏi người bảo lãnh không có trong tài liệu DEMO: "Engine chưa được cấu hình. Admin vào Quản lý engine › Hỏi AI › Cấu hình."
+[LỖI] Trích tiền và ngày theo khuôn DEMO: "Engine chưa được cấu hình. Admin vào Quản lý engine › Hỏi AI › Cấu hình."
+[LỖI] Hỏi phép cộng DEMO theo nguyên prompt module: "Engine chưa được cấu hình. Admin vào Quản lý engine › Hỏi AI › Cấu hình."
+[LỖI] Hỏi số tiền hợp đồng DEMO-001 theo prompt module: "Engine chưa được cấu hình. Admin vào Quản lý engine › Hỏi AI › Cấu hình."
+Engine e_hoi_ai 0.14.0: có ví dụ chạy thử DEMO chưa đạt.
+=> 0/5 ĐẠT, mã CHUA_CAU_HINH; exit 1. Nợ cũ AI-11, đã được phiếu AI-15 cho phép ghi lại.
+
+.venv/Scripts/python -B -m pytest e_hoi_ai/tests -q
+744 passed in 134.98s (0:02:14)
+=> 744 passed, 0 skipped; exit 0. Gồm bốn năng lực cũ, thao tác quản trị mới và bộ UI Node.
+
+.venv/Scripts/python -B e_hoi_ai/tests/kiem_doc_lap.py
+[ĐẠT] Gói độc lập: không tham chiếu Core, không có tệp biên dịch hay liên kết.
+=> exit 0.
+
+node --test e_hoi_ai/tests/ui/cau_hinh.test.mjs e_hoi_ai/tests/ui/cloud.test.mjs
+=> 54 tests, 54 pass, 0 fail, 0 skipped; exit 0.
+
+.venv/Scripts/python -B e_hoi_ai/tests/chay_demo_voi_local_gia.py
+=> 5/5 DEMO + AI-9 1/1 ĐẠT; exit 0. Hồi quy bổ sung, không thay CLI chuẩn.
+
+node e_hoi_ai/tests/ui/chup_anh_ai_15.mjs
+=> 5/5 ảnh ĐẠT: Máy AI rộng/hẹp/mất kết nối, Cloud AI rộng/hẹp;
+   viewport 1160×1500 và 390×2350, không tràn ngang, CSP không script/style nhúng.
+
+.venv/Scripts/python -B e_hoi_ai/tests/cap_nhat_bam.py
+[ĐẠT] Đã cập nhật băm LF và kiểm kê 32 tệp gói.
+=> kiểm lại 32/32 bytes/SHA-256 khớp; NGUON/bảng băm/kiểm kê sinh sau thay đổi cuối của gói.
+
+Đối chiếu thêm bằng bộ quét quet_ma_man.py của Core (chỉ đọc): [] vi phạm.
+git diff --check -- e_hoi_ai => exit 0; không có tệp thay đổi ngoài e_hoi_ai/.
+python _chung/cong-cu/sinh_danh_muc_engine.py --kiem => exit 1, danh mục chưa cập nhật;
+   giữ nguyên _chung/** theo lệnh giao, lead sinh trong bước gộp.
+```
+
+`KHAI-SDK-2.1.json` trong LUU-TRU/AI-15 khớp nguyên byte bản trước khi chuyển; SHA-256 `35bf222e35e0ecf2b2994614d750da66e8efa6cc17b79e37ea13f7f16ef3098f`. Đã xem đủ 5 ảnh; ảnh Máy AI rộng/hẹp có cả cảnh báo model mất và giữ lựa chọn. Không commit/push; không có quyết định nghiệp vụ mới chờ Anh.
 
 ## Cần Core (chuyển lead Core qua Anh)
 

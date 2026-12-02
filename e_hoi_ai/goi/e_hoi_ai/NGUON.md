@@ -2,7 +2,15 @@
 
 Quy ước SHA-256: chuẩn hóa CRLF và CR thành LF trước khi băm; đường dẫn tương đối từ thư mục gói. `NGUON.md` và `sql/kiem_ke.json` không nằm trong bảng băm LF này để tránh vòng tự tham chiếu. Kiểm kê SQL sinh sau cùng bao gồm `NGUON.md` và mọi tệp còn lại trừ chính nó; bytes/SHA tại đó tính trên byte thật. Gói giữ LF qua .gitattributes.
 
-Gói chạy dùng thư viện chuẩn Python ≥ 3.11 và SDK `kho_tri_thuc_sdk` 2.2.0 từ wheel trong repo. Không thêm thư viện bên ngoài. Ghim đầy đủ và cài máy sạch thuộc AI-5.
+Mã engine dùng thư viện chuẩn Python ≥ 3.11 và SDK `kho_tri_thuc_sdk` ≥ 2.7.0 < 3.0.0; AI-15 kiểm bằng 2.8.0 và các phụ thuộc của SDK. Không thêm dependency trực tiếp vào engine. Ghim bản nghiệm thu trong requirements.lock; cài máy sạch thuộc AI-5.
+
+## AI-15 — 02/12/2026
+
+- Căn cứ kỹ thuật: THAY-DOI-2.7.0.md (cửa D/E), API-CORE-v1.md bản 2.8.0, wheel SDK 2.8.0 từ bộ phát hành Core do lead cấp, chỉ đọc. SHA-256 wheel: `070700e4690643d48e4a1a20d9e69b9d9b201c0b35a15942c562197398149598`, đã đối chiếu trước cài `--no-index --no-deps`; không kèm wheel trong repo/gói.
+- `e_hoi_ai/chay.py`: nối các hàm quản trị UI-AI-1 bằng decorator SDK; `e_hoi_ai/quan_tri.py` dùng nguyên bộ discovery, bảo vệ mạng và CAS của engine, thêm ngân sách GET tổng 4,5 giây. Không sửa các handler hỏi AI.
+- `ui/index.js` viết mới theo hợp đồng màn SDK; `ui/cau_hinh.js` và `ui/cloud.js` chuyển chữ ký, hủy theo signal, dùng kết quả thao tác/phân trang đúng API. `ui/quan_tri.css` tách từ CSS UI-AI-1/UI-AI-2 và thêm kiểu hai thẻ/cảnh báo; không thư viện UI, không script/style nhúng.
+- Bản khai dự kiến KHAI-SDK-2.1.json chuyển nguyên byte ra LUU-TRU/AI-15, ngoài thư mục gói. Tham khảo bộ quét `quet_ma_man.py` và trình duyệt SDK của Core chỉ để đối chiếu quy tắc/chữ ký; không chép mã Core vào runtime.
+- Kiểm thử dùng pytest/Node sẵn có và phụ thuộc SDK: cryptography 49.0.0, jsonschema 4.26.0 cùng phụ thuộc bắc cầu, ghim tại tests/requirements.lock ngoài gói. Sao offline từ distribution cùng bản đã cài trên máy vào venv bằng tests/chuan_bi_moi_truong_ai_15.py; không tải mạng. HTML/ảnh chỉ DEMO, Chrome headless đọc tài nguyên thật qua loopback với CSP không cho mã/kiểu nhúng.
 
 ## LX-AI — 28/11/2026
 
@@ -114,7 +122,7 @@ Các đường dẫn dưới đây tính từ thư mục `e_hoi_ai/` trong repo 
 
 ```text
 876cd3641befa9641ab9bc0deabc39419dfca2a31abc3eda4c2f0a382c667695  cau_hinh.schema.json
-238d82d5b75f42593b2a737d824d627ac9dd5aba721d30b6116c99f64ccc3a72  CHANGELOG.md
+823ebadf30ea51d469b880e3c84d7a3ecb2e467eb87ab6345aba342ac13c4044  CHANGELOG.md
 e42b1dee5af2da90583ee94eeac4df0404935de27da7b14a88f79f3f3a27e69c  contract/cau_hinh_may.schema.json
 5ff270d3b997c5d5498be0f2b29cd851ad06cf8dbff81dab571b8eaaf97ca76f  contract/tra_loi_ai.schema.json
 81a4e0852004e3fac5ee7e2ed23d07b5d704decaeecc2bce170dafd56042b977  contract/van_ban_tai_lieu.schema.json
@@ -123,7 +131,7 @@ e42b1dee5af2da90583ee94eeac4df0404935de27da7b14a88f79f3f3a27e69c  contract/cau_h
 514cf09ba8f776418f50b892a22f72c27d02d87c78acc4a196aa2350ecd3649c  e_hoi_ai/__init__.py
 b8c0155ff46b2ec6bfe472483c5015c4a90e8c743499f44bce14857fc007852a  e_hoi_ai/ai_cuc_bo.py
 673d736674d16dde87766837660db5a3dd6c4025a424ab94b2b4a96ed60cbbfb  e_hoi_ai/cau_hinh_may.py
-db41d3d8878ac7aad21f086c16122f0f55dc26110e7d5500e370aa9a584a48f7  e_hoi_ai/chay.py
+0274448398bc08e42db4b88c60c90413da73b7a370d783371a8ba9686b331939  e_hoi_ai/chay.py
 ace9854285187c6dfd6543cd297f306ef45ddd29b9168dabe917749bdd5a3f66  e_hoi_ai/chon_model.py
 9f55354b7641ce4a6d6c48fb7b8ed2fb6b7409ac0e0797af79b70f33a3ee8074  e_hoi_ai/cloud.py
 99bef752985200e2a40760a55ecd33422e844b40fb7361fd63bba070bce16ae8  e_hoi_ai/cong_ai.py
@@ -134,13 +142,14 @@ d92e9ba99655eca098525b4f71255f4f17e9314cbe4e2623304bd997f03c7f1c  e_hoi_ai/hoi.p
 3162ba602025607ec8b6ca7de3321a76af78b43fccaf8af837d9dce524cd565c  e_hoi_ai/hoi_yeu_cau.py
 ab4dc18a48df5f6f7c8e8f08ae10ea87e5a0a43ced3ca0870909e44eece069df  e_hoi_ai/khuon_json.py
 9ea4b6056617c0cc628530bbdd75b421a4f4685cc5cf89832df504b7e59a6d73  e_hoi_ai/nha_cung_cap.py
-5f3e0aad0bc0aa11d550137a1aa8468af40a2f78f0058aac2261575758402a42  e_hoi_ai/quan_tri.py
+826730f4db071f8c3ccec3070f4faa6668b99f0cf320c63b528156de9048f02e  e_hoi_ai/quan_tri.py
 ba15948dd9254e5daea0596ad46aeb40d84e054ed1e10accc8b6b0bb4385626b  e_hoi_ai/vai_tro_khuon.py
-1998e951d9e55d0f184b2dec956c40e2e7558477965273a714e5728494d230fb  engine.json
-35bf222e35e0ecf2b2994614d750da66e8efa6cc17b79e37ea13f7f16ef3098f  KHAI-SDK-2.1.json
-84b81c0bd18b3d6ac269411e8b6e7ac81d14aee59f12c6aa9706ac66cc3c2c9e  README.md
-2042fa331b34afc8df48dcfa2d46909276abd557f828865360618b07b64de5a9  requirements.lock
+620647f0529c48aeef8bd9fc7c3d569b1d9394e4174f4e25909ad47d9b16d933  engine.json
+58972ef6e0b7fc610701b27fb7a56eaf3b8b9c1f4df1ea8e77507e1278120750  README.md
+a7b243a424603c5cb64231992111bad35fff658b890e89ba8f801d70d2a0aa94  requirements.lock
 2a803c6521dd0a2c50b41e644d7977aaf9318617c8a85afccba214708167cdae  sql/001_tao_model_phat_hien.sql
-cf71c5ae8645149e8a10677350b18f57b994bf3c6625b3188eda7d3c95d6efef  ui/cau_hinh.js
-872534951239e559d075bb29eb704d45a1ae4590d24e62deb54ae62434e06135  ui/cloud.js
+3c8a1630e46a7dffd530b3aab98ab9284681c01a7ed38f8cf3aa82f6f102aecc  ui/cau_hinh.js
+a5f059342cef2142e1fbc0a9eb9f0267456878bba57d8172b2d38018865563d9  ui/cloud.js
+e2872e937ae2952cb35570a069303a9a8b2c1c4513d5cbd502086ca68da64554  ui/index.js
+1c30ce1898add12e1b6f57bd94ccb4bf0166b5e313dc2bba72ae9d854004015a  ui/quan_tri.css
 ```

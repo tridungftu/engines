@@ -1,6 +1,7 @@
 """AI-2 đã kiểm bằng Core giả (CoreGia), Local HTTP giả và hàng rào 0 Cloud."""
 from copy import deepcopy
 from hashlib import sha256
+from local_gia import gan_tien_do
 import json
 
 import pytest
@@ -277,12 +278,12 @@ def test_local_loi_luc_hoi_lai_khong_bao_sai_khuon(local):
 def test_huy_truoc_lan_hoi_lai_khong_post_them(local, monkeypatch):
     core = core_demo()
     local.tra_loi = {**PHAN_HOI, "du_lieu": {}}
-    goc = core._tien_do
+    goc = core.duong_truyen(chay.app.ma).tien_do
     def huy(ma, viec_id, pt, cau):
         if pt == 50:
             core.huy(viec_id)
-        return goc(ma, viec_id, pt, cau)
-    monkeypatch.setattr(core, "_tien_do", huy)
+        return goc(viec_id, pt, cau)
+    gan_tien_do(core, monkeypatch, huy)
     kq = hoi(core=core)
     assert kq["trang_thai"] == "HUY" and kq["ket_qua"] is None
     assert local.so_luot_hoi == 1 and core.so_lan_ghi["ket_qua"] == 0

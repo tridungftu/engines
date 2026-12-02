@@ -5,3 +5,13 @@ pluggy==1.6.0
 pygments==2.21.0
 iniconfig==2.3.0
 colorama==0.4.6
+# Phụ thuộc SDK 2.8.0 và các phụ thuộc bắc cầu; sao từ bản cài sẵn offline.
+cryptography==49.0.0
+cffi==2.0.0
+pycparser==3.0
+jsonschema==4.26.0
+attrs==26.1.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.6.3
+typing_extensions==4.15.0

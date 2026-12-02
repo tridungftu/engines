@@ -1,4 +1,4 @@
-"""Cổng SDK 2.5.0: ngăn và cấu hình do Core quản lý."""
+"""Cổng SDK: ngăn, cấu hình và thao tác quản trị do Core quản lý."""
 
 from datetime import datetime, timezone
 from threading import Event, Thread
@@ -9,9 +9,19 @@ from .abbyy import BackendABBYY, LoiABBYYChuaNhan
 from .ban_giao import ban_giao_word
 from .nhat_ky import do_luot, ghi_nguon
 from .van_ban import trich_van_ban
+from . import quan_tri
 
 
 app = Engine.tu_khai_bao("engine.json")
+
+@app.thao_tac_quan_tri("kiem_hot_folder")
+def kiem_hot_folder(tac):
+    return quan_tri.kiem_hot_folder(tac)
+
+
+@app.thao_tac_quan_tri("kiem_tesseract")
+def kiem_tesseract(tac):
+    return quan_tri.kiem_tesseract(tac)
 
 
 def _doc(viec, *, giu_bang=True):

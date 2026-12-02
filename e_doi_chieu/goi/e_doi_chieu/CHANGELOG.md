@@ -1,5 +1,15 @@
 # Thay đổi
 
+## 0.10.0 — 02/12/2026 · MAN
+
+- Bật một màn quản trị SDK 2.7: Cấu hình và Lỗi OCR chỉ đọc theo pháp nhân.
+- Điểm vào `hienThi`, signal hủy/dọn màn, CSS riêng, tài nguyên khai đầy đủ.
+- SDK >=2.7.0 <3.0.0; kiểm trên wheel 2.8.0, giữ lock/wheel Pillow và năng lực.
+- Chuyển bản khai dự kiến sang `../../LUU-TRU/MAN/`; kết quả hồ sơ/TS-DC chờ Core.
+- Không đăng ký duyệt OCR khi thiếu cổng tin cậy C-DC-03/Q14; không đổi xử lý việc.
+- Đã kiểm bằng Core giả (CoreGia); test Node, quét tĩnh và ảnh DEMO trong lát MAN.
+
+
 ## 0.9.2 — 22/11/2026
 
 - SDK25: kiểm bằng SDK 2.5.0 do Core cấp; sửa test/kiểm máy sạch theo lock ASCII mới, kiểm pin/hash/tag và một wheel mỗi dependency. Cài SDK riêng từ repo, runtime qua pip offline `--require-hashes`. Không đổi nghiệp vụ hoặc pin thư viện.

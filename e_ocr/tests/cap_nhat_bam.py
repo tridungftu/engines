@@ -19,7 +19,7 @@ def main():
             continue
         raw = tep.read_bytes()
         # Cùng quy ước LF của NGUON; wheel và các binary luôn giữ bytes.
-        if tep.suffix in {".py", ".md", ".json", ".js", ".sql", ".lock"} or tep.name == ".gitattributes":
+        if tep.suffix in {".py", ".md", ".json", ".js", ".css", ".sql", ".lock"} or tep.name == ".gitattributes":
             raw = raw.replace(b"\r\n", b"\n")
         bang_bam.append(f"{sha256(raw).hexdigest()}  {tep.relative_to(GOI).as_posix()}")
     nguon = NGUON.read_text(encoding="utf-8")

@@ -29,7 +29,7 @@ const row = (o={})=>({gia_tri:{noi_dung:JSON.stringify({word:"hợp",ocr:"hơp",
 async function dung({context=true,fail=false,pages=null}={}) {
   const r=root(), calls=[];
   const core={engine(ma) {assert.equal(ma,"e_doi_chieu");return {ngan:{
-    async tim(bang,q) {calls.push(q);assert.equal(bang,"loi_ocr_de_xuat");assert.equal(q.gioi_han,100);
+    async tim(bang,loc,q) {assert.deepEqual(loc,{});calls.push(q);assert.equal(bang,"loi_ocr_de_xuat");assert.equal(q.gioi_han,100);
       if(fail) throw Error("DEMO-loi-khong-lo");
       return pages?pages(q):{danh_sach:[row()],tiep:null};},
     ghi_lo(){assert.fail("Không ghi trực tiếp ngăn");},

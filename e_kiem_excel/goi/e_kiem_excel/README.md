@@ -1,6 +1,6 @@
-# Kiểm và đọc Excel — 0.1.3 (SDK25)
+# Kiểm và đọc Excel — 0.2.0 (MAN)
 
-Đã kiểm với SDK 2.5.0 cho `excel.toan_ven@1` và `excel.doc_bang@1`.
+Kiểm với SDK 2.8.0 cho `excel.toan_ven@1` và `excel.doc_bang@1`.
 Kiểm đuôi, chữ ký, ZIP/XML, trần ô trước khi nạp workbook. `excel.toan_ven@1`
 chạy K1–K8, tải JSON và báo cáo Excel qua Core; số trong JSON là chuỗi thập phân.
 K8 chỉ chạy khi bật `kiem_nguon_kl`. `excel.doc_bang@1` đọc được
@@ -25,8 +25,29 @@ Không mạng ngoài Core, không CSDL, không ngăn/cấu hình, không lưu d�
 DEMO hoàn toàn giả: Công ty DEMO Ánh Dương. Script sinh ở `tests/demo/sinh_demo.py`
 ngoài gói. Core cấp SDK và tự cài thư viện offline từ `requirements.lock` và
 `wheels/` với `--require-hashes --only-binary :all: --no-deps`, vào thư mục riêng
-cạnh gói. Khi phát triển, cài SDK riêng từ wheel 2.5.0 trong repo.
+cạnh gói. Khi phát triển, cài SDK riêng từ wheel 2.8.0 trong repo.
 Bật `PYTHONDONTWRITEBYTECODE=1` khi kiểm.
+
+## Màn quản trị trên Core — MAN
+
+Rà soát 02/12/2026: engine không có cấu hình, ngăn hay hàm thao tác quản trị.
+`ui/tham_so.js` là trình soạn Cài đặt bước, gồm hai chế độ:
+
+- `excel.toan_ven@1`: ô đích, nhãn tìm ô đích, bộ nhóm, kiểm nguồn khối lượng.
+- `excel.doc_bang@1`: khuôn đọc bảng, khuôn cột, mã tiền tệ.
+
+`ui/du_lieu.js` và `ui/kieu_dang.js` là tài nguyên của trình soạn này.
+SDK 2.7/2.8 có tham số cấu trúc và màn quản trị engine, nhưng chưa có cửa
+nạp trình soạn D2 tùy biến vào màn quy trình/module. Vì vậy giữ nguyên ba
+tệp UI, không khai `giao_dien_quan_tri` hoặc `thao_tac_quan_tri`, không đổi
+điểm vào D2 sang `hienThi`. Các test thao tác quản trị, hủy bằng `signal`
+và quét tài nguyên màn quản trị không áp dụng vì không có màn/thao tác loại này.
+Test UI vẫn kiểm hợp đồng D2 dự kiến và dữ liệu xuất chạy qua CoreGia.
+
+Khai dự kiến nguyên bản được chuyển ra `e_kiem_excel/LUU-TRU/MAN/` ngoài gói.
+Core cần cửa chọn trình soạn theo năng lực ở Cài đặt bước, cấp callback đọc/lưu,
+quyền, CAS và sheet mẫu. Ảnh DEMO mới ở `e_kiem_excel/docs/anh-man/` ngoài gói
+chỉ chứng minh trình soạn D2 chạy độc lập với Core giả, chưa được Core thật nạp.
 
 Trần đề xuất cuối EX-6: tệp 20 MiB; giải nén 128 MiB; 2.048 entry; 250.000 ô thực,
 500.000 ô trong tổng hình chữ nhật các sheet; thời hạn Core 120 giây.
@@ -34,9 +55,10 @@ Số đo và giới hạn phép kiểm ghi trong `docs/VIEC.md` ngoài gói.
 K7 giữ trần 14 tầng/12 mẫu mỗi dải của nguồn nhưng từ chối khi vượt,
 không cắt ngầm; thêm trần 100.000 nút, 250.000 ô/dải, 500.000 lượt đọc ô.
 
-SDK 2.5.0 vẫn từ chối MIME `.xlsm` có `macroEnabled.12` do CoreGia tự gán;
-MIME `application/vnd.ms-excel.sheet.macroenabled.12` được nhận. Engine dùng
-nguyên cửa công khai của SDK; cần Core chuẩn hóa MIME trước khi giao việc.
+SDK 2.8.0 nhận MIME `.xlsm` cả `macroEnabled.12` do CoreGia tự gán và
+`macroenabled.12`; đã kiểm đầu vào gửi kèm và tải riêng. MIME ngoài danh sách
+vẫn bị từ chối. Engine dùng nguyên cửa công khai SDK; MIME trên Core thật
+chưa được xác nhận.
 Câu lỗi và log dùng chuẩn đã lọc của SDK.
 
 Đã kiểm bằng Core giả (CoreGia); chưa nối Core thật.
@@ -166,7 +188,8 @@ Các nút Chèn mẫu DEMO trong trình soạn tự xuất đúng chuỗi, khôn
 
 ### Cửa D2 đang chờ Core
 
-Khai **dự kiến** tại `KHAI-SDK-2.1.json`; không phải API SDK mới đã phát hành.
+Khai **dự kiến** được lưu tại `e_kiem_excel/LUU-TRU/MAN/KHAI-SDK-2.1.json`
+ngoài gói; không phải API SDK mới đã phát hành.
 Core nạp `default(goc, KttCore, nguCanh)` với `nang_luc` đã ghim và hai callback
 do màn bước của Core sở hữu:
 

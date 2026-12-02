@@ -3,11 +3,11 @@
   "loai": "engine",
   "ma": "e_tra_cuu",
   "ten": "Tra cứu tài liệu",
-  "phien_ban": "0.2.1",
+  "phien_ban": "0.3.0",
   "tuong_thich": {
     "core": ">=2.0.0 <3.0.0",
     "api": "v1",
-    "sdk": ">=2.2.0 <3.0.0"
+    "sdk": ">=2.7.0 <3.0.0"
   },
   "che_do_chay": "cuc_bo",
   "diem_vao": {
@@ -378,7 +378,7 @@
           "bam_ho_so": "sha256:3c83d66338e75e3ff8a42e47ff21801179a36df7900c25b20a70473e2d041c37",
           "bam_cau_hinh": "sha256:34a31a99f66842c404825bf39bf2d02fd531ca22eaf9b404d40258fb2bff1eaa",
           "bam_danh_muc": null,
-          "phien_ban_engine": "e_tra_cuu 0.2.1",
+          "phien_ban_engine": "e_tra_cuu 0.3.0",
           "tom_tat": {
             "trang_thai": null,
             "so_doan": null,
@@ -415,7 +415,7 @@
           "bam_ho_so": "sha256:e957bd3ba0ad6c126fc22ccdc5379a98d211306873143cb6db086b1e6e06b6b9",
           "bam_cau_hinh": "sha256:34a31a99f66842c404825bf39bf2d02fd531ca22eaf9b404d40258fb2bff1eaa",
           "bam_danh_muc": "sha256:f9d4e2e697ff78b3d90f221ecb1363f06d552950abbbdc0aad18a9a832865735",
-          "phien_ban_engine": "e_tra_cuu 0.2.1",
+          "phien_ban_engine": "e_tra_cuu 0.3.0",
           "tom_tat": {
             "trang_thai": null,
             "so_doan": null,
@@ -483,7 +483,7 @@
           "ly_do_chon_model": "DEMO-do-Core-dieu-phoi",
           "ma_prompt": "demo.tra_cuu",
           "phien_ban_prompt": "DEMO-1",
-          "phien_ban_engine": "e_hoi_ai 0.12.0",
+          "phien_ban_engine": "e_hoi_ai 0.14.0",
           "bam_dau_vao": "sha256:5484f6928ae3622db83c0309534270647323d72c18b63ead7956cc52c0bb8ff4",
           "chuyen_tiep": {
             "tra_cuu": {
@@ -539,7 +539,7 @@
           "ly_do_chon_model": "DEMO-do-Core-dieu-phoi",
           "ma_prompt": "demo.tra_cuu",
           "phien_ban_prompt": "DEMO-1",
-          "phien_ban_engine": "e_hoi_ai 0.12.0",
+          "phien_ban_engine": "e_hoi_ai 0.14.0",
           "bam_dau_vao": "sha256:8c83912e81426551d14bdaea7e45f1f5369c99ea0a0018709a6e342b47225c53",
           "chuyen_tiep": {
             "tra_cuu": {
@@ -604,12 +604,12 @@
           "ly_do_chon_model": "DEMO-do-Core-dieu-phoi",
           "ma_prompt": "demo.tra_cuu",
           "phien_ban_prompt": "DEMO-1",
-          "phien_ban_engine": "e_hoi_ai 0.12.0",
-          "bam_dau_vao": "sha256:5f66341c0f8584cc8dd944a322ec9fb82973b095c32a63bdf22b3306923d6a35",
+          "phien_ban_engine": "e_hoi_ai 0.14.0",
+          "bam_dau_vao": "sha256:d7bfe5b396aff707309ae335edf79755acd6d591fa54af70b83a686211ce3b39",
           "chuyen_tiep": {
             "tra_cuu": {
-              "bam_cau_hinh": "sha256:9a61d918147c16a4c872da562fd8ea2338d9730b64e305410fb1ae06be76cee4",
-              "bam_ho_so": "sha256:8f978ee4ba093147017d04d7cc446ffd522680cd576e66a69bcfec38549276d7",
+              "bam_cau_hinh": "sha256:08a60193230f28fc0145c057a2177c0dac82e65b5757824590c1df2197084808",
+              "bam_ho_so": "sha256:76342dd204390faf5a14ce3a5f5fb5b9d1a927106311c439fb0fea4a62cf719b",
               "bam_ngu_canh_ai": "sha256:d421735aff88abc96bcfb892e7fd9296572b4fda09e21ae51fc0a92de4e037aa",
               "ho_so": {
                 "kich_thuoc": 11451,
@@ -691,7 +691,7 @@
           "ly_do_chon_model": "DEMO-do-Core-dieu-phoi",
           "ma_prompt": "demo.tra_cuu",
           "phien_ban_prompt": "DEMO-1",
-          "phien_ban_engine": "e_hoi_ai 0.12.0",
+          "phien_ban_engine": "e_hoi_ai 0.14.0",
           "bam_dau_vao": "sha256:00d757703b63e54cf650fc8470d2709dc0b89543ab8c82326f93144e36c6d104",
           "chuyen_tiep": {
             "tra_cuu": {
@@ -733,7 +733,7 @@
           "bam_ho_so": "sha256:48b90bd2e7a27d319e4016ba5e9ecf636ae8a8235b461ed11eba4af559e59b23",
           "bam_cau_hinh": "sha256:34a31a99f66842c404825bf39bf2d02fd531ca22eaf9b404d40258fb2bff1eaa",
           "bam_danh_muc": null,
-          "phien_ban_engine": "e_tra_cuu 0.2.1",
+          "phien_ban_engine": "e_tra_cuu 0.3.0",
           "tom_tat": {
             "trang_thai": "co_can_cu",
             "so_doan": null,
@@ -813,5 +813,22 @@
       "tep_kiem_ke": "sql/kiem_ke.json",
       "phien_ban_du_lieu": 1
     }
+  },
+  "thao_tac_quan_tri": [
+    {
+      "ma": "ghi_bai_do_demo",
+      "ten": "Ghi bài đo DEMO",
+      "thoi_han_giay": 10
+    }
+  ],
+  "giao_dien_quan_tri": {
+    "diem_vao": "ui/index.js",
+    "tai_nguyen": [
+      "ui/index.js",
+      "ui/cau_hinh.js",
+      "ui/trang_thai.js",
+      "ui/style.css"
+    ],
+    "quyen": "admin"
   }
 }

@@ -1,0 +1,12 @@
+.tx-card{box-sizing:border-box;max-width:1018px;background:#fff;border:1px solid #dce4ee;border-radius:14px;color:#18314d;font:16px system-ui,sans-serif;display:grid;grid-template-columns:1fr auto;gap:12px 24px;padding:28px}
+.tx-card h2{grid-column:1;margin:0 0 16px;font-size:22px;order:-3}
+.tx-card span{order:-2;color:#35644d;background:#edf7ef;border-radius:6px;padding:7px 12px;align-self:start}
+.tx-card label{grid-column:1/-1;font-weight:600}
+.tx-card input{grid-column:1/-1;box-sizing:border-box;min-width:0;width:100%;padding:14px;border:1px solid #cbd8e6;border-radius:7px;font:inherit;color:inherit}
+.tx-card .tx-guide{grid-column:1/-1;order:0;color:#61758c;margin:0 0 8px;line-height:1.5}
+.tx-card button{grid-column:1;justify-self:start;order:1;background:#204f80;color:white;border:0;border-radius:7px;padding:12px 24px;font:inherit;cursor:pointer}
+.tx-card .tx-tai-lai{grid-column:2;background:#eef3f8;color:#204f80}
+.tx-card button:disabled{opacity:.55;cursor:default}
+.tx-card .tx-status{grid-column:1/-1;order:2;margin:0;color:#914027;overflow-wrap:anywhere}
+.tx-card :focus-visible{outline:3px solid #d99421;outline-offset:3px}
+@media(max-width:600px){.tx-card{grid-template-columns:1fr;padding:20px}.tx-card span,.tx-card .tx-tai-lai{grid-column:1}.tx-card h2{margin-bottom:0}}

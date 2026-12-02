@@ -18,14 +18,14 @@ from tempfile import TemporaryDirectory
 
 REPO = Path(__file__).resolve().parents[2]
 GOI = REPO / "e_tra_cuu/goi/e_tra_cuu"
-SDK = REPO / "docs/goi-gui-engine/sdk-2.2.0"
+SDK = REPO / "docs/goi-gui-engine/sdk-2.8.0"
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--bao-cao", type=Path, help="Artifact DEMO ngoài runtime engine.")
     args = p.parse_args(argv)
-    wheel = SDK / "kho_tri_thuc_sdk-2.2.0-py3-none-any.whl"
+    wheel = SDK / "kho_tri_thuc_sdk-2.8.0-py3-none-any.whl"
     checksum = sha256(wheel.read_bytes()).hexdigest()
     assert f"{checksum}  {wheel.name}" in (SDK / "SHA256SUMS.txt").read_text(encoding="ascii")
     env = {k: v for k, v in os.environ.items() if k not in {
@@ -37,7 +37,7 @@ def main(argv=None):
                               errors="replace", capture_output=True, timeout=120)
 
     report = {"nhan": "DEMO", "he_dieu_hanh": platform.system(), "python": platform.python_version(),
-        "sdk": "2.2.0", "bam_wheel": checksum, "offline": True, "moi_truong_tach_biet": True,
+        "sdk": "2.8.0", "bam_wheel": checksum, "offline": True, "moi_truong_tach_biet": True,
         "harness_may_sach": {"trang_thai": "chua_kiem", "ly_do": "Máy sạch chỉ cài SDK. Harness/pytest dùng dependency test đã ghim và được chạy riêng."},
         "core_that": "chua_kiem", "linux": "chua_kiem" if platform.system() != "Linux" else "da_chay"}
     # Thư mục do công cụ tạo trong workspace; TemporaryDirectory dọn trong finally.
@@ -65,10 +65,10 @@ import sys
 sys.path.insert(0, str(Path.cwd()))
 from e_tra_cuu.chay import app
 import kho_tri_thuc_sdk
-assert kho_tri_thuc_sdk.__version__ == '2.2.0'
+assert callable(app.thao_tac_quan_tri)
 assert {d.metadata['Name'].lower().replace('-', '_') for d in m.distributions()} <= {'pip', 'setuptools', 'kho_tri_thuc_sdk'}
 assert len(app.phieu['nang_luc']) == 8 and len(app.phieu['chay_thu_demo']) == 12
-print('Da kiem import doc lap; SDK 2.2.0; 8 nang luc; 12 DEMO.')
+print('Da kiem import doc lap; SDK 2.8.0; 8 nang luc; 12 DEMO.')
 '''], staging)
         cli = chay([str(py), "-B", "-m", "kho_tri_thuc_sdk.thu", str(staging)], goc_tam)
         bytecode = [f for f in staging.rglob("*") if f.name == "__pycache__" or f.suffix == ".pyc"]

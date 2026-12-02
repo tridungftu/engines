@@ -21,8 +21,9 @@ export function tienViet(v) {
   return `${so(v.so)} ${v.tien_te}`;
 }
 
-export async function mount(goc, {KttCore = globalThis.KttCore, phapNhanId} = {}) {
-  const cong = KttCore.engine("e_tra_cuu");
+export async function mount(goc, {sdk, KttCore = globalThis.KttCore, phapNhanId, signal} = {}) {
+  if (signal?.aborted) return {unmount() {}};
+  const cong = sdk ?? KttCore.engine("e_tra_cuu", {phap_nhan_id: phapNhanId, signal});
   const doc = goc.ownerDocument;
   const p = phapNhanId;
   let tiep = null, daDong = false, luot = 0, luotDoc = 0;
@@ -43,8 +44,8 @@ export async function mount(goc, {KttCore = globalThis.KttCore, phapNhanId} = {}
   const thongBaoDoc = tao("p", "", chiTiet); thongBaoDoc.setAttribute("role", "status");
   const noiDungDoc = tao("section", undefined, chiTiet);
   function kiemPhamVi(b) {
-    if (!b || b.gia_tri?.phap_nhan_id !== p) throw new Error("Sai phạm vi pháp nhân.");
-    const v = {...b.gia_tri};
+    if (!b || (b.gia_tri ?? b).phap_nhan_id !== p) throw new Error("Sai phạm vi pháp nhân.");
+    const v = {...(b.gia_tri ?? b)};
     for (const ten of ["chi_so", "bao_cao"]) {
       if (v[ten] == null) continue;
       if (typeof v[ten] !== "string" || new TextEncoder().encode(v[ten]).length > 65536) throw new Error("Sai cấu trúc bài đo.");
@@ -61,29 +62,30 @@ export async function mount(goc, {KttCore = globalThis.KttCore, phapNhanId} = {}
     tao("p", b.bao_cao ? "Có tham chiếu báo cáo tại Core; Core kiểm quyền khi mở báo cáo." : "Chưa có báo cáo.", cha);
   }
   async function taiTrang(cursor = null) {
+    if (daDong || signal?.aborted) return false;
     const lan = ++luot;
     // Chỉ nhận cursor vừa được Core cấp cho màn này, cùng bảng/loc/pháp nhân.
     const hopLe = cursor == null || (typeof cursor === "string" && cursor === tiep);
     ds.replaceChildren(); sau.disabled = true; tiep = null;
     try {
       if (!hopLe || typeof p !== "string" || !p.trim()) throw new Error("Thiếu phạm vi Core.");
-      const trang = await cong.ngan.tim("dot_kiem", {loc: {}, gioi_han: 500, tiep: cursor});
-      if (daDong || lan !== luot) return false;
-      if (!Array.isArray(trang?.danh_sach) || trang.danh_sach.length > 500
-          || (trang.tiep != null && (typeof trang.tiep !== "string" || trang.tiep === cursor))) throw new Error("Trang không hợp lệ.");
+      const trang = await cong.ngan.tim("dot_kiem", {}, {gioi_han: 100, tiep: cursor});
+      if (daDong || signal?.aborted || lan !== luot) return false;
+      if (!Array.isArray(trang?.danh_sach) || trang.danh_sach.length > 100
+          || (trang.tiep != null && (typeof trang.tiep !== "string" || trang.tiep.length > 1024 || trang.tiep === cursor))) throw new Error("Trang không hợp lệ.");
       const cacBan = trang.danh_sach.map(kiemPhamVi); // Kiểm hết trước khi vẽ bất kỳ hàng nào.
       for (const b of cacBan) {
         const hang = tao("article", undefined, ds);
         ve(b, hang);
         const xem = tao("button", "Xem chi tiết bài đo", hang);
         xem.type = "button";
-        xem.addEventListener("click", () => docBaiDo(b.ma_dot));
+        xem.addEventListener("click", () => docBaiDo(b.ma_dot, b.id));
       }
       tiep = trang.tiep ?? null; sau.disabled = tiep == null;
       thongBao.textContent = cacBan.length ? "Đã đọc bài đo DEMO." : "Chưa có bài đo DEMO trong phạm vi được phép.";
       return true;
     } catch (e) {
-      if (!daDong && lan === luot) {
+      if (!daDong && !signal?.aborted && lan === luot) {
         ds.replaceChildren(); tiep = null; sau.disabled = true;
         if (loiQuyen(e)) {++luotDoc; noiDungDoc.replaceChildren(); thongBaoDoc.textContent = "";}
         thongBao.textContent = "Chưa đọc được bài đo hoặc chưa có quyền trong pháp nhân này. Đọc lại hoặc nhờ quản trị viên kiểm tra.";
@@ -91,13 +93,27 @@ export async function mount(goc, {KttCore = globalThis.KttCore, phapNhanId} = {}
       return false;
     }
   }
-  async function docBaiDo(maDot) {
+  async function docBaiDo(maDot, id) {
+    if (daDong || signal?.aborted) return false;
     const lan = ++luotDoc;
     noiDungDoc.replaceChildren();
     try {
       if (typeof p !== "string" || !p.trim() || typeof maDot !== "string" || !/^DEMO-[A-Za-z0-9_.-]{1,195}$/.test(maDot)) throw new Error("Mã bài đo không hợp lệ.");
-      const b = await cong.ngan.doc("dot_kiem", {ma_dot: maDot});
-      if (daDong || lan !== luotDoc) return false;
+      // Core trả ID bản ghi từ tìm kiếm; doc không nhận khóa nghiệp vụ.
+      if (id === undefined) {
+        const page = await cong.ngan.tim("dot_kiem", {ma_dot: maDot}, {gioi_han: 1});
+        if (daDong || signal?.aborted || lan !== luotDoc) return false;
+        if (!Array.isArray(page?.danh_sach) || page.danh_sach.length > 1) throw new Error("Bài đo không hợp lệ.");
+        const row = page.danh_sach[0];
+        if (!row) {thongBaoDoc.textContent = "Chưa có bài đo này trong phạm vi được phép."; return true;}
+        const v = kiemPhamVi(row);
+        if (v.ma_dot !== maDot) throw new Error("Sai bài đo.");
+        id = v.id;
+      }
+      if (typeof id !== "string" || !id.trim()) throw new Error("Thiếu mã bản ghi Core.");
+      const data = await cong.ngan.doc("dot_kiem", id);
+      const b = data?.ban_ghi;
+      if (daDong || signal?.aborted || lan !== luotDoc) return false;
       if (b) {
         const v = kiemPhamVi(b);
         if (v.ma_dot !== maDot) throw new Error("Sai bài đo.");
@@ -106,7 +122,7 @@ export async function mount(goc, {KttCore = globalThis.KttCore, phapNhanId} = {}
       thongBaoDoc.textContent = b ? "Đã đọc bài đo DEMO." : "Chưa có bài đo này trong phạm vi được phép.";
       return true;
     } catch (e) {
-      if (!daDong && lan === luotDoc) {
+      if (!daDong && !signal?.aborted && lan === luotDoc) {
         noiDungDoc.replaceChildren();
         if (loiQuyen(e)) {++luot; ds.replaceChildren(); tiep = null; sau.disabled = true;}
         thongBaoDoc.textContent = "Chưa đọc được chi tiết bài đo hoặc chưa có quyền. Thử lại.";
@@ -117,8 +133,10 @@ export async function mount(goc, {KttCore = globalThis.KttCore, phapNhanId} = {}
   const trangSau = () => taiTrang(tiep);
   const refresh = () => taiTrang();
   sau.addEventListener("click", trangSau); taiLai.addEventListener("click", refresh);
+  signal?.addEventListener("abort", dung, {once:true});
   await refresh();
-  return {refresh, taiTrang, docBaiDo, unmount() {daDong = true; ++luot; ++luotDoc; sau.removeEventListener("click", trangSau); taiLai.removeEventListener("click", refresh); goc.replaceChildren();}};
+  return {refresh, taiTrang, docBaiDo, unmount: dung};
+  function dung() {daDong = true; ++luot; ++luotDoc; sau.removeEventListener("click", trangSau); taiLai.removeEventListener("click", refresh); goc.replaceChildren(); signal?.removeEventListener("abort", dung);}
 }
 
 export default mount;

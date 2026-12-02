@@ -19,16 +19,18 @@ GOC = Path(__file__).resolve().parents[2]
 GOI = GOC / "e_trich_xuat/goi/e_trich_xuat"
 
 
-def test_phieu_sdk25_va_khai_man_du_kien():
+def test_phieu_man_va_thanh_phan_cho_core():
     phieu = json.loads((GOI / "engine.json").read_text(encoding="utf-8"))
     assert kiem_phieu(phieu, GOI) == []
     assert [n["ma"] for n in phieu["nang_luc"]] == [
         "trich.doc_docx@1", "trich.chuan_bi@1", "trich.hau_kiem@1", "trich.xuat_ket_qua@1"]
-    assert phieu["tuong_thich"]["sdk"] == ">=2.4.0 <3.0.0"
+    assert phieu["tuong_thich"]["sdk"] == ">=2.7.0 <3.0.0"
     assert phieu["cau_hinh"] == {"schema": "cau_hinh.schema.json"}
     assert "ngan_du_lieu" not in phieu and "du_lieu" not in phieu
-    assert "giao_dien_quan_tri" not in phieu  # SDK chưa nhận khóa này.
-    khai = json.loads((GOI / "KHAI-SDK-2.1.json").read_text(encoding="utf-8"))
+    assert phieu["giao_dien_quan_tri"]["diem_vao"] == "ui/index.js"
+    assert "ui/soan_bo_tham_so.js" not in phieu["giao_dien_quan_tri"]["tai_nguyen"]
+    assert not (GOI / "KHAI-SDK-2.1.json").exists()
+    khai = json.loads((GOC / "e_trich_xuat/LUU-TRU/MAN/KHAI-SDK-2.1.json").read_text(encoding="utf-8"))
     assert khai["giao_dien_quan_tri"][0]["tep"] == "ui/cau_hinh.js"
     # TS-TX khai dự kiến màn/thao tác; không khôi phục ngăn/cấu hình tạm TX-7.
     assert "TS-TX" in khai and "ngan_du_lieu" not in khai
@@ -84,6 +86,7 @@ def test_quet_phat_hien_core_kenh_cu_bytecode_va_symlink(tmp_path):
 def test_ui_node():
     node = shutil.which("node")
     assert node, "Cần Node để kiểm màn bằng KttCore giả."
-    kq = subprocess.run([node, "--test", str(Path(__file__).parent / "ui/cau_hinh.test.mjs")],
+    cac_tep = [Path(__file__).parent / "ui" / ten for ten in ("cau_hinh.test.mjs", "man.test.mjs")]
+    kq = subprocess.run([node, "--test", *map(str, cac_tep)],
                         capture_output=True, text=True, encoding="utf-8", timeout=30)
     assert kq.returncode == 0, kq.stdout + kq.stderr

@@ -1,4 +1,4 @@
-> SDK25 (22/11/2026): công cụ dùng SDK 2.5.0 và `CoreGia.dat_cau_hinh`.
+> MAN (02/12/2026): công cụ kiểm với SDK 2.8.0 và `CoreGia.dat_cau_hinh`.
 > Hai `.cmd` cài wheel SDK nội bộ và thư viện từ `goi/e_trich_xuat/wheels/`
 > theo lock có SHA-256, hoàn toàn offline. Không tải hoặc đổi phiên bản thư viện.
 > Các biên bản TX-6 cũ bên dưới là lịch sử; không chứng nhận máy/model thật.
@@ -20,9 +20,9 @@ e_trich_xuat\cong-cu\DO-SUC-CHUA-MODEL.cmd
 e_trich_xuat\cong-cu\CHAY-N1-MOT-LAN.cmd
 ```
 
-Hai `.cmd` ASCII tự tạo `.venv` nếu thiếu, cài wheel SDK 2.5.0 offline bằng
+Hai `.cmd` ASCII tự tạo `.venv` nếu thiếu, cài wheel SDK 2.8.0 offline bằng
 `--no-index --no-deps`. Nếu venv đã có nhưng thiếu SDK thì cài wheel theo
-hướng dẫn SDK25 trước. Thư viện ngoài cài từ wheel và lock của gói, có `--require-hashes --only-binary :all: --no-deps`.
+hướng dẫn MAN trong README gói. Thư viện ngoài cài từ wheel và lock của gói, có `--require-hashes --only-binary :all: --no-deps`.
 Trên Linux gọi cùng hai tệp `.py` bằng Python trong venv, với `-B`.
 
 Thêm `--dau-ra <artifact.json>` để xuất biên bản; không ghi đè tệp đã có.

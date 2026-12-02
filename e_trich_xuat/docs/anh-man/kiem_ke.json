@@ -1,0 +1,47 @@
+{
+  "ma": "e_trich_xuat",
+  "phien_ban": "0.6.0",
+  "la_demo": true,
+  "tep": [
+    {
+      "duong_dan": "MAN-chua-cau-hinh.png",
+      "bytes": 26260,
+      "sha256": "7871a9e255d9d502ae3d98be079ecbe38a81224eaa1b257e653c15100355db4f"
+    },
+    {
+      "duong_dan": "MAN-hep.png",
+      "bytes": 22982,
+      "sha256": "a4e97e0b8fdc3d7ff097a344dda7388f60f62e95ace390ed3ae0a80e6a330b76"
+    },
+    {
+      "duong_dan": "MAN-loi-doc.png",
+      "bytes": 25158,
+      "sha256": "e787399bac17f6e1e575ccd4aa1276ff6994a24ca50ed89a87cbcdeec56e7476"
+    },
+    {
+      "duong_dan": "MAN-rong.png",
+      "bytes": 24782,
+      "sha256": "099f8b6de0a7cd1c8d55a0195bce42b7893688b48b445efb7dbda253d7ca33c5"
+    },
+    {
+      "duong_dan": "MAN-xung-dot.png",
+      "bytes": 27459,
+      "sha256": "76d096d0b5a2ccf4edc3c3258781d5c7f99d84447c0f92d53584d9f06f178abe"
+    },
+    {
+      "duong_dan": "demo.js",
+      "bytes": 1347,
+      "sha256": "b08b6e41819844fdfa4f8782bb97d68532d35cabb1e6bba809cc0f316def03ef"
+    },
+    {
+      "duong_dan": "index.html",
+      "bytes": 587,
+      "sha256": "e6265f2b77f67e2a2b2d6ce0ab04001a1646be4c587964a766e8081c81098688"
+    },
+    {
+      "duong_dan": "khung.css",
+      "bytes": 229,
+      "sha256": "2f82930989f288497548e4cb5ceba84a121ba091f6093b10bdb0404ccc8e66d5"
+    }
+  ]
+}

@@ -1,3 +1,10 @@
+## 0.6.0 — MAN, 02/12/2026; PR: chờ lead mở
+
+- Bật màn cấu hình ngân sách và thao tác kiểm bộ tham số theo SDK 2.7,
+  kiểm trên SDK 2.8.0; giữ nguyên nghiệp vụ, lock và wheel.
+- Trình soạn TS-TX còn chờ host nhúng module và cửa chuyển tệp >64 KiB.
+- Bằng chứng, giới hạn CLI cũ và lệnh kiểm tại VIEC.md mục MAN.
+
 # CHANGELOG tài liệu và công cụ kiểm
 
 ## 0.5.3 — 28/11/2026, LX-TX; PR: chờ lead mở

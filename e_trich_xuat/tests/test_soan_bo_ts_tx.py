@@ -10,7 +10,6 @@ from types import SimpleNamespace
 
 import pytest
 from kho_tri_thuc_sdk import danh_muc_tham_so as e1, xlsx_mini
-from kho_tri_thuc_sdk.engine import Engine
 from kho_tri_thuc_sdk.thu import CoreGia
 
 from e_trich_xuat.soan_bo import ham_thao_tac
@@ -93,22 +92,14 @@ def test_loi_e1_khong_chen_gia_tri_nhap():
     assert kq["loi"][0]["truong"] == "cac_dong.0.ma"
 
 
-def test_thao_tac_bang_core_gia_khong_dang_ky_vao_engine_that():
-    # SDK 2.5.0 chưa có decorator quản trị; adapter này CHỈ tồn tại trong test.
-    phieu = json.loads((Path(__file__).parents[1]/"goi/e_trich_xuat/engine.json").read_text(encoding="utf-8"))
-    phieu["chay_thu_demo"] = []
-    phieu.pop("cau_hinh", None)
-    phieu["nang_luc"] = [{"ma":"demo.soan_bo@1","ten":"DEMO soạn bộ","nhan":["van_ban"],"tra":"van_ban",
-                          "gioi_han":{"ky_tu_toi_da":5000000,"thoi_han_giay":30}}]
-    app = Engine(phieu)
-    @app.nang_luc("demo.soan_bo@1")
-    def lam(viec):
-        return {"loai":"van_ban", "van_ban":json.dumps(ham_thao_tac(SimpleNamespace(dau_vao=json.loads(viec.dau_vao["van_ban"]))),ensure_ascii=False)}
-    vao = {"lenh":"kiem_bo","bo":nhap()["bo"]}
-    kq = CoreGia().chay_thu(app,"demo.soan_bo@1",{"loai":"van_ban","van_ban":json.dumps(vao)})
-    assert kq["trang_thai"] == "XONG"
-    # Không phụ thuộc phong bì kết quả nội bộ của CoreGia để kiểm bytes ở đây.
-    assert goi("kiem_bo",bo=vao["bo"])["dat"]
+def test_thao_tac_bang_core_gia_dang_ky_trong_engine_that():
+    from e_trich_xuat.chay import tao_app
+    app = tao_app()
+    vao = {"lenh": "kiem_bo", "bo": nhap()["bo"]}
+    kq = CoreGia(app).chay_thao_tac(app.ma, "soan_bo_tham_so", vao)
+    assert kq["trang_thai"] == "XONG", kq
+    assert kq["ket_qua"]["dat"]
+    assert kq["ket_qua"]["tham_so"] == goi("kiem_bo", bo=vao["bo"])["tham_so"]
 
 
 def test_node_ts_tx():

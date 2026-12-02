@@ -1,5 +1,17 @@
 # Thay đổi
 
+## 0.6.0 — 02/12/2026, MAN; PR: chờ lead mở
+
+- Bật màn ngân sách qua `giao_dien_quan_tri`, điểm vào 2.7, signal/dọn màn;
+  CSS ngoài, đọc đúng `cau_hinh`, khóa lưu sau CAS cho tới tải lại.
+- Đăng ký `soan_bo_tham_so` (30 giây) vào cửa thao tác quản trị, gọi nguyên
+  hàm thuần E1. Giữ năng lực/xử lý việc, schema cấu hình và lock/wheels.
+- Nâng khoảng SDK `>=2.7.0 <3.0.0`, kiểm bằng SDK 2.8.0; chuyển khai cũ
+  nguyên bytes tới `../../LUU-TRU/MAN/`. Trình soạn TS-TX giữ nguyên, chờ
+  cửa nhúng module và chuyển tệp lớn hơn trần đầu vào 64 KiB của cửa E.
+- Thêm kiểm CoreGia/thao tác, quét tĩnh, Node và ảnh DEMO rộng/hẹp; giữ
+  ghi nhận C-TX-06 của CLI chuẩn. Đã kiểm bằng Core giả (CoreGia).
+
 ## 0.5.3 — 28/11/2026, LX-TX; PR: chờ lead mở
 
 - Thêm hash manylinux x86_64 vào lock chung cho cryptography 49.0.0,

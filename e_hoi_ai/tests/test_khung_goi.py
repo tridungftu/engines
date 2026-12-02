@@ -108,7 +108,7 @@ def test_goi_chay_doc_lap_ngoai_repo_khi_thieu_cau_hinh(tmp_path):
         "from e_hoi_ai.chay import app; from kho_tri_thuc_sdk.thu import CoreGia; "
         "from kho_tri_thuc_sdk.engine import NganEngine; "
         "assert app.ma == 'e_hoi_ai'; core = CoreGia(app); "
-        "assert core._doc_cau_hinh(app.ma)['cau_hinh'] == {'quy_tac_model': []}; "
+        "assert core.duong_truyen(app.ma).doc_cau_hinh()['cau_hinh'] == {'quy_tac_model': []}; "
         "assert core.xem_ngan(app.ma, 'model_phat_hien') == []; "
         "assert 'e_hoi_ai.cau_hinh_may' not in sys.modules"
     )

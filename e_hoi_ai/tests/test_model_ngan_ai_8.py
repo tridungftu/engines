@@ -95,6 +95,9 @@ def test_catalog_con_sau_khi_tao_lai_app(local):
     from kho_tri_thuc_sdk.engine import Engine
     ung_dung = Engine.tu_khai_bao(chay.app.thu_muc_goi / "engine.json")
     core_demo().nap_engine(ung_dung)
-    n = NganEngine(core_demo().duong_truyen(ung_dung.ma), ung_dung._cfg)
+    for ma in ung_dung.cac_nang_luc:
+        ung_dung.nang_luc(ma)(lambda viec: {})
+    core_demo().chay(ung_dung)
+    n = ung_dung.ngan
     assert n.doc("model_phat_hien", {"id_model": "model-demo"}).gia_tri["kha_dung"]
     assert core_demo().xem_ngan(ung_dung.ma, "model_phat_hien") == truoc

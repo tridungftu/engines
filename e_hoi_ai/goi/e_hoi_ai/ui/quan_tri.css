@@ -1,0 +1,44 @@
+.ktt-may-ai{font-family:"Segoe UI",sans-serif;color:#20384f;max-width:1100px;font-size:16px;line-height:1.5}
+    .ktt-may-ai *{box-sizing:border-box}.ktt-may-ai .the{background:white;border:1px solid #d9e2ef;border-radius:12px;margin-bottom:20px;overflow:hidden}
+    .ktt-may-ai .dau{display:flex;align-items:center;justify-content:space-between;padding:25px 30px;border-bottom:1px solid #d9e2ef;gap:16px}
+    .ktt-may-ai h2{font-size:22px;margin:0;font-weight:600}.ktt-may-ai h3{font-size:18px;margin:22px 0 8px}.ktt-may-ai .than{padding:26px 30px}
+    .ktt-may-ai .luoi{display:grid;grid-template-columns:1fr 1fr;gap:24px}.ktt-may-ai label{display:flex;flex-direction:column;gap:10px;font-weight:500}
+    .ktt-may-ai input,.ktt-may-ai select{font:inherit;color:inherit;width:100%;min-width:0;padding:13px 15px;border:1px solid #cbd8eb;border-radius:7px;background:white}
+    .ktt-may-ai small{display:block;color:#657a90;margin-top:8px;font-size:14px}.ktt-may-ai .loi-o{color:#a62727}
+    .ktt-may-ai .nhan{padding:7px 12px;border-radius:6px;background:#f0f3f7;color:#596d80;font-size:14px}.ktt-may-ai .nhan[data-dat=true]{background:#edf8f0;color:#08736f}
+    .ktt-may-ai .hang-nut{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 12px;align-items:center}
+    .ktt-may-ai button{font:inherit;border:1px solid #cbd8eb;background:white;color:#245b91;border-radius:7px;padding:11px 16px;cursor:pointer}
+    .ktt-may-ai button[type=submit]{background:#203f5e;color:white;border-color:#203f5e}.ktt-may-ai button:disabled{opacity:.55;cursor:default}
+    .ktt-may-ai :is(input,select,button,summary):focus-visible{outline:3px solid #307db1;outline-offset:3px}.ktt-may-ai [aria-invalid=true]{border-color:#a62727}
+    .ktt-may-ai p{margin:10px 0;color:#657a90;max-width:80ch}.ktt-may-ai [role=alert]{color:#a62727}.ktt-may-ai .bang{overflow-x:auto;margin:20px 0}
+    .ktt-may-ai table{border-collapse:collapse;width:100%;min-width:680px}.ktt-may-ai th,.ktt-may-ai td{text-align:left;padding:14px 10px;border-bottom:1px solid #e0e7f0;vertical-align:top}
+    .ktt-may-ai th{font-size:14px;font-weight:600;background:#f5f7fa}.ktt-may-ai td:first-child{width:24%}.ktt-may-ai td:nth-child(2){width:26%}
+    .ktt-may-ai td button{padding:5px 9px;margin:5px 4px 0 0;font-size:14px}.ktt-may-ai details{border-top:1px solid #e0e7f0;margin-top:24px;padding-top:18px}
+    .ktt-may-ai summary{cursor:pointer;font-weight:600;margin-bottom:15px}
+    @media(max-width:640px){.ktt-may-ai .luoi{grid-template-columns:minmax(0,1fr)}.ktt-may-ai .than,.ktt-may-ai .dau{padding:18px}.ktt-may-ai .dau{align-items:flex-start}.ktt-may-ai h2{font-size:20px}.ktt-may-ai table,.ktt-may-ai tbody{display:block;width:100%;min-width:0}.ktt-may-ai thead{display:none}.ktt-may-ai tr{display:grid;grid-template-columns:minmax(0,1fr)}.ktt-may-ai td{width:auto!important;min-width:0;padding:12px 0}.ktt-may-ai small{overflow-wrap:anywhere}.ktt-may-ai tr+tr{margin-top:24px}}
+.ktt-cloud-ai{font:16px/1.5 "Segoe UI",sans-serif;color:#20384f;max-width:1100px}
+    .ktt-cloud-ai *{box-sizing:border-box}.ktt-cloud-ai .the{background:white;border:1px solid #d9e2ef;border-radius:12px;overflow:hidden}
+    .ktt-cloud-ai .dau{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 30px;border-bottom:1px solid #d9e2ef}
+    .ktt-cloud-ai h2{font-size:22px;margin:0;font-weight:600}.ktt-cloud-ai h3{font-size:18px;margin:24px 0 10px}
+    .ktt-cloud-ai .than{padding:28px 30px}.ktt-cloud-ai .canh-bao{background:#fff7e6;color:#925600;border:1px solid #f1d69d;border-radius:8px;padding:20px 24px;margin-bottom:24px}
+    .ktt-cloud-ai p{max-width:80ch;margin:10px 0 22px;color:#657a90}.ktt-cloud-ai .canh-bao p{color:inherit;margin:0}
+    .ktt-cloud-ai .luoi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin:24px 0}
+    .ktt-cloud-ai label{display:flex;flex-direction:column;gap:10px;font-weight:500}
+    .ktt-cloud-ai input,.ktt-cloud-ai select{font:inherit;color:inherit;width:100%;min-width:0;padding:13px 16px;background:white;border:1px solid #cbd8eb;border-radius:7px}
+    .ktt-cloud-ai small{display:block;font-size:14px;color:#657a90;margin-top:8px;overflow-wrap:anywhere}
+    .ktt-cloud-ai :disabled{color:#748295;background:#f8f9fb;cursor:default}.ktt-cloud-ai button{font:inherit;border:1px solid #cbd8eb;background:white;color:#245b91;border-radius:7px;padding:11px 16px;cursor:pointer}
+    .ktt-cloud-ai button:disabled{color:#748295;cursor:default}.ktt-cloud-ai .hang-nut{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0}
+    .ktt-cloud-ai .trang-thai{display:flex;gap:10px;align-items:center;white-space:nowrap;color:#748295}.ktt-cloud-ai .cong-tac{display:block;width:44px;height:25px;background:#dfe5ed;border-radius:20px;padding:3px}.ktt-cloud-ai .cong-tac::before{content:'';display:block;width:19px;height:19px;border-radius:50%;background:white}
+    .ktt-cloud-ai [role=alert]{color:#a62727}.ktt-cloud-ai [aria-invalid=true]{border-color:#a62727}.ktt-cloud-ai [role=status]{color:#426078}
+    .ktt-cloud-ai :is(input,select,button,summary):focus-visible{outline:3px solid #307db1;outline-offset:3px}
+    .ktt-cloud-ai details{border-top:1px solid #d9e2ef;margin-top:24px;padding-top:18px}.ktt-cloud-ai summary{cursor:pointer;font-weight:600}
+    @media(max-width:640px){.ktt-cloud-ai .luoi{grid-template-columns:minmax(0,1fr)}.ktt-cloud-ai .dau,.ktt-cloud-ai .than{padding:18px}.ktt-cloud-ai .dau{align-items:flex-start}.ktt-cloud-ai h2{font-size:20px}.ktt-cloud-ai .canh-bao{padding:16px}}
+.ktt-quan-tri-ai{max-width:1100px;margin:auto;color:#20384f;font-family:"Segoe UI",sans-serif}
+.ktt-quan-tri-ai [hidden]{display:none!important}
+.ktt-quan-tri-ai .cac-the{display:flex;gap:8px;margin-bottom:20px;border-bottom:1px solid #cbd8eb}
+.ktt-quan-tri-ai .cac-the button{font:600 16px "Segoe UI",sans-serif;background:transparent;border:0;border-bottom:3px solid transparent;padding:14px 22px;color:#657a90;cursor:pointer}
+.ktt-quan-tri-ai .cac-the [aria-selected=true]{border-color:#245b91;color:#245b91}
+.ktt-quan-tri-ai .cac-the button:focus-visible{outline:3px solid #307db1;outline-offset:2px}
+.ktt-may-ai .danh-sach-model{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;padding:0;list-style:none}
+.ktt-may-ai .danh-sach-model li{padding:5px 10px;background:#edf8f0;border:1px solid #cbd8eb;border-radius:5px;overflow-wrap:anywhere}
+.ktt-may-ai .canh-bao-model{color:#925600}

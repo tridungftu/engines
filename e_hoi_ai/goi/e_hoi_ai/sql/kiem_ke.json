@@ -1,5 +1,5 @@
 {
-  "phien_ban": "0.13.1",
+  "phien_ban": "0.14.0",
   "tep": [
     {
       "duong_dan": "cau_hinh.schema.json",
@@ -8,8 +8,8 @@
     },
     {
       "duong_dan": "CHANGELOG.md",
-      "bytes": 13409,
-      "sha256": "238d82d5b75f42593b2a737d824d627ac9dd5aba721d30b6116c99f64ccc3a72"
+      "bytes": 14723,
+      "sha256": "823ebadf30ea51d469b880e3c84d7a3ecb2e467eb87ab6345aba342ac13c4044"
     },
     {
       "duong_dan": "contract/cau_hinh_may.schema.json",
@@ -53,8 +53,8 @@
     },
     {
       "duong_dan": "e_hoi_ai/chay.py",
-      "bytes": 1120,
-      "sha256": "db41d3d8878ac7aad21f086c16122f0f55dc26110e7d5500e370aa9a584a48f7"
+      "bytes": 1474,
+      "sha256": "0274448398bc08e42db4b88c60c90413da73b7a370d783371a8ba9686b331939"
     },
     {
       "duong_dan": "e_hoi_ai/chon_model.py",
@@ -108,8 +108,8 @@
     },
     {
       "duong_dan": "e_hoi_ai/quan_tri.py",
-      "bytes": 3943,
-      "sha256": "5f3e0aad0bc0aa11d550137a1aa8468af40a2f78f0058aac2261575758402a42"
+      "bytes": 4500,
+      "sha256": "826730f4db071f8c3ccec3070f4faa6668b99f0cf320c63b528156de9048f02e"
     },
     {
       "duong_dan": "e_hoi_ai/vai_tro_khuon.py",
@@ -118,28 +118,23 @@
     },
     {
       "duong_dan": "engine.json",
-      "bytes": 10700,
-      "sha256": "1998e951d9e55d0f184b2dec956c40e2e7558477965273a714e5728494d230fb"
-    },
-    {
-      "duong_dan": "KHAI-SDK-2.1.json",
-      "bytes": 3228,
-      "sha256": "35bf222e35e0ecf2b2994614d750da66e8efa6cc17b79e37ea13f7f16ef3098f"
+      "bytes": 11150,
+      "sha256": "620647f0529c48aeef8bd9fc7c3d569b1d9394e4174f4e25909ad47d9b16d933"
     },
     {
       "duong_dan": "NGUON.md",
-      "bytes": 17577,
-      "sha256": "44e5499a84d2c8afc9620e3fea210160601a7edee143a5f393ea130b783fb2c1"
+      "bytes": 19382,
+      "sha256": "da8942aedfcb8f31933f7640a077b5799c518a0504c9588afaeda059521056c8"
     },
     {
       "duong_dan": "README.md",
-      "bytes": 35446,
-      "sha256": "84b81c0bd18b3d6ac269411e8b6e7ac81d14aee59f12c6aa9706ac66cc3c2c9e"
+      "bytes": 39252,
+      "sha256": "58972ef6e0b7fc610701b27fb7a56eaf3b8b9c1f4df1ea8e77507e1278120750"
     },
     {
       "duong_dan": "requirements.lock",
-      "bytes": 88,
-      "sha256": "2042fa331b34afc8df48dcfa2d46909276abd557f828865360618b07b64de5a9"
+      "bytes": 123,
+      "sha256": "a7b243a424603c5cb64231992111bad35fff658b890e89ba8f801d70d2a0aa94"
     },
     {
       "duong_dan": "sql/001_tao_model_phat_hien.sql",
@@ -148,13 +143,23 @@
     },
     {
       "duong_dan": "ui/cau_hinh.js",
-      "bytes": 16495,
-      "sha256": "cf71c5ae8645149e8a10677350b18f57b994bf3c6625b3188eda7d3c95d6efef"
+      "bytes": 15402,
+      "sha256": "3c8a1630e46a7dffd530b3aab98ab9284681c01a7ed38f8cf3aa82f6f102aecc"
     },
     {
       "duong_dan": "ui/cloud.js",
-      "bytes": 10437,
-      "sha256": "872534951239e559d075bb29eb704d45a1ae4590d24e62deb54ae62434e06135"
+      "bytes": 8172,
+      "sha256": "a5f059342cef2142e1fbc0a9eb9f0267456878bba57d8172b2d38018865563d9"
+    },
+    {
+      "duong_dan": "ui/index.js",
+      "bytes": 2465,
+      "sha256": "e2872e937ae2952cb35570a069303a9a8b2c1c4513d5cbd502086ca68da64554"
+    },
+    {
+      "duong_dan": "ui/quan_tri.css",
+      "bytes": 6431,
+      "sha256": "1c30ce1898add12e1b6f57bd94ccb4bf0166b5e313dc2bba72ae9d854004015a"
     }
   ]
 }

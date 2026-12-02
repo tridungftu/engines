@@ -3,11 +3,21 @@
   "loai": "engine",
   "ma": "e_hoi_ai",
   "ten": "Hỏi AI",
-  "phien_ban": "0.13.1",
+  "phien_ban": "0.14.0",
   "tuong_thich": {
     "core": ">=2.0.0 <3.0.0",
     "api": "v1",
-    "sdk": ">=2.2.0 <3.0.0"
+    "sdk": ">=2.7.0 <3.0.0"
+  },
+  "thao_tac_quan_tri": [
+    {"ma": "kiem_ket_noi", "ten": "Kiểm tra kết nối", "thoi_han_giay": 5},
+    {"ma": "lay_danh_sach_model", "ten": "Cập nhật danh sách model", "thoi_han_giay": 5},
+    {"ma": "tim_may_ai", "ten": "Tự tìm máy AI", "thoi_han_giay": 30}
+  ],
+  "giao_dien_quan_tri": {
+    "diem_vao": "ui/index.js",
+    "tai_nguyen": ["ui/index.js", "ui/cau_hinh.js", "ui/cloud.js", "ui/quan_tri.css"],
+    "quyen": "admin"
   },
   "che_do_chay": "cuc_bo",
   "diem_vao": {

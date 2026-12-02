@@ -1,12 +1,46 @@
-# e_hoi_ai — Hỏi AI (AI-13)
+# e_hoi_ai — Hỏi AI (AI-15)
 
-Gói SDK 2.2.0, phiên bản 0.13.1, dùng lại khung AI-0 và lõi AI-1. Chỉ dùng thư viện chuẩn Python (Python ≥ 3.11) và `kho_tri_thuc_sdk` 2.2.0. Gọi Local theo API OpenAI-compatible hoặc Ollama native; mọi đường bản 1 chỉ dùng provider Local.
+Gói phiên bản 0.14.0, yêu cầu SDK ≥ 2.7.0 và < 3.0.0; đã kiểm trên SDK 2.8.0. Mã engine chỉ dùng thư viện chuẩn Python (Python ≥ 3.11) và SDK, kèm các phụ thuộc do SDK khai. Gọi Local theo API OpenAI-compatible hoặc Ollama native; mọi đường bản 1 chỉ dùng provider Local.
 
 - `ai.hoi_theo_prompt@1`: nhận prompt của module và tài liệu, trả câu trả lời nguyên văn, không thêm chữ vào nội dung gửi model.
 - `ai.hoi_tai_lieu@1`: có khung trích dẫn của engine, giữ để tương thích; nhận `van_ban` hoặc `van_ban_tai_lieu`, trả bộ trường `tra_loi`, `co_can_cu`, `trich_dan`, `model`, `ly_do_chon_model`.
 - `ai.hoi_theo_yeu_cau@1`: có khung trích dẫn của engine, giữ để tương thích; nhận `yeu_cau_ai`, trả `tra_loi_ai`. Tra cứu và Đối chiếu tiếp tục dùng năng lực này.
 - `ai.hoi_mask_cuc_bo@1`: nhận `yeu_cau_ai`, trả `tra_loi_ai` có thực thể và span trên gốc, chỉ Local.
 - Prompt nghiệp vụ thuộc module/quy trình, không lưu trong cấu hình engine.
+
+## Màn Máy AI trên Core — AI-15
+
+Core nạp `ui/index.js` cho Admin theo `giao_dien_quan_tri` trong `engine.json`. Điểm vào ES module xuất `hienThi(root, {sdk, engine, signal, goc_tai_nguyen})`, nhận `sdk` đã gắn engine/signal từ Core; khi nạp độc lập dùng `KttCore.engine('e_hoi_ai', {signal})`. Trả hàm dọn, hủy thao tác và bỏ qua phản hồi muộn khi rời màn. Hai thẻ **Máy AI** và **Cloud AI** giữ bản nháp khi chuyển thẻ; Cloud vẫn **Tạm khóa**.
+
+1. Nhập **Địa chỉ IP** và **Cổng** của máy Local AI trong LAN/Tailscale, ví dụ DEMO `127.0.0.1` / `11434`.
+2. Bấm **Kiểm tra kết nối**. Màn hiện **Kết nối được / Không kết nối được**, thời điểm kiểm theo giờ Việt Nam và danh sách model. Kết nối được mà danh sách rỗng được báo riêng.
+3. Bấm **Thêm quy tắc**, điền mẫu mã prompt (ví dụ `demo.*` hoặc `*`), **chọn** model ưu tiên và model dự phòng từ danh sách; sắp thứ tự bằng Lên/Xuống. Model đã chọn biến mất được đánh dấu **không còn trên máy**, giữ nguyên lựa chọn đến khi người dùng đổi.
+4. Bấm **Cập nhật danh sách model** để kiểm lại máy hiện tại; **Tự tìm máy AI** chỉ tìm trong địa chỉ đầu vào, cấu hình, catalog Core và hai cổng loopback thông dụng. Tối đa 16 địa chỉ, không quét subnet hoặc phân giải DNS; chọn máy tìm thấy rồi kiểm kết nối trước khi lưu.
+5. **Lưu cấu hình** dùng `phien_ban_cau_hinh` (CAS). Có người khác sửa thì phải tải lại trước khi lưu tiếp. Thời hạn xử lý việc và đường dẫn API nằm trong **Nâng cao**.
+
+| Thao tác quản trị | Thời hạn Core | Hành vi |
+|---|---:|---|
+| `kiem_ket_noi` | 5 giây | Chỉ GET metadata, trả trạng thái/model/thời điểm, cập nhật catalog bằng CAS. |
+| `lay_danh_sach_model` | 5 giây | Làm mới metadata trên máy đã chọn, không đổi cấu hình/quy tắc model. |
+| `tim_may_ai` | 30 giây | Tối đa 4 luồng × 16 đích đã biết, mỗi GET tối đa 1 giây; không ghi catalog trước khi chọn máy. |
+
+Tổng ngân sách GET của mỗi lượt kiểm là 4,5 giây, chừa thời gian trả Core trong hạn 5 giây; timeout mỗi GET không vượt thời gian còn lại. Không gửi prompt/tài liệu, không tải model, không trả phản hồi thô của server. UI đọc phong bì `.thao_tac()` theo SDK: chỉ `XONG` mới dùng `ket_qua`; `LOI` hiện câu lỗi cố định, `DANG_CHAY` hiện đang chờ. Ngăn đọc bằng `.ngan.tim(bang, loc, {gioi_han:100,tiep})`, có phân trang. Kết quả kiểm cũ không ghi đè sau khi sửa IP/cổng.
+
+CSS nằm riêng ở `ui/quan_tri.css`; toàn bộ bốn tài nguyên UI được khai trong phiếu, không script/style nhúng hoặc mạng ngoài. Có test quét tĩnh mô phỏng các nhóm luật Core và test Node qua đúng điểm vào. Đã kiểm bằng Core giả (CoreGia), DOM/KttCore giả và Chrome headless với CSP nghiêm; chưa nghiệm thu trên Core hoặc model thật. Bản khai cũ được chuyển nguyên byte ra `e_hoi_ai/LUU-TRU/AI-15/KHAI-SDK-2.1.json` (ngoài gói).
+
+Từ gốc worktree, tạo `.venv`, kiểm SHA-256 wheel SDK 2.8.0 bằng `070700e4690643d48e4a1a20d9e69b9d9b201c0b35a15942c562197398149598`, rồi cài `python -m pip install --no-index --no-deps <wheel-SDK-2.8.0>`. Không chép wheel vào repo. Cài đủ phụ thuộc SDK/pytest offline theo `tests/requirements.lock`; trên máy Windows có sẵn đúng các bản ghim, dùng Python hệ thống chạy `python -B e_hoi_ai/tests/chuan_bi_moi_truong_ai_15.py` để sao vào `.venv`.
+
+```powershell
+$env:PYTHONUTF8 = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+.venv/Scripts/python -B -m pytest e_hoi_ai/tests -q
+.venv/Scripts/python -B e_hoi_ai/tests/kiem_doc_lap.py
+node --test e_hoi_ai/tests/ui/cau_hinh.test.mjs e_hoi_ai/tests/ui/cloud.test.mjs
+node e_hoi_ai/tests/ui/chup_anh_ai_15.mjs
+.venv/Scripts/python -B -m kho_tri_thuc_sdk.thu e_hoi_ai/goi/e_hoi_ai
+```
+
+Ảnh DEMO tại `e_hoi_ai/docs/anh-ai-15/`: Máy AI rộng/hẹp/mất kết nối và Cloud AI rộng/hẹp. Script ảnh phục vụ tài nguyên thật qua HTTP loopback, không dùng script/style nhúng; có thể đặt `UI_CHROME` để chọn trình duyệt headless. CLI SDK chuẩn vẫn tạo CoreGia chưa cấu hình Local: lỗi `CHUA_CAU_HINH` cũ phải ghi nguyên kết quả. Bộ `chay_demo_voi_local_gia.py` là hồi quy bổ sung, không thay CLI chuẩn.
 
 ## Hỏi theo prompt của module — AI-13
 
@@ -35,7 +69,7 @@ Manifest có 5 DEMO: giữ 3 ca cũ, thêm phép cộng không tài liệu (Loca
 
 ## Cổng Cloud AI — UI-AI-2, 22/11/2026
 
-Màn `ui/cloud.js` nạp như ES module `(goc, KttCore)`, chỉ qua `KttCore.engine('e_hoi_ai')`. Khai màn dự kiến tại `KHAI-SDK-2.1.json`; SDK 2.2.0 chưa nhận cửa D/F nên chưa khai vào `engine.json`. Không đổi manifest, schema, xử lý việc hoặc cờ Cloud của bản 1.
+AI-15 nạp `ui/cloud.js` trong thẻ **Cloud AI** qua điểm vào mới và `sdk` của Core; cửa D đã khai thật trong `engine.json`. Hành vi khóa của UI-AI-2 được giữ nguyên, không đổi schema xử lý việc hoặc cờ Cloud của bản 1.
 
 Nhà cung cấp, model, tỷ lệ kiểm và nút kiểm kết nối Cloud luôn khóa. Không kiểm Cloud thật khi bấm hoặc khi mở màn. API key có thể chuẩn bị riêng trong két Core nếu cửa F đã được cấp; lưu/xóa key không bật Cloud. Nếu chưa có cửa F hoặc không đủ quyền, ô key và nút ghi/xóa bị khóa, có hướng dẫn tải lại. Không có nút hiện bản rõ; sau lưu chỉ hiện `Đã lưu · ••••` cùng bốn ký tự cuối. Lỗi không hiển thị phản hồi thô.
 
@@ -45,7 +79,7 @@ Nhật ký gửi ra ngoài chưa có cửa đọc chung: hiển thị cảnh bá
 
 Schema cấu hình Local hiện có đã có `title`/`description`/`examples` tiếng Việt ở mọi node; UI-AI-2 thêm kiểm tự động bảo toàn yêu cầu này, không thêm trường Cloud vào cấu hình xử lý việc.
 
-Kiểm UI không mạng: `node --test e_hoi_ai/tests/ui/cau_hinh.test.mjs e_hoi_ai/tests/ui/cloud.test.mjs` từ gốc repo (cũng được gọi trong pytest). Dựng ảnh bằng `node e_hoi_ai/tests/ui/chup_anh_cloud_demo.mjs`; `UI_CHROME` có thể chỉ định Chrome trên Linux. HTML và ảnh DEMO rộng/hẹp/lỗi/CAS tại `e_hoi_ai/docs/anh-ui-ai-2/`, ngoài gói chạy. Đã kiểm bằng Core giả (CoreGia); chưa nối Core hoặc Cloud thật. CLI SDK độc lập còn lỗi thiếu cấu hình DEMO như AI-11, không thay bằng kết quả bộ bổ sung.
+Kiểm UI không mạng: `node --test e_hoi_ai/tests/ui/cau_hinh.test.mjs e_hoi_ai/tests/ui/cloud.test.mjs` từ gốc repo (cũng được gọi trong pytest). Ảnh và công cụ AI-15 ở mục trên; `anh-ui-ai-2/` giữ bằng chứng lịch sử UI-AI-2. Đã kiểm bằng Core giả (CoreGia); chưa nối Core hoặc Cloud thật. SDK trình duyệt 2.7/2.8 hiện không có nhóm `.bi_mat` với CAS như đề xuất UI-AI-2: trên Core hiện hành, ô key/lưu/xóa khóa và báo thiếu hỗ trợ; không dùng API dự kiến để báo đã lưu giả.
 
 ## Nhận diện Local AI-9 — 15/11/2026
 
@@ -99,9 +133,9 @@ Catalog dùng `viec.ngan` của SDK, bảng `model_phat_hien` phạm vi engine, 
 
 Cổng tạm `ngan.py`, `cau_hinh.py`, `ngan_engine.py` và `KHAI-SDK-2.1.json` đã chuyển nguyên byte vào `e_hoi_ai/LUU-TRU/AI-11/`, ngoài gói chạy. `cau_hinh_may.py` cùng schema cũ giữ để công cụ/test lịch sử tham chiếu; runtime không import hay đọc tệp cấu hình máy.
 
-Màn `ui/cau_hinh.js` xuất hàm mặc định `async (goc, KttCore = globalThis.KttCore)`, dùng DOM an toàn. Màn Máy AI tách IP/cổng, có Kiểm tra kết nối, Tự tìm máy AI, Cập nhật model và bảng thêm/bỏ/sắp thứ tự quy tắc cùng model dự phòng. Model lấy từ máy qua thao tác quản trị; giá trị cũ chưa khả dụng vẫn được giữ khi mở/sửa, không tự thay cấu hình. Không thêm trường model mặc định hoặc tùy chọn rà hợp đồng của ảnh mẫu vì không thuộc cấu hình engine hiện hành. Thời hạn chờ và đường dẫn API ở Nâng cao; lưu giữ đường dẫn cũ và dùng CAS. Xung đột giữ dữ liệu đang sửa, khóa Lưu đến khi Tải lại cấu hình. Màn rộng hai cột, màn hẹp một cột, có lỗi cạnh ô. Cloud vẫn chỉ hiện “Chưa áp dụng ở bản 1”; màn Cloud và bí mật thuộc UI-AI-2.
+Màn `ui/cau_hinh.js` được điểm vào AI-15 gọi với `(goc, {sdk, signal})`, dùng DOM an toàn. IP/cổng, kiểm/tìm/cập nhật model, bảng quy tắc/dự phòng và lưu CAS theo mục “Màn Máy AI trên Core — AI-15”. Thời hạn chờ/đường dẫn API nằm trong Nâng cao; lỗi cạnh ô, hai cột trên màn rộng, một cột trên màn hẹp. Cloud là thẻ riêng dùng màn UI-AI-2, luôn Tạm khóa.
 
-Chỉ dùng `KttCore.engine("e_hoi_ai").cau_hinh.doc/luu`, `.ngan.tim`, `.thao_tac`; không gọi mạng từ trình duyệt. `KHAI-SDK-2.1.json` mới chỉ khai D/E dự kiến (bản cũ của AI-8 vẫn ở LUU-TRU). SDK 2.2.0 chưa nhận khai màn/thao tác: Core cần nạp màn với quyền Admin, chuyển tác vụ ưu tiên đến ba hàm `e_hoi_ai.quan_tri` theo bản khai. Các hàm chưa đăng ký vào `chay.py` hoặc `engine.json`; không thay năng lực xử lý việc. Trạng thái lúc mở màn ghi rõ model từ lần kiểm trước, chỉ nút kiểm mới xác nhận kết nối hiện tại.
+Chỉ dùng cổng engine của Core: `.cau_hinh.doc/luu`, `.ngan.tim`, `.thao_tac`, `.dinh_dang.ngay`; không gọi mạng ngoài từ trình duyệt. AI-15 đã khai D/E thật trong `engine.json`, đăng ký ba hàm `e_hoi_ai.quan_tri` tại `chay.py` trên SDK ≥ 2.7. Bản KHAI dự kiến giữ ở `LUU-TRU/AI-15/`; bản AI-8 cũ ở `LUU-TRU/AI-11/`. Lúc mở màn ghi rõ model từ lần kiểm trước; nút kiểm mới xác nhận trạng thái hiện tại.
 
 Thao tác quản trị Python chỉ GET metadata qua discovery và bảo vệ mạng có sẵn; không gửi prompt/tài liệu, không chạm Cloud hoặc bí mật, không lưu tệp. Kiểm kết nối/lấy model nhận `{url, timeout_giay}` (URL bỏ trống dùng snapshot cấu hình, timeout mặc định 2 giây, trên 0 đến 5); trả `{url, ket_noi, models:[{id_model,kha_dung}], kiem_luc, thong_diep}` và cập nhật ngăn catalog bằng CAS. Dịch vụ trả danh sách rỗng vẫn là kết nối được, chưa có model khả dụng. Thất bại kết nối trả `ket_noi:false`; lỗi ngăn vẫn là lỗi, không báo thành công giả. Mọi GET dùng bộ phát hiện riêng để không thay cache việc đang chạy.
 
@@ -155,12 +189,12 @@ $env:PYTHONDONTWRITEBYTECODE = '1'
 .venv/Scripts/python e_hoi_ai/tests/kiem_doc_lap.py
 ```
 
-Lệnh nghiệm thu chuẩn vẫn là `.venv/Scripts/python -m kho_tri_thuc_sdk.thu e_hoi_ai/goi/e_hoi_ai`. Wheel 2.2.0 hiện tự tạo `CoreGia()` rỗng trong CLI, không có tham số/fixture cấu hình DEMO hay dịch vụ Local giả; cả năm ví dụ hiện nhận `CHUA_CAU_HINH`. Đây là điểm **Cần Core**, nên AI-11 chưa đạt toàn bộ điều kiện nghiệm thu. Không thay cổng hoặc gắn nhánh giả lập vào runtime.
+Lệnh nghiệm thu chuẩn vẫn là `.venv/Scripts/python -m kho_tri_thuc_sdk.thu e_hoi_ai/goi/e_hoi_ai`. SDK 2.8.0 vẫn tự tạo `CoreGia()` rỗng trong CLI, không có tham số/fixture cấu hình DEMO hay dịch vụ Local giả; cả năm ví dụ nhận `CHUA_CAU_HINH`. Đây là điểm **Cần Core** từ AI-11. Không thay cổng hoặc gắn nhánh giả lập vào runtime.
 
 `chay_demo_voi_local_gia.py` chỉ là hồi quy bổ sung: bật Local giả trên loopback, gọi `CoreGia(app).dat_cau_hinh(...)`, chạy nguyên năm ví dụ và một ca AI-9. Không còn tùy chọn `--sdk-thu`. Test khác dùng CoreGia riêng mỗi ca, ngăn thật của SDK, `gay_xung_dot_ngan` và `xem_ngan`; không còn test so băm cổng tạm. Đã kiểm bằng Core giả (CoreGia), chưa kiểm Core thật/model thật/Linux.
 
 
-Bộ UI `node --test e_hoi_ai/tests/ui/cau_hinh.test.mjs` được pytest gọi tự động; cần Node có sẵn, không cài thư viện hoặc gọi mạng. Kiểm đọc/phân trang, lưu/CAS/tải lại, lỗi nhập cạnh ô, thứ tự quy tắc/dự phòng, các nút kiểm/tìm thành công/thất bại, phản hồi cũ khi sửa địa chỉ, không lộ chi tiết lỗi, Cloud không có công tắc hoặc ô bí mật. UI-AI-1 không gọi `.bi_mat`; kiểm “chỉ 4 ký tự cuối” thuộc màn API key UI-AI-2. Đây là DOM/KttCore giả. `node e_hoi_ai/tests/ui/dung_anh_demo.mjs` dựng HTML từ chính màn gói, CSP chặn mạng ngoài. `node e_hoi_ai/tests/ui/chup_anh_demo.mjs` dùng Chrome headless/CDP trên loopback, cố định viewport rộng/hẹp, kiểm không tràn ngang rồi chụp ba ảnh ở `e_hoi_ai/docs/anh-ui-ai-1/`; có thể đặt `UI_CHROME` nếu Chrome ở vị trí khác. Đã kiểm bằng Core giả (CoreGia), chưa nghiệm thu Core thật. Công cụ AI-7 giữ nguyên `--url`, không đọc tệp cấu hình.
+Bộ Node Máy AI và Cloud được pytest gọi tự động, không thư viện ngoài hoặc mạng. Kiểm điểm vào Core, đọc/phân trang, lưu/CAS/tải lại, lỗi cạnh ô, thứ tự quy tắc/dự phòng, nút kiểm/tìm, model mất, phong bì đang chạy/lỗi, signal và phản hồi muộn. Máy AI không gọi két; đường metadata/CAS và chỉ hiện bốn ký tự cuối vẫn được kiểm riêng ở Cloud. Dùng công cụ ảnh AI-15 ở đầu README; các ảnh/công cụ UI-AI-1/UI-AI-2 cũ giữ làm bằng chứng lịch sử. Đã kiểm bằng Core giả (CoreGia), chưa nghiệm thu Core thật. Công cụ AI-7 giữ nguyên `--url`, không đọc tệp cấu hình. Hai script `kiem_may_sach.cmd/.sh` nhận đường dẫn wheel SDK 2.8.0 ở đối số 1 và thư mục wheel phụ thuộc offline ở đối số 2 (mặc định cạnh wheel); không còn cài cứng SDK 2.2.0.
 
 Ba ví dụ trích dẫn cũ trong phiếu chỉ dùng hợp đồng GIẢ DEMO của Công ty DEMO Ánh Dương, mã DEMO-001: hỏi 1.000.000 VND và 30/10/2026 có trích dẫn; hỏi người bảo lãnh không có trong tài liệu → `không thấy căn cứ`; `ai.hoi_theo_yeu_cau@1` có khuôn tiền `{"so": 1000000, "tien_te": "VND"}` và ngày `2026-10-30`. Ngày DD/MM/YYYY chỉ nằm trong văn bản nguồn/trích dẫn, dữ liệu có kiểu dùng YYYY-MM-DD.
 

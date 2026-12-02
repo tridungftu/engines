@@ -1,4 +1,5 @@
 """Đã kiểm bằng Core giả (CoreGia) và HTTP Local giả; không cần mạng ngoài."""
+from local_gia import gan_tien_do
 import ipaddress
 import json
 import socket
@@ -205,13 +206,13 @@ def test_timeout_theo_cau_hinh(local, tmp_path, monkeypatch):
 
 def test_huy_truoc_goi_ai_khong_gui_yeu_cau(local, monkeypatch):
     core = core_demo()
-    tien_do_goc = core._tien_do
+    tien_do_goc = core.duong_truyen(chay.app.ma).tien_do
 
     def huy_ngay_khi_gui_tien_do(ma, viec_id, phan_tram, cau):
         core.huy(viec_id)
-        return tien_do_goc(ma, viec_id, phan_tram, cau)
+        return tien_do_goc(viec_id, phan_tram, cau)
 
-    monkeypatch.setattr(core, "_tien_do", huy_ngay_khi_gui_tien_do)
+    gan_tien_do(core, monkeypatch, huy_ngay_khi_gui_tien_do)
     kq = hoi(core=core)
     assert kq["trang_thai"] == "HUY" and kq["ket_qua"] is None
     assert not local.luot and core.so_lan_ghi["ket_qua"] == 0
@@ -219,14 +220,14 @@ def test_huy_truoc_goi_ai_khong_gui_yeu_cau(local, monkeypatch):
 
 def test_huy_giua_luot_local_khong_nop_ket_qua(local, monkeypatch):
     core = core_demo()
-    tien_do_goc = core._tien_do
+    tien_do_goc = core.duong_truyen(chay.app.ma).tien_do
     ma_viec = []
 
     def ghi_nhan_viec(ma, viec_id, phan_tram, cau):
         ma_viec.append(viec_id)
-        return tien_do_goc(ma, viec_id, phan_tram, cau)
+        return tien_do_goc(viec_id, phan_tram, cau)
 
-    monkeypatch.setattr(core, "_tien_do", ghi_nhan_viec)
+    gan_tien_do(core, monkeypatch, ghi_nhan_viec)
     local.khi_nhan = lambda phuong_thuc, duong: core.huy(ma_viec[0]) if phuong_thuc == "POST" else None
     kq = hoi(core=core)
     assert kq["trang_thai"] == "HUY" and kq["ket_qua"] is None

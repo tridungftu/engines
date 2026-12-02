@@ -1,2 +1,2 @@
-# Phụ thuộc chạy; cài offline từ wheel SDK trong repo.
-kho_tri_thuc_sdk==2.2.0
+# Bản SDK dùng nghiệm thu AI-15; cài offline từ wheel phát hành, không kèm trong gói.
+kho_tri_thuc_sdk==2.8.0

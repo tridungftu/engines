@@ -1,5 +1,6 @@
 """AI-13: đã kiểm bằng Core giả (CoreGia), Local HTTP giả; 0 lượt Cloud."""
 from copy import deepcopy
+from local_gia import gan_tien_do
 import inspect
 import json
 
@@ -168,14 +169,14 @@ def test_khong_hau_kiem_so_ngoai_nguon_khi_khop_schema(local, khuon, phan_hoi):
 @pytest.mark.parametrize("thoi_diem", ["truoc", "metadata", "post", "hoi_lai"])
 def test_huy_khong_nop_hoac_gui_them(local, monkeypatch, thoi_diem):
     core = core_demo()
-    goc = core._tien_do
+    goc = core.duong_truyen(chay.app.ma).tien_do
     ids = []
     def tien_do(ma, viec_id, phan_tram, cau):
         ids.append(viec_id)
         if thoi_diem == "truoc" or thoi_diem == "hoi_lai" and phan_tram == 50:
             core.huy(viec_id)
-        return goc(ma, viec_id, phan_tram, cau)
-    monkeypatch.setattr(core, "_tien_do", tien_do)
+        return goc(viec_id, phan_tram, cau)
+    gan_tien_do(core, monkeypatch, tien_do)
     def khi_nhan(phuong_thuc, duong):
         if thoi_diem == "metadata" and phuong_thuc == "GET" or thoi_diem == "post" and phuong_thuc == "POST":
             core.huy(ids[0])

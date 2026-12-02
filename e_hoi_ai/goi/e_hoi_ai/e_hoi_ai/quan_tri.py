@@ -1,4 +1,4 @@
-"""Thao tác Máy AI dự kiến; chưa đăng ký vào SDK 2.2.0.
+"""Thao tác Máy AI qua cửa quản trị SDK ≥ 2.7.
 
 Chỉ GET metadata qua bộ bảo vệ mạng hiện có, không gửi prompt/tài liệu.
 Tự tìm trong các địa chỉ đã biết, không quét toàn bộ mạng hay phân giải DNS.
@@ -6,6 +6,7 @@ Tự tìm trong các địa chỉ đã biết, không quét toàn bộ mạng ha
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import math
+import time
 
 from kho_tri_thuc_sdk.engine import LoiNghiepVu
 
@@ -31,7 +32,17 @@ def _cau_hinh(tac, url=None, timeout=None):
 
 
 def _kiem(tac, cau_hinh, *, luu=True):
-    kiem_huy = getattr(tac, "kiem_huy", lambda: None)
+    # Toàn lượt kiểm có ngân sách 4,5 giây, chừa thời gian trả kết quả cho Core.
+    # Không để bốn API metadata lần lượt chiếm tới 4 × 5 giây.
+    cau_hinh = dict(cau_hinh)
+    timeout = cau_hinh["timeout_giay"]
+    het_han = time.monotonic() + 4.5
+    def kiem_huy():
+        getattr(tac, "kiem_huy", lambda: None)()
+        con = het_han - time.monotonic()
+        if con <= 0:
+            raise LoiNghiepVu("QUA_THOI_HAN", "Máy AI chưa phản hồi trong thời hạn kiểm. Kiểm tra mạng và thử lại.")
+        cau_hinh["timeout_giay"] = min(timeout, con)
     kiem_huy()
     # Bộ phát hiện riêng không sửa cache của các việc đang xử lý.
     catalog = BoPhatHienModel().phat_hien(cau_hinh, kiem_huy=kiem_huy, lam_moi=True)

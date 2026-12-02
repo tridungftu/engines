@@ -67,7 +67,7 @@ def test_cong_demo_ma_thoat_va_cau_hinh_trong_tests(monkeypatch, thanh_cong):
     ngan_cu = app.ngan
 
     def chay_demo(core, ung_dung):
-        ch = core._doc_cau_hinh(app.ma)["cau_hinh"]
+        ch = core.duong_truyen(app.ma).doc_cau_hinh()["cau_hinh"]
         assert ch["local_ai"]["url"].startswith("http://127.0.0.1:")
         cau_hinh_da_dung.append(ch)
         ket_qua = chay_goc(core, ung_dung)

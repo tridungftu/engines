@@ -72,4 +72,4 @@ def test_kiem_ke_sql_khop_moi_tep_va_sql_dung_khai_bao():
     assert cot == {**he_thong, **{t["ma"]: kieu[t["kieu"]] for t in bang["truong"]}}
     assert "UNIQUE (id_model)" in sql and "id_model text NOT NULL" in sql
     assert {b["bang"] for b in phieu["ngan_du_lieu"]} == {"model_phat_hien"}
-    assert phieu["tuong_thich"]["sdk"] == ">=2.2.0 <3.0.0"
+    assert phieu["tuong_thich"]["sdk"] == ">=2.7.0 <3.0.0"

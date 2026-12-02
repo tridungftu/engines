@@ -145,6 +145,16 @@ def core_demo():
     return _CORE_DEMO
 
 
+def gan_tien_do(core, monkeypatch, ham):
+    """Gắn quan sát/lỗi vào cổng public, không vá phương thức riêng của CoreGia."""
+    goc = core.duong_truyen
+    def duong_truyen(ma_engine, instance=None):
+        dt = goc(ma_engine, instance)
+        dt.tien_do = lambda viec_id, pt, cau: ham(ma_engine, viec_id, pt, cau)
+        return dt
+    monkeypatch.setattr(core, "duong_truyen", duong_truyen)
+
+
 def nap_cau_hinh(url, *, thoi_han=2, quy_tac=None, core=None):
     """Nạp DEMO qua cấu hình chính thức của SDK, không tạo tệp hay bảng cấu hình."""
     from e_hoi_ai.chay import app

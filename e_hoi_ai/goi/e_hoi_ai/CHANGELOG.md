@@ -1,3 +1,10 @@
+## 0.14.0 — 02/12/2026 — AI-15 (PR: chờ lead mở)
+
+- Khai và đăng ký ba thao tác quản trị SDK ≥ 2.7: kiểm kết nối/cập nhật model (5 giây), tự tìm máy (30 giây). Gọi các hàm metadata hiện có; ngân sách GET toàn lượt 4,5 giây, catalog cập nhật bằng CAS, không gửi prompt/tài liệu hoặc quét subnet.
+- Khai màn Admin `ui/index.js`, ghép hai thẻ Máy AI/Cloud AI; CSS ngoài, đủ tài nguyên trong phiếu. Dùng sdk/signal và chữ ký ngăn/phong bì thao tác SDK 2.7, dọn khi rời màn. Hiện trạng thái/thời điểm/model; lựa chọn model đã mất được giữ và đánh dấu rõ. Cloud tiếp tục tạm khóa như UI-AI-2.
+- Chuyển KHAI-SDK-2.1.json nguyên byte vào LUU-TRU/AI-15 của engine; nâng khoảng SDK, ghim bản kiểm 2.8.0. Không sao wheel phát hành vào repo, không thêm thư viện trực tiếp cho engine. Test cũ dùng API public SDK, cài đủ phụ thuộc kiểm schema; bổ sung CoreGia.chay_thao_tac, quét tĩnh, Node và ảnh DEMO rộng/hẹp với CSP nghiêm.
+- Đã kiểm bằng Core giả (CoreGia), KttCore/Local HTTP giả; chưa kiểm Core/model thật. CLI chuẩn còn lỗi CHUA_CAU_HINH cũ từ AI-11; kết quả và thời gian thật tại e_hoi_ai/docs/VIEC.md.
+
 ## 0.13.1 — 28/11/2026
 
 - Bổ sung đường cấu hình máy mặc định trên Linux; giữ thứ tự ưu tiên và hành vi Windows.

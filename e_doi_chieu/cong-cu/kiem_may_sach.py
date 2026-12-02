@@ -18,7 +18,7 @@ import venv
 
 GOC = Path(__file__).resolve().parents[2]
 GOI = GOC / "e_doi_chieu/goi/e_doi_chieu"
-SDK = GOC / "docs/goi-gui-engine/sdk-2.5.0"
+SDK = GOC / "docs/goi-gui-engine/sdk-2.8.0"
 
 
 def doc_lock(path, *, bat_buoc_hash=True):
@@ -92,12 +92,12 @@ def kiem_truoc(wheelhouse, chi_runtime=False):
     from pip._vendor.packaging.tags import sys_tags
     tags = set(sys_tags())
     errors, selected = [], []
-    sdk = SDK / "kho_tri_thuc_sdk-2.5.0-py3-none-any.whl"
+    sdk = SDK / "kho_tri_thuc_sdk-2.8.0-py3-none-any.whl"
     expected = next(l.split()[0] for l in (SDK / "SHA256SUMS.txt").read_text().splitlines()
                     if l.endswith(sdk.name))
     rows = kiem_goi_thu_vien(GOI)
     if sha256(sdk.read_bytes()).hexdigest() != expected:
-        errors.append("SAI hash SDK 2.5.0 so voi SHA256SUMS")
+        errors.append("SAI hash SDK 2.8.0 so voi SHA256SUMS")
     else:
         selected.append(sdk)
     for row in rows:

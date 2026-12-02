@@ -514,8 +514,13 @@ def test_qua_handler_hoi_ai_2_that_provider_gia_giu_nguyen_chuyen_tiep(mau, monk
         return ai2.goi_theo_yeu_cau(viec, cong, phien_ban=app_ai.phieu["phien_ban"])
     def khong_duoc_giao(viec):
         raise AssertionError("Core giả chỉ được giao năng lực hỏi theo yêu cầu trong ca này.")
-    for ma in ("ai.hoi_tai_lieu@1", "ai.hoi_mask_cuc_bo@1"):
-        app_ai.nang_luc(ma)(khong_duoc_giao)
+    # SDK 2.8 kiểm đủ đăng ký của phiếu Hỏi AI hiện hành, kể cả AI-15.
+    # Ca tích hợp chỉ thực thi handler thật hỏi theo yêu cầu; cửa khác cấm gọi.
+    for nl in app_ai.phieu["nang_luc"]:
+        if nl["ma"] != "ai.hoi_theo_yeu_cau@1":
+            app_ai.nang_luc(nl["ma"])(khong_duoc_giao)
+    for tac in app_ai.phieu.get("thao_tac_quan_tri", []):
+        app_ai.thao_tac_quan_tri(tac["ma"])(khong_duoc_giao)
     mau.core.nap_engine(app_ai)
     mau.core.dat_cau_hinh(app_ai.ma, {"local_ai": {"url": "http://127.0.0.1:18080", "timeout_giay": 30}})
     vid = mau.core.giao_viec("ai.hoi_theo_yeu_cau@1", request, {}, phap_nhan_id=PN)

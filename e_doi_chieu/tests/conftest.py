@@ -1,4 +1,4 @@
-"""Không tạo bytecode trong gói; môi trường kiểm dùng SDK 2.5.0."""
+"""Không tạo bytecode trong gói; môi trường kiểm dùng SDK 2.8.0."""
 import os
 import sys
 

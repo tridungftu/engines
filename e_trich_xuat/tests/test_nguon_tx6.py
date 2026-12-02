@@ -14,6 +14,6 @@ def test_cac_bam_trong_nguon_khop_tai_nguyen_thuc():
         o_repo = goc / ten
         p = o_repo if ten.startswith(("_chung/", "e_trich_xuat/", "e_hoi_ai/", "docs/goi-gui-engine/")) and o_repo.is_file() else goi / ten
         raw = p.read_bytes()
-        if p.suffix.lower() not in (".docx", ".xlsx", ".whl"):
+        if p.suffix.lower() not in (".docx", ".xlsx", ".whl", ".png"):
             raw = raw.replace(b"\r\n", b"\n")
         assert hashlib.sha256(raw).hexdigest() == b, ten

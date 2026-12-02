@@ -31,6 +31,11 @@ def ghim_cau_hinh(viec):
 def tao_app():
     app = Engine.tu_khai_bao(GOC_GOI / "engine.json")
 
+    @app.thao_tac_quan_tri("soan_bo_tham_so")
+    def soan_bo_tham_so(tac):
+        from .soan_bo import ham_thao_tac
+        return ham_thao_tac(tac)
+
     @app.nang_luc("trich.doc_docx@1")
     def doc_word(viec):
         from .docx import doc_docx

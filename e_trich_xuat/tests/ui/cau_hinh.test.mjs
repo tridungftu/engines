@@ -3,7 +3,9 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const ma = await readFile(new URL("../../goi/e_trich_xuat/ui/cau_hinh.js", import.meta.url), "utf8");
-const { nap } = await import("data:text/javascript;base64," + Buffer.from(ma).toString("base64"));
+const moduleCauHinh = "data:text/javascript;base64," + Buffer.from(ma).toString("base64");
+const index = await readFile(new URL("../../goi/e_trich_xuat/ui/index.js", import.meta.url), "utf8");
+const { hienThi } = await import("data:text/javascript;base64," + Buffer.from(index.replace("'./cau_hinh.js'", JSON.stringify(moduleCauHinh))).toString("base64"));
 
 class PhanTu {
   constructor(ten, doc) { this.ten = ten; this.ownerDocument = doc; this.children = []; this.listeners = new Map(); this.textContent = ""; }
@@ -22,14 +24,15 @@ async function man({ giaTri = { ngan_sach_token_vao_toi_da: 16000 }, phienBan = 
   const KttCore = { engine(ma) {
     assert.equal(ma, "e_trich_xuat");
     return { cau_hinh: {
-      doc: doc ?? (async () => ({ gia_tri: giaTri, phien_ban_cau_hinh: phienBan })),
+      doc: doc ?? (async () => ({ cau_hinh: giaTri, phien_ban_cau_hinh: phienBan })),
       luu: async (v, pv) => { daLuu.push([v, pv]); return luu ? luu(v, pv) : { gia_tri: v, phien_ban_cau_hinh: 8 }; }
     } };
   } };
-  const dong = await nap({ goc, KttCore });
-  const form = goc.children[0];
+  const controller = new AbortController();
+  const dong = await hienThi(goc, {sdk:KttCore.engine('e_trich_xuat'), engine:{ma:'e_trich_xuat'}, signal:controller.signal, goc_tai_nguyen:'/demo/'});
+  const form = goc.children[0].children[0];
   const [nhan, o, nut, bao] = form.children;
-  return { goc, form, nhan, o, nut, bao, daLuu, dong };
+  return { goc, form, nhan, o, nut, bao, daLuu, dong, controller, taiLai:form.children[7] };
 }
 
 test("đọc và lưu giá trị cùng phiên bản CAS, không hiện mã kỹ thuật", async () => {
@@ -62,6 +65,11 @@ test("xung đột CAS hiện câu tiếng Việt, giữ phiên bản cũ và kh�
   assert.equal(m.daLuu.length, 1);
   assert.equal(m.o.value, "20000");
   await m.form.submit();
+  assert.equal(m.daLuu.length, 1);
+  assert.equal(m.nut.disabled, true);
+  await m.taiLai.listeners.get('click')();
+  assert.equal(m.nut.disabled, false);
+  await m.form.submit();
   assert.equal(m.daLuu[1][1], 7);
 });
 
@@ -84,7 +92,7 @@ test("giới hạn số nguyên và chặn gửi lặp khi đang lưu", async ()
 
 test("lỗi đọc/lưu không lộ nội dung; tháo màn bỏ listener", async () => {
   const m = await man({ doc() { throw new Error("DEMO chi tiết kỹ thuật"); } });
-  assert.equal(m.bao.textContent, "Không đọc được cấu hình. Hãy mở lại màn hình.");
+  assert.equal(m.bao.textContent, "Không đọc được cấu hình. Hãy tải lại cấu hình.");
   assert.equal(m.nut.disabled, true);
   m.dong();
   assert.equal(m.form.listeners.size, 0);
@@ -93,10 +101,10 @@ test("lỗi đọc/lưu không lộ nội dung; tháo màn bỏ listener", async
   assert.equal(n.bao.textContent, "Không lưu được cấu hình. Hãy thử lại.");
 });
 
-test("màn chỉ có một ô, một nút và dùng cổng KttCore", async () => {
+test("màn có một ô, nút Lưu/Tải lại và dùng cổng KttCore", async () => {
   const m = await man();
   assert.equal(m.form.children.filter((e) => e.ten === "input").length, 1);
-  assert.equal(m.form.children.filter((e) => e.ten === "button").length, 1);
+  assert.equal(m.form.children.filter((e) => e.ten === "button").length, 2);
   assert.doesNotMatch(ma, /\bfetch\s*\(|XMLHttpRequest|WebSocket|\beval\s*\(|innerHTML|https?:\/\//);
 });
 

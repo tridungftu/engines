@@ -28,32 +28,21 @@ const HUONG_DAN = [
 ];
 const so = n => new Intl.NumberFormat("vi-VN").format(n);
 
-export default async function cauHinh(goc, KttCore = globalThis.KttCore) {
-  const api = KttCore.engine("e_doi_chieu"), doc = goc.ownerDocument;
+export default async function cauHinh(goc, tuyChon = {}) {
+  // Giữ chữ ký cũ cho nơi nhúng đang chờ Core; điểm vào MAN truyền sdk.
+  const {signal} = tuyChon;
+  if (signal?.aborted) return;
+  const api = tuyChon.sdk ?? (tuyChon.engine ? tuyChon : globalThis.KttCore).engine("e_doi_chieu", {signal});
+  const doc = goc.ownerDocument;
+  const nghe = (el, ten, ham) => el.addEventListener(ten, ev => {
+    if (!signal?.aborted) return ham(ev);
+  }, {signal});
   const tao = (the, chu, cha = goc) => {
     const e = doc.createElement(the);
     if (chu !== undefined) e.textContent = chu;
     cha.appendChild(e); return e;
   };
   goc.replaceChildren(); goc.classList.add("dc-cau-hinh");
-  tao("style").textContent = `.dc-cau-hinh{font-family:inherit;color:#203b55;max-width:70rem}
-    .dc-cau-hinh *{box-sizing:border-box}.dc-cau-hinh p{line-height:1.6;margin:.6rem 0 1.2rem;max-width:78ch}
-    .dc-cau-hinh .dc-the{background:#fff;border:1px solid #d7e1ed;border-radius:12px;margin:1rem 0;overflow:hidden}
-    .dc-cau-hinh .dc-dau{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.5rem 2rem;border-bottom:1px solid #d7e1ed}
-    .dc-cau-hinh h2{font-size:1.35rem;margin:0}.dc-cau-hinh h3{font-size:1.1rem;margin:0 0 1rem}
-    .dc-cau-hinh .dc-noi-dung{padding:1.5rem 2rem}.dc-cau-hinh .dc-tran{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
-    .dc-cau-hinh label{display:block;margin-bottom:.6rem}.dc-cau-hinh input{font:inherit;color:inherit;background:#fff;border:1px solid #cbd9e8;border-radius:7px;padding:.85rem 1rem;width:100%;min-width:0}
-    .dc-cau-hinh small{display:block;color:#61758b;line-height:1.5;margin-top:.6rem}
-    .dc-cau-hinh .dc-loi{color:#a02626;min-height:1.4em}.dc-cau-hinh input[aria-invalid=true]{border-color:#a02626}
-    .dc-cau-hinh button{font:inherit;border:1px solid #cbd9e8;border-radius:7px;background:#fff;color:#203b55;padding:.8rem 1.1rem;margin:0 .7rem .5rem 0;cursor:pointer}
-    .dc-cau-hinh button[type=submit]{background:#203b55;color:#fff;border-color:#203b55}
-    .dc-cau-hinh button:disabled{opacity:.55;cursor:default}.dc-cau-hinh :focus-visible{outline:3px solid #006baa;outline-offset:3px}
-    .dc-cau-hinh .dc-nhan{font-size:.9rem;padding:.45rem .65rem;background:#edf7f0;color:#176b57;border:1px solid #d5eadd;border-radius:6px}
-    .dc-cau-hinh .dc-canh-bao{padding:1rem 1.2rem;background:#fff7e6;border:1px solid #f1d59c;border-radius:7px;color:#875700}
-    .dc-cau-hinh summary{padding:1.4rem 2rem;cursor:pointer;font-weight:600}.dc-cau-hinh details[open]>summary{border-bottom:1px solid #d7e1ed}
-    .dc-cau-hinh dl{display:grid;grid-template-columns:minmax(10rem,1fr) 2fr;gap:.8rem 1.2rem;margin:0 0 1.8rem}
-    .dc-cau-hinh dt{color:#61758b}.dc-cau-hinh dd{margin:0;overflow-wrap:anywhere}.dc-cau-hinh [role=alert]{color:#a02626}
-    @media(max-width:42rem){.dc-cau-hinh .dc-tran,.dc-cau-hinh dl{grid-template-columns:1fr}.dc-cau-hinh .dc-dau{align-items:flex-start;flex-direction:column}.dc-cau-hinh .dc-dau,.dc-cau-hinh .dc-noi-dung,.dc-cau-hinh summary{padding:1.2rem}}`;
   const form = tao("form"); form.noValidate = true;
   const the = tao("section", undefined, form); the.classList.add("dc-the");
   const dau = tao("header", undefined, the); dau.classList.add("dc-dau");
@@ -85,7 +74,7 @@ export default async function cauHinh(goc, KttCore = globalThis.KttCore) {
     help.setAttribute("id", `dc-huong-dan-${ma}`);
     const err = tao("small", "", vung); err.classList.add("dc-loi"); err.setAttribute("id", `dc-loi-${ma}`); err.setAttribute("aria-live", "polite");
     input.setAttribute("aria-describedby", `dc-huong-dan-${ma} dc-loi-${ma}`);
-    input.addEventListener("input", () => {kiemO(ma); if (!canTaiLai) tinhTrang.textContent = "Có thay đổi chưa lưu";});
+    nghe(input, "input", () => {kiemO(ma); if (!canTaiLai) tinhTrang.textContent = "Có thay đổi chưa lưu";});
     o.set(ma, input); loiO.set(ma, err);
   }
   const canhBao = tao("p", "Ngưỡng OCR kém và độ chính xác phát hiện sửa tay cần đo trước khi kết luận sạch. Lưu cấu hình không xác nhận kết quả đối chiếu.", form);
@@ -103,11 +92,12 @@ export default async function cauHinh(goc, KttCore = globalThis.KttCore) {
     o.get(ma).setAttribute("aria-invalid", String(!dat)); return dat;
   }
   async function docLai() {
-    if (dangLuu || dangDoc) return;
+    if (signal?.aborted || dangLuu || dangDoc) return;
     dangDoc = true; luu.disabled = true; tai.disabled = true; canTaiLai = true; khoaO(true);
     tinhTrang.textContent = "Đang đọc cấu hình…";
     try {
       const kq = await api.cau_hinh.doc();
+      if (signal?.aborted) return;
       if (kq?.phien_ban_cau_hinh === undefined || kq.phien_ban_cau_hinh === null) throw Error();
       banChup = structuredClone(kq.cau_hinh || {}); phienBan = kq.phien_ban_cau_hinh;
       for (const [ma, , , macDinh] of TRUONG_SO) {o.get(ma).value = String(banChup[ma] ?? macDinh ?? ""); loiO.get(ma).textContent = ""; o.get(ma).setAttribute("aria-invalid", "false");}
@@ -119,13 +109,14 @@ export default async function cauHinh(goc, KttCore = globalThis.KttCore) {
       thongBao.setAttribute("role", canTaiLai ? "alert" : "status");
       thongBao.textContent = canTaiLai ? "Chưa đủ bộ kiểm đã duyệt. Cần quản trị viên cấp bộ chuẩn hóa, từ điển và bộ phát hiện, rồi tải lại trước khi lưu." : "";
     } catch {
+      if (signal?.aborted) return;
       tinhTrang.textContent = "Chưa đọc được";
       thongBao.setAttribute("role", "alert");
       thongBao.textContent = "Chưa đọc được cấu hình. Tải lại trước khi lưu.";
-    } finally {dangDoc = false; tai.disabled = false;}
+    } finally {dangDoc = false; if (!signal?.aborted) tai.disabled = false;}
   }
-  tai.addEventListener("click", docLai);
-  form.addEventListener("submit", async ev => {
+  nghe(tai, "click", docLai);
+  nghe(form, "submit", async ev => {
     ev.preventDefault();
     if (dangLuu || dangDoc || canTaiLai || luu.disabled) return;
     const sai = TRUONG_SO.filter(([ma]) => !kiemO(ma));
@@ -146,17 +137,19 @@ export default async function cauHinh(goc, KttCore = globalThis.KttCore) {
     dangLuu = true; luu.disabled = true; tai.disabled = true; khoaO(true); tinhTrang.textContent = "Đang lưu…";
     try {
       const kq = await api.cau_hinh.luu(giaTri, phienBan);
+      if (signal?.aborted) return;
       if (kq?.phien_ban_cau_hinh === undefined || kq.phien_ban_cau_hinh === null) {canTaiLai = true; throw Error();}
       phienBan = kq.phien_ban_cau_hinh; banChup = structuredClone(giaTri);
       tinhTrang.textContent = "✓ Đã lưu cấu hình";
       thongBao.setAttribute("role", "status"); thongBao.textContent = "Đã lưu cấu hình cho việc mới.";
     } catch (loi) {
+      if (signal?.aborted) return;
       const xungDot = loi?.status === 409 || [loi?.ma, loi?.code].some(v => ["NGAN_XUNG_DOT", "CAU_HINH_XUNG_DOT"].includes(v));
       canTaiLai = true; tinhTrang.textContent = "Cần tải lại";
       thongBao.setAttribute("role", "alert");
       thongBao.textContent = xungDot ? "Cấu hình đã được người khác sửa, tải lại trước khi lưu."
         : "Chưa xác nhận được việc lưu cấu hình. Tải lại trước khi lưu tiếp.";
-    } finally {dangLuu = false; luu.disabled = canTaiLai; tai.disabled = false; khoaO(canTaiLai);}
+    } finally {dangLuu = false; if (!signal?.aborted) {luu.disabled = canTaiLai; tai.disabled = false; khoaO(canTaiLai);}}
   });
   await docLai();
 }

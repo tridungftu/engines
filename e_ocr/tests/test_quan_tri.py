@@ -1,13 +1,11 @@
 """UI-OCR: đã kiểm bằng Core giả (CoreGia) và máy giả, chỉ DEMO."""
 
-from copy import deepcopy
 import json
 from pathlib import Path
 import subprocess
 from types import SimpleNamespace
 
 import pytest
-from kho_tri_thuc_sdk.engine import Engine
 from kho_tri_thuc_sdk.thu import CoreGia
 
 from e_ocr import quan_tri, tesseract
@@ -15,26 +13,9 @@ from ngan_demo import GOI, KHAI
 
 
 def chay_quan_tri(ma, dau_vao):
-    # Adapter chỉ trong test: SDK 2.5.0 chưa có thao_tac_quan_tri.
-    # Không thêm năng lực vào engine.json hoặc runtime xử lý việc OCR.
-    phieu = deepcopy(KHAI)
-    phieu["nang_luc"] = [{
-        "ma": "thu.kiem_nguon@1", "ten": "Kiểm nguồn DEMO", "nhan": ["truong"],
-        "tra": "truong", "gioi_han": {"thoi_han_giay": 15},
-        "truong_ra": [{"ma": "dat", "ten": "Kiểm đạt", "kieu": "co_khong"},
-                      {"ma": "ma", "ten": "Mã kết quả", "kieu": "van_ban"}],
-    }]
-    phieu["chay_thu_demo"] = []
-    app = Engine(phieu, thu_muc_goi=GOI)
-
-    @app.nang_luc("thu.kiem_nguon@1")
-    def kiem(viec):
-        tac = SimpleNamespace(dau_vao=viec.dau_vao["truong"], kiem_huy=viec.kiem_huy,
-                              ngan=viec.ngan, cau_hinh=viec.cau_hinh)
-        return {"loai": "truong", "truong": quan_tri.THAO_TAC[ma](tac)}
-
-    core = CoreGia(phieu, thu_muc_goi=GOI)
-    kq = core.chay_thu(app, "thu.kiem_nguon@1", {"loai": "truong", "truong": dau_vao})
+    from e_ocr.chay import app
+    core = CoreGia(app)
+    kq = core.chay_thao_tac(app.ma, ma, dau_vao)
     assert all(not core.xem_ngan("e_ocr", bang["bang"]) for bang in KHAI["ngan_du_lieu"])
     return kq
 
@@ -58,7 +39,7 @@ def test_hot_folder_chi_metadata_khong_mo_doc_ghi_ho_so(tmp_path, monkeypatch):
     monkeypatch.setattr(quan_tri.os, "access", lambda p, quyen: goi.append((p, quyen)) or True)
     kq = chay_quan_tri("kiem_hot_folder", {"abbyy": {**cfg, "bat": False}})
     assert kq["trang_thai"] == "XONG"
-    assert kq["ket_qua"]["truong"] == {"dat": True, "ma": "HOT_FOLDER_TRUY_CAP_DUOC"}
+    assert kq["ket_qua"] == {"dat": True, "ma": "HOT_FOLDER_TRUY_CAP_DUOC"}
     assert len(goi) == 2
     assert list(tmp_path.rglob("*")) == [Path(cfg["thu_muc_vao"]), Path(cfg["thu_muc_ra"])]
 
@@ -78,7 +59,7 @@ def test_hot_folder_that_bai_khong_ghi_han_muc(tmp_path, monkeypatch, loi):
     else:
         monkeypatch.setattr(quan_tri.os, "access", lambda *a: False)
     kq = chay_quan_tri("kiem_hot_folder", {"abbyy": cfg})
-    assert kq["ket_qua"]["truong"] == {"dat": False, "ma": "HOT_FOLDER_KHONG_TRUY_CAP"}
+    assert kq["ket_qua"] == {"dat": False, "ma": "HOT_FOLDER_KHONG_TRUY_CAP"}
     assert cfg["thu_muc_ra"] not in json.dumps(kq)
 
 
@@ -105,7 +86,7 @@ def test_tesseract_kiem_ngon_ngu_khong_ocr(monkeypatch, ngon_ngu):
 
     monkeypatch.setattr(tesseract, "_chay", chay)
     kq = chay_quan_tri("kiem_tesseract", {"tesseract": {"duong_dan": "", "ngon_ngu": ngon_ngu}})
-    assert kq["ket_qua"]["truong"] == {"dat": True, "ma": "TESSERACT_DU_NGON_NGU"}
+    assert kq["ket_qua"] == {"dat": True, "ma": "TESSERACT_DU_NGON_NGU"}
     assert lenh == [["DEMO/tesseract.exe", "--list-langs"]]
 
 
@@ -139,7 +120,7 @@ def test_tesseract_that_bai_khong_lo_stdout_stderr(monkeypatch, loi):
         dem = iter([0, 11])
         monkeypatch.setattr(tesseract, "time", SimpleNamespace(monotonic=lambda: next(dem, 11)))
     kq = chay_quan_tri("kiem_tesseract", {"tesseract": {"ngon_ngu": "vie+eng"}})
-    assert kq["ket_qua"]["truong"] == {"dat": False, "ma": "TESSERACT_QUA_THOI_HAN" if loi == "qua_han" else "TESSERACT_CHUA_DUNG_DUOC"}
+    assert kq["ket_qua"] == {"dat": False, "ma": "TESSERACT_QUA_THOI_HAN" if loi == "qua_han" else "TESSERACT_CHUA_DUNG_DUOC"}
     assert "DEMO-bi-mat" not in json.dumps(kq) and "DEMO-duong-dan-rieng" not in json.dumps(kq)
 
 
@@ -153,8 +134,8 @@ def test_tesseract_tu_choi_dau_vao_truoc_khi_goi_may(monkeypatch, cfg):
     assert kq["loi"]["ma"] == "CAU_HINH_KHONG_HOP_LE"
 
 
-def test_khai_du_kien_khong_mo_rong_engine_json():
-    khai = json.loads((GOI / "KHAI-SDK-2.1.json").read_text(encoding="utf-8"))
+def test_khai_quan_tri_va_luu_tru_ban_du_kien():
+    khai = json.loads((GOI.parents[1] / "LUU-TRU/MAN/KHAI-SDK-2.1.json").read_text(encoding="utf-8"))
     assert {t["ma"] for t in khai["thao_tac_quan_tri"]} == set(quan_tri.THAO_TAC)
-    assert not {"thao_tac_quan_tri", "giao_dien_quan_tri"} & KHAI.keys()
+    assert {t["ma"] for t in KHAI["thao_tac_quan_tri"]} == set(quan_tri.THAO_TAC)
     assert KHAI["bi_mat"] == []

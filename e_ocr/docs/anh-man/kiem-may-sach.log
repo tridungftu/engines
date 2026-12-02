@@ -1,0 +1,25 @@
+Processing .\docs\goi-gui-engine\sdk-2.8.0\kho_tri_thuc_sdk-2.8.0-py3-none-any.whl
+Installing collected packages: kho-tri-thuc-sdk
+Successfully installed kho-tri-thuc-sdk-2.8.0
+Looking in links: d:\Claude\engines-wt\e_ocr-man\e_ocr\goi\e_ocr\wheels
+Processing .\e_ocr\goi\e_ocr\wheels\pdfplumber-0.11.10-py3-none-any.whl (from -r D:\Claude\engines-wt\e_ocr-man\e_ocr\goi\e_ocr\requirements.lock (line 5))
+Processing .\e_ocr\goi\e_ocr\wheels\pillow-12.3.0-cp313-cp313-win_amd64.whl (from -r D:\Claude\engines-wt\e_ocr-man\e_ocr\goi\e_ocr\requirements.lock (line 6))
+Processing .\e_ocr\goi\e_ocr\wheels\pdfminer_six-20260107-py3-none-any.whl (from -r D:\Claude\engines-wt\e_ocr-man\e_ocr\goi\e_ocr\requirements.lock (line 7))
+Processing .\e_ocr\goi\e_ocr\wheels\pypdfium2-5.13.0-py3-none-win_amd64.whl (from -r D:\Claude\engines-wt\e_ocr-man\e_ocr\goi\e_ocr\requirements.lock (line 8))
+Processing .\e_ocr\goi\e_ocr\wheels\charset_normalizer-3.4.7-cp313-cp313-win_amd64.whl (from -r D:\Claude\engines-wt\e_ocr-man\e_ocr\goi\e_ocr\requirements.lock (line 9))
+Processing .\e_ocr\goi\e_ocr\wheels\cryptography-49.0.0-cp311-abi3-win_amd64.whl (from -r D:\Claude\engines-wt\e_ocr-man\e_ocr\goi\e_ocr\requirements.lock (line 10))
+Processing .\e_ocr\goi\e_ocr\wheels\cffi-2.0.0-cp313-cp313-win_amd64.whl (from -r D:\Claude\engines-wt\e_ocr-man\e_ocr\goi\e_ocr\requirements.lock (line 11))
+Processing .\e_ocr\goi\e_ocr\wheels\pycparser-3.0-py3-none-any.whl (from -r D:\Claude\engines-wt\e_ocr-man\e_ocr\goi\e_ocr\requirements.lock (line 12))
+Installing collected packages: pypdfium2, pycparser, Pillow, pdfplumber, pdfminer.six, cryptography, charset-normalizer, cffi
+
+Successfully installed Pillow-12.3.0 cffi-2.0.0 charset-normalizer-3.4.7 cryptography-49.0.0 pdfminer.six-20260107 pdfplumber-0.11.10 pycparser-3.0 pypdfium2-5.13.0
+[ĐẠT] Lock và 8 wheel khớp khuôn, phiên bản và SHA-256.
+[ĐẠT] Gói e_ocr độc lập; không import Core/kênh cũ, không có tệp biên dịch sẵn.
+Đã kiểm bằng Core giả (CoreGia) + Tesseract giả; không đo độ chính xác OCR.
+[ĐẠT] Đọc tài liệu có vị trí — PDF quét 3 trang DEMO, chỉ Tesseract
+[ĐẠT] Đọc tài liệu có vị trí — ảnh PNG 1 trang DEMO, chỉ Tesseract
+[ĐẠT] Đọc văn bản thuần — PDF quét 3 trang DEMO, chỉ Tesseract
+[ĐẠT] Đọc văn bản thuần — ảnh PNG 1 trang DEMO, chỉ Tesseract
+[ĐẠT] Xuất Word giữ bảng — PDF quét 3 trang DEMO, chỉ Tesseract
+[ĐẠT] Xuất Word giữ bảng — ảnh PNG 1 trang DEMO, chỉ Tesseract
+[ĐẠT] Máy sạch: SDK 2.8.0, thư viện riêng, 6/6 DEMO bằng Core giả (CoreGia) và Tesseract giả.

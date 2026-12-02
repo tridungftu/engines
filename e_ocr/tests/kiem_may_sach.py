@@ -11,12 +11,12 @@ from kiem_thu_vien import GOI, kiem_goi_thu_vien
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SDK = ROOT / "docs/goi-gui-engine/sdk-2.5.0"
+SDK = ROOT / "docs/goi-gui-engine/sdk-2.8.0"
 
 
 def main():
     kiem_goi_thu_vien()
-    wheel_sdk = SDK / "kho_tri_thuc_sdk-2.5.0-py3-none-any.whl"
+    wheel_sdk = SDK / "kho_tri_thuc_sdk-2.8.0-py3-none-any.whl"
     bang_bam = dict(dong.split(maxsplit=1)[::-1]
                    for dong in (SDK / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines() if dong)
     if sha256(wheel_sdk.read_bytes()).hexdigest() != bang_bam[wheel_sdk.name]:
@@ -45,7 +45,7 @@ def main():
         for script, args in [("kiem_thu_vien.py", []), ("kiem_doc_lap.py", []), ("chay_demo.py", ["--gia"])]:
             subprocess.run([str(python), "-B", "-X", "utf8", str(Path(__file__).parent / script), *args],
                            check=True, env=env, cwd=ROOT)
-    print("[ĐẠT] Máy sạch: SDK 2.5.0, thư viện riêng, 6/6 DEMO bằng Core giả (CoreGia) và Tesseract giả.")
+    print("[ĐẠT] Máy sạch: SDK 2.8.0, thư viện riêng, 6/6 DEMO bằng Core giả (CoreGia) và Tesseract giả.")
 
 
 if __name__ == "__main__":

@@ -176,7 +176,7 @@ def test_phien_ban_ocr_10():
     from e_ocr import PHIEN_BAN
     from kho_tri_thuc_sdk.thu import nap_engine_tu_goi
     from test_ocr_1 import GOI
-    assert PHIEN_BAN == nap_engine_tu_goi(GOI).phieu["phien_ban"] == "1.0.12"
+    assert PHIEN_BAN == nap_engine_tu_goi(GOI).phieu["phien_ban"] == "1.1.0"
 
 
 @pytest.mark.parametrize("ten", ["DEMO-bang-3-trang.pdf", "DEMO-ABBYY-gia-1-trang.pdf",

@@ -2,6 +2,38 @@
 
 Trạng thái dùng một trong: **Chờ làm / Đang làm / Chờ Anh / Chờ Core / Xong** (ghi ngày và bằng chứng).
 
+## MAN — màn quản trị trên Core, 02/12/2026
+
+**Trạng thái:** Xong phần màn MAN / Chờ Core để bật thao tác duyệt. Bản gói **1.7.0**, SDK tối thiểu **2.7.0**, kiểm bằng SDK **2.8.0**. PR: **chờ lead mở**; không commit/push. Giờ bắt đầu theo phiếu lead: **12:38 ngày 02/12/2026 (UTC+07)**, ước tính **2–4 giờ**.
+
+- **Đã bật trong phiếu:** một `giao_dien_quan_tri` quyền admin, `ui/index.js` xuất `hienThi(root, {sdk, engine, signal, goc_tai_nguyen})`, hai thẻ Cấu hình và Danh sách chờ duyệt. Cấu hình TTL giữ nguyên CAS/kiểm trường/mất ACK; tiền tố/từ điển chỉ đọc. Metadata dùng đúng `ngan.tim(ngan, loc, trang)` 2.7, tối đa 100 dòng/trang; không đọc tên gốc hoặc ghi ngăn. Signal/hàm dọn gỡ listener, bỏ phản hồi muộn.
+- **Chưa bật thao tác xem/duyệt:** `thao_tac_quan_tri: []`. `DuyetDinhDanh` Python có sẵn nhưng cần `xac_minh_admin` và `bien_nhan_duyet` C-P4-06 mà SDK 2.7/2.8 chưa cấp. Không đăng ký `xem_du_lieu`/`quyet_dinh_duyet` giả hoặc suy quyền từ `tac.dau_vao`; màn không hiện nút xem/duyệt/từ chối. Giữ nguyên Python xử lý việc và port R7. Test thao tác thành công/lỗi/quá hạn qua dịch vụ giả không áp dụng vì không có thao tác/dịch vụ quản trị đủ binding để khai; test CoreGia xác nhận các mã dự kiến bị từ chối `THAO_TAC_KHONG_KHAI`, các test R7 trực tiếp vẫn giữ để hồi quy.
+- **Phân loại D2:** không có trình soạn Cài đặt bước/bộ tham số trong các tệp UI của e_mask; không có thành phần D2 chờ đăng ký. Các màn hiện có đều là quản trị, đã gộp vào một điểm vào.
+- **Đóng nợ C-UI-MASK-01:** hợp đồng cấu hình/màn admin đã có trong 2.7; chuyển nguyên byte `KHAI-SDK-2.1.json` vào `LUU-TRU/MAN/`, khai chính thức màn và đủ 4 tài nguyên JS/CSS. Không đổi năng lực hoặc xử lý việc. Lock kiểm dùng SDK 2.8.0; không có wheel/phụ thuộc Python ngoài của engine. Test bỏ khóa `__version__` và thay `_GiaHan` riêng bằng vòng nhận việc SDK công khai.
+- **Ảnh:** đã dựng và kiểm trực quan [4 ảnh Chromium DEMO rộng/hẹp](anh-man/README.md), thử lưu/tải CAS, đổi thẻ, không lỗi JavaScript hoặc tràn ngang trang. Fixture/browser đều giả, chưa Core thật. Quét tĩnh mô phỏng theo AI-15 (gồm ca âm cho nhóm luật), không thay nghiệm thu bộ quét thật của Core.
+
+**Kết quả kiểm cuối:** **pytest toàn engine 4.674 passed, 4 xfailed cũ, 190 subtests passed, 0 failed, 0 skipped; 256,88 giây, mã 0** trên SDK 2.8.0 ([log full cuối](KET-QUA-KIEM-MAN-PYTEST-CUOI.txt)). **Node 72/72 passed**, không skip; nhóm MAN/phiếu/ngăn **68 passed**; `kiem_doc_lap.py` **ĐẠT/mã 0**; kiểm kê **63/63** đúng bytes/SHA và phiên bản 1.7.0. CLI `kho_tri_thuc_sdk.thu` **0/2 ĐẠT, mã 1**, cùng lỗi cũ `MASK_NGU_CANH_CHUA_XAC_MINH` (thiếu phiên/quyền tin cậy C-MS22-01). Chromium DEMO **4 ảnh**, lưu/tải CAS và hai thẻ đạt. [Log các lệnh thực tế](KET-QUA-KIEM-MAN.txt). Lượt đầu: **4 failed, 4670 passed, 4 xfailed cũ, 190 subtests passed, 0 skipped; 628,24 giây**. Bốn lỗi đã kiểm lại riêng **4 passed/3,14 giây**: basetemp đặt trong `.venv` gây copy tự lặp (đã chuyển nguyên thư mục tạm ra ngoài, không đổi test), gold R3 checkout CRLF (khôi phục đúng bytes blob Git LF và ghim EOL), hai test nguồn HD-P78 còn đối chiếu băm cũ (bổ sung mapping nguồn lịch sử/hiện hành cùng commit trong `SHA-NGUON-MASK-S22-DA-GOP.json`; không sửa nguồn engine khác hay assertion). [Log lượt đầu](KET-QUA-KIEM-MAN-PYTEST.txt), [kiểm lại bốn ca](KET-QUA-KIEM-MAN-SUA-NEN.txt). Đã kiểm bằng Core giả (CoreGia); chưa nối Core thật. Bằng chứng nguồn/băm: [SHA-NGUON-MAN.json](SHA-NGUON-MAN.json); kiểm kê gói sinh từ bytes thật sau cùng.
+
+**Báo cáo chốt theo AGENTS.md §6 — MAN, 02/12/2026**
+
+- **Kết luận: Chưa đạt toàn bộ bật quản trị** — phần màn và mọi kiểm tra mã đã đạt; xem/duyệt vẫn chờ binding Core C-P4-06, CLI còn blocker quyền cũ.
+- **Đã làm:** gói 1.7.0/SDK >=2.7, màn admin hai thẻ, API ngăn 2.7, cấu hình CAS/signal, archive nguyên byte, nguồn/băm/kiểm kê, test và ảnh DEMO; không đổi năng lực/xử lý việc. Đã kiểm bằng Core giả (CoreGia), chưa Core thật.
+- **Kết quả kiểm:** pytest 4.674 passed/4 xfailed cũ/190 subtests passed/0 skipped, mã 0; Node 72 passed; độc lập mã 0; SDK CLI 0/2, mã 1 vì C-MS22-01 đã có. Không thêm skip/xfail hoặc nới ngưỡng.
+- **Thời gian thực tế:** 12:38:00–13:05:54 ngày 02/12/2026 (UTC+07), **0.47 giờ**; phiếu **2–4 giờ ƯỚC TÍNH**.
+- **Lệch khỏi phiếu / quyết định tạm:** không đăng ký thao tác xem/duyệt khi binding quyền/biên nhận chưa có; không có D2 hay dịch vụ quản trị để kiểm timeout. Sửa điều kiện kiểm Windows/EOL/đối chiếu nguồn main như ghi ở trên, giữ nguyên gold và assertion. Bốn tệp mã UI (3 JS, 1 CSS); Python xử lý việc không sửa.
+- **Cần Core / Chờ Anh mới phát sinh:** kế thừa C-P4-06, C-MS22-01; lead sinh lại danh mục engine theo giới hạn không sửa `_chung/**`, nạp gói để kiểm Core thật. Không có quyết định nghiệp vụ mới chờ Anh. PR: **chờ lead mở**; không commit/push.
+
+### Cần Core / lead — MAN, 02/12/2026
+
+1. **C-P4-06 (kế thừa, chưa có trong 2.7/2.8):** cửa chung xem dữ liệu tại Core chỉ trả biên nhận opaque, binding tin cậy của phiên/vùng/ID/row_version cho `xac_minh_admin` và `bien_nhan_duyet`; quyền xem và duyệt còn hiệu lực đến hết lô CAS, chống replay/thu hồi/mất ACK. Khi đủ binding mới đăng ký thao tác xem/quyết định; không gửi tên gốc về màn engine. Không yêu cầu route riêng e_mask.
+2. **C-MS22-01 (kế thừa):** CLI chuẩn vẫn thiếu phiên/quyền tin cậy cho hai ví dụ che/mở; giữ nguyên DEMO/gate, ghi kết quả thật thay vì báo xanh giả.
+3. **Danh mục engine:** lệnh đọc `python _chung/cong-cu/sinh_danh_muc_engine.py --kiem` báo chưa khớp sau nâng 1.7.0. Lệnh giao MAN cấm sửa `_chung/**`, nên lead cần chạy generator chính thức sau gộp và đưa danh mục vào PR; không sửa tay hoặc chạy generator ghi trong worktree này. Năng lực/chuỗi mẫu không đổi.
+4. **Core thật/Linux:** cần nạp gói vào Core thật để kiểm quyền admin, bộ quét tài nguyên, transport/CAS/đọc ngăn thực; Linux chưa chạy trong máy Windows này. Test mới không phụ thuộc Windows và Node dùng ESM/DOM giả. Không có câu nghiệp vụ mới chờ Anh chọn.
+
+Không thêm skip/xfail, không nới ngưỡng hiệu năng hoặc đổi gold/nhãn để làm xanh. `.venv` dựng offline bằng `--system-site-packages` để dùng công cụ test đã có, cài riêng wheel SDK 2.8.0; Playwright được chép từ bản cài sẵn vào venv để driver Node nạp được trong sandbox. Không thêm phụ thuộc runtime.
+
+Các mục UI-MASK và các lát bên dưới giữ làm lịch sử; kết quả MAN ở trên thay trạng thái cửa D và thiếu ảnh của UI-MASK.
+
 ## Cần Core — UI-MASK, 21/11/2026
 
 - **C-UI-MASK-01 (cửa D):** SDK/Core nhận khai báo màn engine, nạp `ui/cau_hinh.js` và stylesheet tương đối như màn module, chỉ admin_core. Xác nhận API trình duyệt `.cau_hinh.doc()` trả `{gia_tri, phien_ban_cau_hinh}`, `.luu(gia_tri, phien_ban_cau_hinh)` trả phiên mới, kiểm schema/CAS và trả lỗi tranh chấp. Bản khai dự kiến tại `goi/e_mask/KHAI-SDK-2.1.json`; không thêm khóa vào engine.json.
@@ -13,6 +45,7 @@ Trạng thái dùng một trong: **Chờ làm / Đang làm / Chờ Anh / Chờ C
 
 | # | Việc | Mã yêu cầu | Trạng thái | Ghi chú |
 |---|---|---|---|---|
+| MAN | Bật màn quản trị SDK >=2.7, giữ chờ cửa duyệt C-P4-06 | Anh/lead 02/12/2026; 2–4 giờ ƯỚC TÍNH | Xong phần màn / Chờ Core — 02/12/2026 | Gói **1.7.0**, SDK kiểm **2.8.0**; pytest **4.674 passed, 4 xfailed cũ, 190 subtests passed**, 0 skipped; Node **72 passed**, độc lập mã 0; CLI **0/2** blocker quyền cũ; **4 ảnh** DEMO. Đã kiểm bằng Core giả (CoreGia). PR: **chờ lead mở**. |
 | UI-MASK | Cấu hình thời hạn RAM, thẻ tiền tố/từ điển, gộp màn duyệt | Phiếu UI §4, 21/11/2026; 2 giờ ƯỚC TÍNH | Xong mã/kiểm UI; Chờ Core, quyền browser và xử lý hiệu năng — 21/11/2026; chưa đạt nghiệm thu chung | UI Node **61 passed**; full cuối **4.660 passed, 3 failed hiệu năng, 4 xfailed cũ, 188 subtests passed**, mã 1, 0 skipped; độc lập mã 0, kiểm kê **63/63**; CLI chuẩn **0/2** nợ quyền Core cũ. Đã kiểm bằng Core giả (CoreGia); chưa kiểm browser thật/chưa có ảnh. [Báo cáo](BAO-CAO-UI-MASK.md), [fixture/ảnh](anh-ui-mask/README.md). PR: **chờ lead mở**; không commit/push. |
 | MASK-B11 | Danh sách đóng nhãn kế toán sau marker (lượt 4), giữ siết lượt 3 | Quyết định lead 17/11/2026; lượt 4: 1–2 giờ ƯỚC TÍNH | Xong mã và hồi quy lượt 4 — 17/11/2026 / Chờ Core cũ và Anh đo thật | Full **4.659 passed, 4 xfailed cũ, 190 subtests passed**, 0 failed/skip; B11 **550 passed**, giữ đủ 156 regression lượt 3. B10 **19/19 chặn đúng, 0 lọt, 12/12 hợp lệ phát hành và mở che đủ**. Độc lập mã 0; kiểm kê 60/60 LF, 1.6.0; CLI nợ quyền Core cũ 0/2. PR: **chờ lead mở**. Chi tiết lượt 4 cuối sổ; lượt 1/2/3 giữ làm lịch sử. |
 | MASK-B10 | Công cụ nghiệm thu DEMO tệp, biên và vòng đời RAM P4 | Sau B1…B9/R1…R7, MASK-2c/AI-9; phiếu B10 6–8 giờ ƯỚC TÍNH, kho | Xong công cụ/kiểm giả / Chờ lead, Core và Anh — 16/11/2026; chưa đạt nghiệm thu chung | Đúng ba tệp ngoài gói + cập nhật sổ này; 31 tệp ứng viên (12 hỗ trợ, 19 phải chặn), không runtime/dependency/Cloud. 12/12 chặn sai, 19/19 chặn đúng, phát hành 0; không kết luận 0 lọt. Đối chứng cơ học 26/26; chi tiết kiểm/giờ/Cần Core ở mục B10 cuối sổ. PR: **chờ lead mở**. |

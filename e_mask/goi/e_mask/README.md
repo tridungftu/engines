@@ -1,6 +1,21 @@
 # e_mask — Che định danh văn bản
 
-## UI-MASK — 21/11/2026
+## Màn quản trị trên Core — MAN
+
+Bản gói **1.7.0**, SDK chạy **>=2.7.0 <3.0.0**; môi trường kiểm dùng wheel SDK **2.8.0** trong repo. `engine.json` khai một `giao_dien_quan_tri` quyền `admin`, điểm vào `ui/index.js` xuất `hienThi(root, {sdk, engine, signal, goc_tai_nguyen})`, trả hàm dọn idempotent. Màn dọn listener, hủy signal nội bộ và bỏ phản hồi muộn khi đóng. Mọi tài nguyên JS/CSS đều có trong `tai_nguyen`.
+
+- **Thẻ Cấu hình:** đọc/lưu thời hạn RAM 60–900 giây, mặc định 600, qua `sdk.cau_hinh`; giữ nguyên kiểm trường, CAS và yêu cầu tải lại sau tranh chấp/mất ACK. Bộ tiền tố và bốn từ điển chỉ đọc nằm cùng thẻ.
+- **Thẻ Danh sách chờ duyệt:** đọc metadata qua `sdk.ngan.tim(ngan, loc, trang)` đúng API 2.7, phân trang 100 dòng; tên gốc/chuẩn hóa phải là null kèm cờ che. Màn không ghi ngăn. Chỉ hiện metadata, tải lại/trang sau và thông báo Chờ Core.
+- **Thao tác duyệt chưa bật:** `thao_tac_quan_tri: []`. Python `DuyetDinhDanh` cần port tin cậy `xac_minh_admin`/`bien_nhan_duyet` (C-P4-06), gồm phiên/vùng, vé xem một lần và quyền giữ tới hết CAS. Cửa thao tác chung của SDK 2.7/2.8 chỉ cấp `dau_vao/ngan/cau_hinh`, chưa cấp binding đó hay màn xem tên gốc tại Core. Vì vậy không đăng ký `xem_du_lieu`/`quyet_dinh_duyet`, không hiện nút xem/duyệt/từ chối. Các adapter kiểm lịch sử C-P4-06 chỉ ở tests. Không có dịch vụ ngoài hoặc thao tác kiểm kết nối để khai.
+- **D2:** không có thành phần soạn Cài đặt bước/bộ tham số trong UI của engine này; không có trình soạn cần giữ chờ cửa D2.
+
+`KHAI-SDK-2.1.json` được chuyển nguyên byte vào `e_mask/LUU-TRU/MAN/`, ngoài gói chạy. Không đổi năng lực, handler xử lý việc hoặc kho RAM. `requirements.lock` chỉ ghim SDK 2.8.0 để kiểm offline, không có phụ thuộc Python ngoài/wheel riêng của engine.
+
+Kiểm bằng `.venv/Scripts/python -m pytest e_mask/tests -q`, `node --test e_mask/tests/ui/*.test.mjs`, `.venv/Scripts/python e_mask/tests/kiem_doc_lap.py` và `.venv/Scripts/python -m kho_tri_thuc_sdk.thu e_mask/goi/e_mask`. Đặt `PYTHONDONTWRITEBYTECODE=1`, `PYTHONUTF8=1`. SDK CLI chuẩn còn chặn hai DEMO vì thiếu nguồn quyền/phiên tin cậy C-MS22-01 đã có từ trước; không bỏ gate để đổi kết quả.
+
+Ảnh Chromium DEMO rộng/hẹp ở `e_mask/docs/anh-man/`; tái tạo bằng `.venv/Scripts/python e_mask/tests/chup_man_demo.py` khi Playwright/Chromium đã có. Toàn bộ fixture nằm ngoài gói. **Đã kiểm bằng Core giả (CoreGia)** và Chromium/KttCore giả, chưa nạp trên Core thật. Kết quả/giới hạn hiện hành ghi tại `e_mask/docs/VIEC.md`, PR: **chờ lead mở**.
+
+## UI-MASK — 21/11/2026 (lịch sử trước MAN)
 
 Màn `ui/cau_hinh.js` nạp như màn module bằng `nap({goc, KttCore})` (trả hàm dọn màn); stylesheet tương đối `ui/cau_hinh.css`. Bản khai dự kiến tại `KHAI-SDK-2.1.json` chỉ chứa cửa màn chưa được SDK 2.2.0 nhận. Không thêm khóa vào engine.json. Đã kiểm bằng Core giả (CoreGia), chưa nạp trong Core thật.
 

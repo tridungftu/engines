@@ -9,5 +9,16 @@
       "lf": "5b60d342be6f9e109c75df7b266e779a0aa389c0937288f7e7ed77e992685e52"
     },
     "commit_da_gop": "55f0f761fed03460a0039cd791da0684303ede88"
+  },
+  "e_hoa_don/goi/e_hoa_don/e_hoa_don/hoa_don_xml.py": {
+    "truoc": {
+      "bytes": "fb201bbb723c4c739596dbbbe0270584a8ab2dbc368886428cde7ef0e3fbcab1",
+      "lf": "8b7cb17848a5861b7384aefa31b22d6cc39f28b2e3486a0c4bc938929d397f32"
+    },
+    "hien_hanh": {
+      "bytes": "6d7074979649981c78232131399d9b967bbac95fb85629f963da2e71d23f86b6",
+      "lf": "0527c8c0e7f12a681c70d0ba0d0b6c7bde72f98e960c43a6f7115fe51ab80d39"
+    },
+    "commit_da_gop": "601a393b6bc915466f0ea4781f974e6399bbb373"
   }
 }

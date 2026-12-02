@@ -1,5 +1,24 @@
 # NGUỒN — gói e_mask, MASK-1…7, MASK-2b và sửa an toàn
 
+## MAN — 02/12/2026, bật màn quản trị SDK 2.7
+
+Nguồn nội bộ UI-MASK 21–22/11 được sửa tiếp; điểm vào và bộ quét tĩnh dựa mẫu `e_hoi_ai` AI-15 0.14.0 (chỉ đọc tham chiếu). Không thêm nguồn/thư viện runtime ngoài, không sửa Python xử lý việc hoặc nguồn cũ. `DuyetDinhDanh`/C-P4-06 giữ nguyên; màn hiện hành chỉ đọc metadata và cấu hình qua API chính thức.
+
+Wheel kiểm SDK 2.8.0 trong repo có SHA-256 `070700e4690643d48e4a1a20d9e69b9d9b201c0b35a15942c562197398149598`, khớp `SHA256SUMS.txt`. Môi trường `.venv` dùng Python 3.13.14, pytest 9.1.1 và Playwright 1.65.2/Chromium có sẵn trên máy kiểm; đây là công cụ test ngoài gói, không phải phụ thuộc chạy của engine. Không tải mạng. `requirements.lock` ghim SDK 2.8.0 cho kiểm; manifest cho phép >=2.7.0 <3.0.0.
+
+Bản khai UI cũ chuyển nguyên byte vào `e_mask/LUU-TRU/MAN/KHAI-SDK-2.1.json`. Bảng dưới băm bytes thực (LF); đối chiếu trước/sau ở `e_mask/docs/SHA-NGUON-MAN.json`. Kiểm kê toàn gói sinh sau cùng, không tự băm chính nó. README/CHANGELOG ghi phạm vi hiện hành; các mục phía dưới giữ lịch sử.
+
+Hồi quy Windows: gold R3 khôi phục đúng blob Git LF đã khóa (SHA-256 `b200f74a29547965c637487ee0c6ded78cb6174028b5ce09236e06f5798d5181`), không đổi nội dung/nhãn; `.gitattributes` giữ LF cho fixture này. Bảng đối chiếu nguồn `SHA-NGUON-MASK-S22-DA-GOP.json` ngoài gói bổ sung nguồn `hoa_don_xml.py` đã đổi trên main tại commit `601a393b6bc9` (HD-P78): giữ băm nguồn lịch sử, ghi băm hiện hành sau khi đối chiếu bytes với HEAD. Không chép thay đổi HD-P78 vào Mask hoặc sửa nguồn engine khác, không nới assertion/bỏ test. Tệp tạm pytest phải nằm ngoài `.venv` vì bài kiểm đường dẫn có khoảng trắng chép môi trường đó.
+
+| Tệp trong gói | Bytes | SHA-256 |
+|---|---:|---|
+| `engine.json` | 9977 | `1ca786b5bac27c70d75fe3c9ef96677dbccd34e1403332b4006830c6e950f1b5` |
+| `requirements.lock` | 88 | `dfc08c328f07ca66fafb36279218345b127ed8756777a25ea0f2242b34826c42` |
+| `ui/index.js` | 2568 | `8ef727de7812b0cfa19109770b5e6b86397249003227e2db327b2b5b86fa167c` |
+| `ui/cau_hinh.js` | 9156 | `ef6f56f440f84c72a98eee51d2eedfb9e8711c898eca8fca71217676356d7e5b` |
+| `ui/duyet_dinh_danh.js` | 8092 | `d8fc7657949d74a4596abb93e0fb899d89149bcbaa45c6d5ddb2d54e9a598206` |
+| `ui/cau_hinh.css` | 3790 | `258bf129b8b637c9b436e87ef83cae483c61cff412c6e84e5d8044f248b65d5a` |
+
 ## MASK-B11 lượt 4 — 17/11/2026, danh sách đóng nhãn kế toán sau marker
 
 Tiếp tục nguồn nội bộ của lượt 3 theo đúng danh sách 21 cụm lead giao ngày 17/11; không nguồn ngoài hoặc dependency mới. Chỉ sửa runtime `e_mask/tep_word.py`: hằng số có chú thích `NHAN_KE_TOAN_SAU_MARKER`, regex ranh giới từ `_NHAN_KE_TOAN_SAU_MARKER`, hàm `_duoi_marker_hop_le` và chỗ gọi trong `_canh_bao_chu_chua_dat`. Dùng `unicodedata.normalize` thư viện chuẩn để NFC, gọn khoảng trắng trên bản sao kiểm đuôi; không đổi bytes/offset nguồn. Khớp nhãn và tiền/ngày từ `_cac_tien_ngay` hiện có trên cùng chuỗi rồi xét hợp các khoảng: giữ ngày viết bằng chữ, không tạo ranh giới giả bằng cách xóa span. Không chuyển chữ thường hoặc bỏ dấu; mọi chữ ngoài danh sách còn chặn. Nhánh `_duoi_tong_hop_hop_le` và `_TONG_HOP` giữ nguyên lượt 3.

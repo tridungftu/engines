@@ -22,9 +22,9 @@ function giaLap() {
   f.dong = { gia_tri: {id_dinh_danh:ID, vung_du_lieu:'DEMO', nhom:'CONG_TY',
     trang_thai:'CHO_DUYET', so_gap:'2', gia_tri_goc:null, gia_tri_chuan:null,
     gia_tri_goc_da_ma_hoa:true, gia_tri_chuan_da_ma_hoa:true, cot_la:TEN}, row_version:1 };
-  const n = { async tim(b,kw) {
-    assert.equal(b,'dinh_danh'); assert.deepEqual(kw.loc,{trang_thai:'CHO_DUYET'});
-    assert.equal(kw.gioi_han,100); f.tim.push(structuredClone(kw));
+  const n = { async tim(b,loc,trang) {
+    assert.equal(b,'dinh_danh'); assert.deepEqual(loc,{trang_thai:'CHO_DUYET'});
+    assert.equal(trang.gioi_han,100); f.tim.push(structuredClone({loc,...trang}));
     if (!f.admin) throw {ma:'CAM', message:TEN};
     return {danh_sach: f.dong.gia_tri.trang_thai==='CHO_DUYET'?[structuredClone(f.dong)]:[],tiep:null};
   }, async ghi_lo() { assert.fail('UI không được ghi ngăn'); } };
@@ -53,7 +53,7 @@ function giaLap() {
     return f.ackSai === undefined ? kq : f.ackSai;
   }
   f.KttCore={engine(ma){assert.equal(ma,'e_mask');return {ngan:n, thao_tac};}};
-  f.goc=new PhanTu('main'); f.man=taoMan({KttCore:f.KttCore,goc:f.goc,document});
+  f.goc=new PhanTu('main'); f.man=taoMan({KttCore:f.KttCore,goc:f.goc,document,choPhepDuyet:true});
   f.muc={id_dinh_danh:ID,row_version:1};
   return f;
 }
@@ -115,7 +115,7 @@ for (const thieu of ['cua','xem','duyet','admin','phien']) test(`Thiếu ${thieu
 
 test('SDK chỉ có ngăn thì thiếu cửa Core, không fallback ghi ngăn',async()=>{
   const f=giaLap(); const engine=f.KttCore.engine('e_mask'); delete engine.thao_tac;
-  const man=taoMan({KttCore:{engine:()=>engine},goc:new PhanTu('main'),document});
+  const man=taoMan({KttCore:{engine:()=>engine},goc:new PhanTu('main'),document,choPhepDuyet:true});
   await man.nap(); assert.equal(await man.xem(f.muc),false); assert.equal(await man.duyet(f.muc),false);
   assert.equal(f.lenh.length,0);
 });

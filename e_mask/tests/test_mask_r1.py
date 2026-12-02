@@ -78,7 +78,7 @@ def _kiem_bi_mat(ban_ghi):
 
 def test_khai_bao_kho_kin_va_cau_hinh_dung_sdk():
     assert kiem_phieu(PHIEU, GOI) == []
-    assert PHIEU['tuong_thich']['sdk'] == '>=2.2.0 <3.0.0'
+    assert PHIEU['tuong_thich']['sdk'] == '>=2.7.0 <3.0.0'
     assert PHIEU['che_do_chay'] == 'cuc_bo'
     assert PHIEU['tai_nguyen']['so_viec_dong_thoi'] == 1
     assert PHIEU['bi_mat'] == []  # Khác cờ bí mật của cột ngăn, không xin khóa.

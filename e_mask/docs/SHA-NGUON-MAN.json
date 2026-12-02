@@ -1,0 +1,43 @@
+{
+  "lat": "MAN",
+  "ngay": "2026-12-02",
+  "phien_ban": "1.7.0",
+  "tep": [
+    {
+      "tep": "engine.json",
+      "sha256_truoc": "d9065a617e8608d45f2bfa4c1898bb29b7cc599dbb7e13029e4b93e2980c4929",
+      "bytes_sau": 9977,
+      "sha256_sau": "1ca786b5bac27c70d75fe3c9ef96677dbccd34e1403332b4006830c6e950f1b5"
+    },
+    {
+      "tep": "requirements.lock",
+      "sha256_truoc": "2042fa331b34afc8df48dcfa2d46909276abd557f828865360618b07b64de5a9",
+      "bytes_sau": 88,
+      "sha256_sau": "dfc08c328f07ca66fafb36279218345b127ed8756777a25ea0f2242b34826c42"
+    },
+    {
+      "tep": "ui/index.js",
+      "sha256_truoc": null,
+      "bytes_sau": 2568,
+      "sha256_sau": "8ef727de7812b0cfa19109770b5e6b86397249003227e2db327b2b5b86fa167c"
+    },
+    {
+      "tep": "ui/cau_hinh.js",
+      "sha256_truoc": "565ca83e64236b4c6aaa84d70d51c31c08b8bdab6b3a150838c3399620fe1c8f",
+      "bytes_sau": 9156,
+      "sha256_sau": "ef6f56f440f84c72a98eee51d2eedfb9e8711c898eca8fca71217676356d7e5b"
+    },
+    {
+      "tep": "ui/duyet_dinh_danh.js",
+      "sha256_truoc": "58d29eaaf2bb6b3deac54cd4f192034c42b407da58f1ab44c126f5548d33ed47",
+      "bytes_sau": 8092,
+      "sha256_sau": "d8fc7657949d74a4596abb93e0fb899d89149bcbaa45c6d5ddb2d54e9a598206"
+    },
+    {
+      "tep": "ui/cau_hinh.css",
+      "sha256_truoc": "c4b36cb058a773fa01f054f18ea93939d3f006741b8aecdb2726ab605f7484a0",
+      "bytes_sau": 3790,
+      "sha256_sau": "258bf129b8b637c9b436e87ef83cae483c61cff412c6e84e5d8044f248b65d5a"
+    }
+  ]
+}

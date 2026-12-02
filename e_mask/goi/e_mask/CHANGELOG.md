@@ -1,3 +1,10 @@
+## 1.7.0 — 02/12/2026, MAN
+
+- Khai màn quản trị admin SDK >=2.7, điểm vào `ui/index.js`: hai thẻ cấu hình và danh sách metadata chờ duyệt; CSS/tài nguyên khai đủ, hỗ trợ signal/hàm dọn và bỏ phản hồi muộn.
+- Chuyển đọc ngăn trình duyệt sang chữ ký 2.7 `(ngan, loc, trang)`; giữ cấu hình CAS. Không hiện thao tác xem/duyệt/từ chối khi C-P4-06 chưa được Core nối. Không đăng ký cửa dự kiến thay binding quyền/biên nhận còn thiếu.
+- Lưu nguyên byte bản khai dự kiến vào `LUU-TRU/MAN/` ngoài gói; nâng SDK tối thiểu 2.7, kiểm trên SDK 2.8.0, bỏ ghim `__version__`/lớp riêng SDK trong test. Không đổi năng lực/xử lý việc/phụ thuộc ngoài.
+- Thêm test Node điểm vào mới/hủy/phân trang/CAS, quét tĩnh theo AI-15, kiểm từ chối thao tác chưa khai qua CoreGia và 4 ảnh Chromium DEMO rộng/hẹp. Đã kiểm bằng Core giả (CoreGia); chưa Core thật. CLI DEMO còn blocker quyền/phiên cũ C-MS22-01.
+
 ## 1.6.2 — 22/11/2026
 
 - UI-MASK: màn cấu hình và thẻ từ điển chỉ đọc. Theo `_chung/docs/GIAO-CODEX-UI-CAU-HINH.md`; không đổi xử lý việc. Màn chờ Core mở cửa D/D2/E/F mới hiện trong Core.

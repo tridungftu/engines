@@ -28,7 +28,7 @@ def test_metadata_ui_khop_nguon_goi():
         assert hashlib.sha256((thu_muc / tep).read_bytes()).hexdigest() == bam[tep]
 
 
-def test_schema_mo_ta_day_du_va_khai_ui_khong_doi_manifest():
+def test_schema_mo_ta_day_du_va_khai_ui_man():
     schema = json.loads((GOI / 'cau_hinh.schema.json').read_text('utf-8'))
     for muc in [schema, *schema['properties'].values()]:
         assert all(muc.get(k) for k in ('title', 'description', 'examples'))
@@ -36,4 +36,4 @@ def test_schema_mo_ta_day_du_va_khai_ui_khong_doi_manifest():
     assert schema['properties']['thoi_han_anh_xa_giay']['default'] == 600
     phieu = json.loads((GOI / 'engine.json').read_text('utf-8'))
     assert phieu['bi_mat'] == []
-    assert 'giao_dien_quan_tri' not in phieu
+    assert phieu['giao_dien_quan_tri']['diem_vao'] == 'ui/index.js'

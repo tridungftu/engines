@@ -13,8 +13,9 @@ export const tuDien = [
   ['Cụm từ được phép còn lại', 'leftover_allowlist.txt', 'Đối chiếu khi kiểm tra nội dung còn sót.'],
 ];
 
-export function taoMan({ KttCore, goc, document = globalThis.document }) {
-  const engine = KttCore.engine('e_mask');
+export function taoMan({ KttCore, sdk, goc, gocDuyet, signal, goc_tai_nguyen,
+                         document = globalThis.document }) {
+  const engine = sdk ?? KttCore.engine('e_mask', {signal});
   const tao = (ten, chu = '', lop = '') => {
     const e = document.createElement(ten); e.textContent = chu;
     if (lop) e.className = lop;
@@ -23,7 +24,9 @@ export function taoMan({ KttCore, goc, document = globalThis.document }) {
   const noi = tao('section', '', 'mask-ui');
   // CSS đi cùng module, không phụ thuộc stylesheet của trang chủ.
   const css = tao('link'); css.rel = 'stylesheet';
-  css.href = new URL('./cau_hinh.css', import.meta.url).href;
+  css.href = goc_tai_nguyen
+    ? new URL('ui/cau_hinh.css', new URL(goc_tai_nguyen, import.meta.url)).href
+    : new URL('./cau_hinh.css', import.meta.url).href;
   noi.append(css, tao('h1', 'Che định danh'),
     tao('p', 'Cấu hình thời hạn mở che và xem bộ nhận diện trong gói.', 'mask-mo-ta'));
   goc.append(noi);
@@ -75,9 +78,10 @@ export function taoMan({ KttCore, goc, document = globalThis.document }) {
   }
   td.than.append(nangCao);
   const duyet = the('✓', 'Duyệt định danh', 'Chờ Core');
+  if (gocDuyet) gocDuyet.append(duyet.the);
   const canhBao = tao('p', 'Thao tác xem và duyệt cần cửa xác minh của Core. Khi chưa có cửa này, danh sách chỉ hiển thị metadata và chưa thể duyệt.', 'mask-canh-bao');
   duyet.than.append(canhBao);
-  const manDuyet = taoManDuyet({ KttCore, goc: duyet.than, document });
+  const manDuyet = taoManDuyet({ sdk: engine, goc: duyet.than, document, signal });
   let phien = null, banDoc = {}, dangChay = false, tranhChap = false;
   function khoa() {
     o.disabled = dangChay || phien === null || tranhChap;
@@ -98,41 +102,45 @@ export function taoMan({ KttCore, goc, document = globalThis.document }) {
     return { c: { ...c }, p, giay };
   }
   async function doc() {
-    if (dangChay) return false;
+    if (dangChay || signal?.aborted) return false;
     dangChay = true; khoa();
     try {
       const { c, p, giay } = docBan(await engine.cau_hinh.doc());
+      if (signal?.aborted) return false;
       banDoc = c; phien = p; o.value = String(giay); tranhChap = false;
       loiO.textContent = ''; o.setAttribute('aria-invalid', 'false');
       thongBao.textContent = 'Đã tải cấu hình.'; ch.nhan.textContent = 'Đã tải'; return true;
     } catch {
+      if (signal?.aborted) return false;
       phien = null; o.value = ''; ch.nhan.textContent = 'Chưa tải được';
       thongBao.textContent = 'Không đọc được cấu hình. Tải lại để thử lại.'; return false;
-    } finally { dangChay = false; khoa(); }
+    } finally { dangChay = false; if (!signal?.aborted) khoa(); }
   }
   async function ghi() {
-    if (dangChay || phien === null || tranhChap || !kiem()) return false;
+    if (dangChay || signal?.aborted || phien === null || tranhChap || !kiem()) return false;
     dangChay = true; khoa();
     try {
       const giaTri = { ...banDoc, thoi_han_anh_xa_giay: Number(o.value) };
       const kq = await engine.cau_hinh.luu(giaTri, phien);
+      if (signal?.aborted) return false;
       // Không tự gửi lại nếu mất ACK. Chỉ chấp nhận phiên mới từ Core.
       const p = kq?.phien_ban_cau_hinh;
       if (!Number.isSafeInteger(p) || p <= phien) throw new Error('xac_nhan');
       banDoc = giaTri; phien = p; ch.nhan.textContent = 'Đã lưu';
       thongBao.textContent = 'Đã lưu cấu hình. Áp dụng cho chuỗi mới.'; return true;
     } catch (loi) {
+      if (signal?.aborted) return false;
       const ma = loi?.ma ?? loi?.loi?.ma;
       tranhChap = true; ch.nhan.textContent = 'Cần tải lại';
       thongBao.textContent = ['CAU_HINH_XUNG_DOT', 'NGAN_XUNG_DOT'].includes(ma) || loi?.status === 409 || loi?.http_status === 409
         ? 'Cấu hình đã được người khác sửa, tải lại trước khi lưu.'
         : 'Chưa xác nhận được việc lưu cấu hình. Tải lại trước khi lưu tiếp.';
       return false;
-    } finally { dangChay = false; khoa(); }
+    } finally { dangChay = false; if (!signal?.aborted) khoa(); }
   }
-  o.addEventListener('input', kiem);
-  form.addEventListener('submit', e => { e.preventDefault(); return ghi(); });
-  taiLai.addEventListener('click', doc);
+  o.addEventListener('input', kiem, {signal});
+  form.addEventListener('submit', e => { e.preventDefault(); return ghi(); }, {signal});
+  taiLai.addEventListener('click', doc, {signal});
   khoa();
   const nap = async () => { const [a, b] = await Promise.all([doc(), manDuyet.nap()]); return a && b; };
   return { nap, doc, luu: ghi, oThoiHan: o, nutLuu: luu, nutTaiLai: taiLai, loiO, thongBao, manDuyet };

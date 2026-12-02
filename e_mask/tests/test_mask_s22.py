@@ -3,7 +3,6 @@ from pathlib import Path
 import json
 
 import pytest
-import kho_tri_thuc_sdk
 from kho_tri_thuc_sdk.engine import LoiDuongTruyen
 from kho_tri_thuc_sdk.thu import CoreGia
 
@@ -15,15 +14,14 @@ from ho_tro_ngan import QuyenNganDemo, VAN_BAN
 
 def test_phieu_cau_hinh_sdk_va_kho_ram_van_tach_kho_core_r1():
     app = tao_app()
-    assert kho_tri_thuc_sdk.__version__ == '2.2.0'
-    assert app.phieu['tuong_thich']['sdk'] == '>=2.2.0 <3.0.0'
+    assert app.phieu['tuong_thich']['sdk'] == '>=2.7.0 <3.0.0'
     assert app.phieu['cau_hinh'] == {'schema': 'cau_hinh.schema.json'}
     assert {b['bang'] for b in app.phieu['ngan_du_lieu']} == {'dinh_danh', 'bi_danh'}
     assert app.phieu['du_lieu']['goi_migration']['thu_muc'] == 'sql'
     goi = Path(app.thu_muc_goi)
     assert (goi / 'sql/kiem_ke.json').is_file()
-    # UI-MASK chỉ khai dự kiến cửa màn chưa được SDK 2.2.0 nhận.
-    khai_ui = json.loads((goi / 'KHAI-SDK-2.1.json').read_text('utf-8'))
+    # MAN lưu nguyên bản khai dự kiến ngoài gói chạy.
+    khai_ui = json.loads((goi.parents[1] / 'LUU-TRU/MAN/KHAI-SDK-2.1.json').read_text('utf-8'))
     assert set(khai_ui) == {'ghi_chu', 'giao_dien_quan_tri', 'can_core'}
     assert khai_ui['giao_dien_quan_tri'][0]['tep'] == 'ui/cau_hinh.js'
     assert not (goi / 'e_mask/cau_hinh.py').exists()

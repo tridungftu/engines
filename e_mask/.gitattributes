@@ -5,3 +5,4 @@ goi/**/*.pdf binary
 goi/**/*.png binary
 goi/**/*.jpg binary
 goi/**/*.zip binary
+tests/demo_mask_r3.json text eol=lf

@@ -36,8 +36,8 @@ function giaLap() {
       f.gia_tri=structuredClone(gia_tri); f.phien++;
       return {phien_ban_cau_hinh:f.phien};
     }
-  },ngan:{async tim(b,k) {
-    f.ngan++; assert.equal(b,'dinh_danh'); assert.equal(k.loc.trang_thai,'CHO_DUYET');
+  },ngan:{async tim(b,loc,trang) {
+    f.ngan++; assert.equal(b,'dinh_danh'); assert.equal(loc.trang_thai,'CHO_DUYET');
     if(f.loiNgan) throw new Error(TEN); return {danh_sach:[],tiep:null};
   },ghi_lo(){assert.fail('Không ghi ngăn');}},
   bi_mat:new Proxy({},{get(){assert.fail('Mask không dùng bí mật');}}),

@@ -1,4 +1,10 @@
 .mask-ui { color:#19334f; background:#f4f6f9; padding:24px; font:16px/1.55 "Segoe UI",Arial,sans-serif; max-width:1180px; margin:auto; box-sizing:border-box }
+.mask-quan-tri { max-width:1180px; margin:auto; font:16px/1.55 "Segoe UI",Arial,sans-serif; color:#19334f }
+.mask-quan-tri [hidden] { display:none!important }
+.mask-cac-the { display:flex; flex-wrap:wrap; gap:8px; padding:16px 24px 0 }
+.mask-cac-the button { font:inherit; cursor:pointer; border:1px solid #cbd8e8; border-radius:7px; padding:10px 18px; color:#234564; background:white }
+.mask-cac-the [aria-selected=true] { background:#193b5b; color:white; border-color:#193b5b }
+.mask-cac-the :focus-visible { outline:3px solid #538dca; outline-offset:3px }
 .mask-ui * { box-sizing:border-box }
 .mask-ui h1 { font-size:26px; margin:0 0 4px; font-weight:650 }
 .mask-ui h2 { display:flex; align-items:center; gap:12px; font-size:20px; margin:0; font-weight:650 }

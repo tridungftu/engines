@@ -2,8 +2,9 @@
 // thao_tac là cửa Core chung đề nghị: xem_du_lieu mở màn Core, chỉ trả vé
 // ID/phiên bản; quyet_dinh_duyet kiểm vé/quyền/CAS qua backend, không tên.
 // Thiếu cửa hoặc lệnh chưa hỗ trợ: để chờ. Không ghi ngăn từ trình duyệt.
-export function taoMan({ KttCore, goc, document = globalThis.document }) {
-  const engine = KttCore.engine("e_mask");
+export function taoMan({ KttCore, sdk, goc, signal, choPhepDuyet = false,
+                         document = globalThis.document }) {
+  const engine = sdk ?? KttCore.engine("e_mask", {signal});
   const noi = document.createElement("div");
   const thongBao = document.createElement("p");
   const bang = document.createElement("table");
@@ -44,25 +45,27 @@ export function taoMan({ KttCore, goc, document = globalThis.document }) {
     return r;
   }
   async function cua(ma, dl) {
-    if (typeof engine.thao_tac !== "function") throw new Error("chua_co_cua");
+    if (signal?.aborted || !choPhepDuyet || typeof engine.thao_tac !== "function") throw new Error("chua_co_cua");
     return engine.thao_tac(ma, dl);
   }
   async function bao(ham) {
-    if (dangChay) return false;
+    if (dangChay || signal?.aborted) return false;
     dangChay = true;
     try { await ham(); return true; }
     catch (loi) {
+      if (signal?.aborted) return false;
       veXem.clear();
       thongBao.textContent = ["NGAN_XUNG_DOT", "MASK_XUNG_DOT"].includes(loi?.ma)
         ? "Danh sách vừa thay đổi. Tải lại và xem lại tại Core." : cho;
       return false;
-    } finally { dangChay = false; ve(); }
+    } finally { dangChay = false; if (!signal?.aborted) ve(); }
   }
   async function xem(muc) {
     return bao(async () => {
       const m = timMuc(muc), hienTai = luot;
       veXem.delete(m.id_dinh_danh);
       const v = await cua("xem_du_lieu", thamChieu(m));
+      if (signal?.aborted) return;
       // Cửa Core không được callback tên/object khác vào màn engine.
       if (!v || Object.keys(v).sort().join(",") !== "bien_nhan,id_dinh_danh,row_version" ||
           v.id_dinh_danh !== m.id_dinh_danh || v.row_version !== m.row_version ||
@@ -82,6 +85,7 @@ export function taoMan({ KttCore, goc, document = globalThis.document }) {
       veXem.delete(m.id_dinh_danh); // Không dùng lại sau lỗi hoặc mất ACK.
       const kq = await cua("quyet_dinh_duyet", { ...thamChieu(m), bien_nhan: v.bien_nhan,
         quyet_dinh, ma_junsky: maJunsky || null });
+      if (signal?.aborted) return;
       if (!kq || Object.keys(kq).sort().join(",") !== "bi_danh,id_dinh_danh,trang_thai" ||
           kq.id_dinh_danh !== m.id_dinh_danh ||
           kq.trang_thai !== (quyet_dinh === "DUYET" ? "CHINH_THUC" : "TU_CHOI") ||
@@ -96,12 +100,13 @@ export function taoMan({ KttCore, goc, document = globalThis.document }) {
   const tuChoi = (m) => quyetDinh(m, "TU_CHOI", "");
   function nut(ten, ham, cam = false) {
     const n = tao("button", ten); n.disabled = cam || dangChay;
-    n.addEventListener("click", () => ham()); return n;
+    n.addEventListener("click", () => ham(), {signal}); return n;
   }
   function ve() {
     bang.replaceChildren();
     const dau = document.createElement("tr");
-    for (const t of ["Tham chiếu", "Bí danh", "Nhóm", "Trạng thái", "Số gặp", "Mã đối tác (nếu có)", "Thao tác"]) dau.append(tao("th", t));
+    const cotDuyet = choPhepDuyet ? ["Mã đối tác (nếu có)", "Thao tác"] : [];
+    for (const t of ["Tham chiếu", "Bí danh", "Nhóm", "Trạng thái", "Số gặp", ...cotDuyet]) dau.append(tao("th", t));
     bang.append(dau);
     for (const m of ds) {
       const hang = document.createElement("tr");
@@ -110,6 +115,7 @@ export function taoMan({ KttCore, goc, document = globalThis.document }) {
       thamChieu.append(nangCao);
       hang.append(thamChieu, tao("td", m.bi_danh || "Chưa cấp"),
         tao("td", nhom[m.nhom]), tao("td", "Chờ duyệt"), tao("td", String(m.so_gap)));
+      if (!choPhepDuyet) { bang.append(hang); continue; }
       const cot = document.createElement("td"), o = document.createElement("input");
       o.setAttribute("aria-label", "Mã đối tác"); o.placeholder = "KH-DEMO-001";
       cot.append(o, tao("small", "Không bắt buộc; để trống để cấp bí danh tự sinh.")); hang.append(cot);
@@ -124,9 +130,9 @@ export function taoMan({ KttCore, goc, document = globalThis.document }) {
   async function tai(conTro) {
     const hienTai = ++luot;
     veXem.clear(); ds = []; tiep = null; ve();
-    const trang = await engine.ngan.tim("dinh_danh", {
-      loc: { trang_thai: "CHO_DUYET" }, gioi_han: 100, tiep: conTro });
-    if (hienTai !== luot) return;
+    const trang = await engine.ngan.tim("dinh_danh", { trang_thai: "CHO_DUYET" },
+      { gioi_han: 100, tiep: conTro });
+    if (signal?.aborted || hienTai !== luot) return;
     if (!Array.isArray(trang.danh_sach) || trang.danh_sach.length > 100 ||
         !(trang.tiep === null || typeof trang.tiep === "string")) throw new Error("trang");
     const moi = trang.danh_sach.map(metadata);

@@ -7,10 +7,9 @@ from pathlib import Path
 import pstats
 import sys
 from time import perf_counter
-from types import SimpleNamespace
 
 import pytest
-from kho_tri_thuc_sdk.engine import LoiNghiepVu, ViecDaHuy
+from kho_tri_thuc_sdk.engine import Engine, LoiNghiepVu, ViecDaHuy
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'goi/e_mask'))
@@ -61,26 +60,37 @@ def do(so_hang, *, profiler=False, cach=8, truoc=False, vuot_tran=False):
         return ham(*a, **kw)
     b.q.xac_minh = xac_minh
     pr = cProfile.Profile() if profiler else None
-    # Primitive được gọi trực tiếp nên harness bật đúng vòng gia hạn SDK
-    # như Engine.chay(); không tắt kiểm lease để lấy số đo baseline dài.
-    from kho_tri_thuc_sdk.engine import _GiaHan
-    gia_han = _GiaHan(b.v._dt, b.v, SimpleNamespace(han_giu_giay=60, khoang_gia_han=20))
-    gia_han.start()
-    dau = perf_counter()
+    # Chạy primitive trong vòng nhận việc SDK công khai để SDK tự gia hạn.
+    # Không import lớp riêng _GiaHan hoặc tắt kiểm lease khi đo bài dài.
+    app = Engine.tu_khai_bao(str(Path(b.app.thu_muc_goi) / 'engine.json'))
     ket, ma_loi = None, None
+
+    def xu_ly(viec):
+        nonlocal ket, ma_loi
+        from test_mask_r2 import _ket_qua_demo
+        try:
+            if pr:
+                pr.enable()
+            with b.ram.buoc(viec) as buoc:
+                ket = module.che_excel(raw, buoc=buoc, dinh_danh=DS)
+        except LoiNghiepVu as exc:
+            if not vuot_tran or exc.ma != 'MASK_QUA_GIOI_HAN':
+                raise
+            ma_loi = exc.ma
+        finally:
+            if pr:
+                pr.disable()
+        return _ket_qua_demo()
+
+    for nang_luc in app.phieu['nang_luc']:
+        app.nang_luc(nang_luc['ma'])(xu_ly)
+    ma = b.c.giao_viec('mask.che_van_ban@1', {'loai': 'van_ban', 'van_ban': 'DEMO'})
+    b.q.cap(ma)
+    dau = perf_counter()
     try:
-        if pr:
-            pr.enable()
-        with b.ram.buoc(b.v) as buoc:
-            ket = module.che_excel(raw, buoc=buoc, dinh_danh=DS)
-    except LoiNghiepVu as exc:
-        if not vuot_tran or exc.ma != 'MASK_QUA_GIOI_HAN':
-            raise
-        ma_loi = exc.ma
+        b.c.chay(app, khoang_gia_han=20)
+        assert b.c.xem(ma)['trang_thai'] == 'XONG', b.c.xem(ma).get('loi')
     finally:
-        if pr:
-            pr.disable()
-        gia_han.dung()
         hoan.close()
     kq = dict(so_hang=so_hang, so_cot=5, bytes=len(raw),
               giay=round(perf_counter() - dau, 4), xac_minh=dem[0],

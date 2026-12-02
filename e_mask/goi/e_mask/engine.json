@@ -3,11 +3,11 @@
   "loai": "engine",
   "ma": "e_mask",
   "ten": "Che định danh",
-  "phien_ban": "1.6.2",
+  "phien_ban": "1.7.0",
   "tuong_thich": {
     "core": ">=2.0.0 <3.0.0",
     "api": "v1",
-    "sdk": ">=2.2.0 <3.0.0"
+    "sdk": ">=2.7.0 <3.0.0"
   },
   "che_do_chay": "cuc_bo",
   "diem_vao": {
@@ -355,5 +355,16 @@
       "tep_kiem_ke": "sql/kiem_ke.json",
       "phien_ban_du_lieu": 1
     }
+  },
+  "thao_tac_quan_tri": [],
+  "giao_dien_quan_tri": {
+    "diem_vao": "ui/index.js",
+    "tai_nguyen": [
+      "ui/index.js",
+      "ui/cau_hinh.js",
+      "ui/duyet_dinh_danh.js",
+      "ui/cau_hinh.css"
+    ],
+    "quyen": "admin"
   }
 }

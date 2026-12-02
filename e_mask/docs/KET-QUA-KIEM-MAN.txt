@@ -1,0 +1,113 @@
+=== SDK CLI chuẩn — mã thoát 1 ===
+[LỖI] Che văn bản DEMO: "Chưa xác minh được phiên và quyền xử lý yêu cầu."
+[LỖI] Mở che DEMO: "Chưa xác minh được phiên và quyền xử lý yêu cầu."
+Engine e_mask 1.7.0: có ví dụ chạy thử DEMO chưa đạt.
+
+
+=== Kiểm độc lập — mã thoát 0 ===
+[ĐẠT] Gói độc lập, không có tham chiếu bị cấm hoặc tệp biên dịch.
+
+
+=== UI Node — mã thoát 0 ===
+✔ Đọc, thẻ chỉ đọc, gộp duyệt và không lộ dữ liệu (6.1492ms)
+✔ Lưu 60 giây, CAS tăng phiên (1.8783ms)
+✔ Lưu 600 giây, CAS tăng phiên (0.4406ms)
+✔ Lưu 900 giây, CAS tăng phiên (0.4434ms)
+✔ Lỗi nhập ("") chỉ rõ trường, không gửi (0.4499ms)
+✔ Lỗi nhập ("59") chỉ rõ trường, không gửi (0.397ms)
+✔ Lỗi nhập ("901") chỉ rõ trường, không gửi (0.7095ms)
+✔ Lỗi nhập ("60.5") chỉ rõ trường, không gửi (0.2889ms)
+✔ Lỗi nhập ("-60") chỉ rõ trường, không gửi (0.2595ms)
+✔ Lỗi nhập ("NaN") chỉ rõ trường, không gửi (0.3489ms)
+✔ Lỗi nhập ("Infinity") chỉ rõ trường, không gửi (0.2216ms)
+✔ Lỗi nhập ("6e2") chỉ rõ trường, không gửi (0.1588ms)
+✔ Lỗi nhập (" 600 ") chỉ rõ trường, không gửi (0.1304ms)
+✔ Lỗi nhập ("<img src=x onerror=alert(1)> Công ty DEMO không được lộ") chỉ rõ trường, không gửi (0.1587ms)
+✔ Chưa tải không lưu; cấu hình rỗng hợp lệ dùng 600, phiên 0 (0.2796ms)
+✔ CAS tranh chấp giữ đầu vào, tải lại mới lưu tiếp (0.5416ms)
+✔ CAS tranh chấp giữ đầu vào, tải lại mới lưu tiếp (0.3553ms)
+✔ CAS tranh chấp giữ đầu vào, tải lại mới lưu tiếp (0.4155ms)
+✔ Tải lại thành công/thất bại; lỗi danh sách không khóa cấu hình (1.4525ms)
+✔ Bản đọc sai không dùng mặc định/làm mất trường (0.366ms)
+✔ Bản đọc sai không dùng mặc định/làm mất trường (0.2088ms)
+✔ Bản đọc sai không dùng mặc định/làm mất trường (0.164ms)
+✔ Bản đọc sai không dùng mặc định/làm mất trường (0.2149ms)
+✔ Bản đọc sai không dùng mặc định/làm mất trường (0.2156ms)
+✔ Bản đọc sai không dùng mặc định/làm mất trường (0.2438ms)
+✔ Bản đọc sai không dùng mặc định/làm mất trường (0.1273ms)
+✔ Bản đọc sai không dùng mặc định/làm mất trường (0.1352ms)
+✔ Mất ACK không báo thành công, không tự gửi lại (0.2914ms)
+✔ Mất ACK không báo thành công, không tự gửi lại (0.3872ms)
+✔ Mất ACK không báo thành công, không tự gửi lại (0.2213ms)
+✔ Mất ACK không báo thành công, không tự gửi lại (0.2194ms)
+✔ Double click và lỗi nguồn không lộ nội dung (0.7196ms)
+✔ Submit bằng bàn phím cùng đường kiểm/CAS (0.5925ms)
+✔ Điểm nạp module thay màn cũ và trả hàm dọn màn (0.6465ms)
+✔ Không mạng/eval/HTML/log/lưu máy/bí mật, CSS responsive và focus (16.9286ms)
+✔ Duyệt qua KttCore, chỉ metadata và biên nhận; cùng ID không HTML/lọc tên (6.0896ms)
+✔ CAS lỗi hiện câu tiếng Việt, mất vé và không ghi nửa lô (0.6893ms)
+✔ Từ chối bằng trạng thái, quyền bị thu hồi chặn ghi (0.5059ms)
+✔ Từ chối Junsky trùng tiền tố MASK, mã tự sinh qua cửa Core đúng nhóm (0.5851ms)
+✔ Thiếu cua giữ chờ và không lộ tên (0.7944ms)
+✔ Thiếu xem giữ chờ và không lộ tên (0.5356ms)
+✔ Thiếu duyet giữ chờ và không lộ tên (0.7524ms)
+✔ Thiếu admin giữ chờ và không lộ tên (0.5343ms)
+✔ Thiếu phien giữ chờ và không lộ tên (0.5643ms)
+✔ SDK chỉ có ngăn thì thiếu cửa Core, không fallback ghi ngăn (0.9529ms)
+✔ Vé sai ID/phiên bản/tên/cờ không duyệt mù (0.6302ms)
+✔ Vé sai ID/phiên bản/tên/cờ không duyệt mù (0.3925ms)
+✔ Vé sai ID/phiên bản/tên/cờ không duyệt mù (0.3815ms)
+✔ Vé sai ID/phiên bản/tên/cờ không duyệt mù (0.2047ms)
+✔ Vé sai ID/phiên bản/tên/cờ không duyệt mù (0.1653ms)
+✔ Metadata sai hoặc bí mật trả bản rõ chặn cả trang (0.2002ms)
+✔ Metadata sai hoặc bí mật trả bản rõ chặn cả trang (0.0813ms)
+✔ Metadata sai hoặc bí mật trả bản rõ chặn cả trang (0.1618ms)
+✔ Metadata sai hoặc bí mật trả bản rõ chặn cả trang (0.2047ms)
+✔ Metadata sai hoặc bí mật trả bản rõ chặn cả trang (0.2171ms)
+✔ Tải lại vô hiệu vé; alias trùng không ghi; mã XSS không tới cửa Core (0.8273ms)
+✔ Double click chỉ một cửa xem; lỗi nguồn/tên không console hay DOM (0.5378ms)
+✔ Thiếu xác nhận không báo thành công hoặc tự gửi lại (0.4549ms)
+✔ Thiếu xác nhận không báo thành công hoặc tự gửi lại (0.244ms)
+✔ Thiếu xác nhận không báo thành công hoặc tự gửi lại (0.2431ms)
+✔ Mã màn chỉ gọi Core, không mạng/eval/HTML chưa lọc/log (0.3412ms)
+✔ Điểm vào 2.7: hai thẻ, CSS gốc tài nguyên, metadata và cấu hình CAS (9.4486ms)
+✔ CAS/lỗi nguồn: giữ đầu vào, không gửi lại hoặc lộ lỗi thô (1.1589ms)
+✔ Danh sách lỗi không khóa cấu hình, có thể tải lại (1.4665ms)
+✔ Hủy lúc đang nạp, phản hồi muộn (xong) không dựng lại màn (0.6883ms)
+✔ Hủy lúc đang nạp, phản hồi muộn (lỗi) không dựng lại màn (0.4836ms)
+✔ Dọn màn khi doc đang chạy, không cập nhật cây DOM cũ (2.955ms)
+✔ Dọn màn khi ghi đang chạy, không cập nhật cây DOM cũ (1.4539ms)
+✔ Dọn màn khi tim đang chạy, không cập nhật cây DOM cũ (1.6164ms)
+✔ Signal đã hủy và engine sai không gọi SDK (0.8228ms)
+✔ Nhánh KttCore tạo engine với signal và hủy khi dọn (0.5011ms)
+✔ Gốc tài nguyên dạng đường dẫn cùng origin của Core nạp được CSS (1.0932ms)
+ℹ tests 72
+ℹ suites 0
+ℹ pass 72
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 230.6698
+
+
+=== MAN/phiếu/ngăn — mã thoát 0 ===
+....................................................................     [100%]
+68 passed in 1.44s
+
+
+=== Chromium DEMO — mã thoát 0 ===
+[ĐẠT] Chromium DEMO: lưu/tải CAS, hai thẻ, không tràn ngang; 4 ảnh rộng/hẹp.
+
+
+=== Danh mục (chỉ đọc) — mã thoát 1 ===
+LỖI: _chung/docs/DANH-MUC-ENGINE-CHO-MODULE.md chưa cập nhật. Chạy: python _chung/cong-cu/sinh_danh_muc_engine.py rồi commit.
+
+
+=== SDK CLI chuẩn — chốt cuối — mã thoát 1 ===
+[LỖI] Che văn bản DEMO: "Chưa xác minh được phiên và quyền xử lý yêu cầu."
+[LỖI] Mở che DEMO: "Chưa xác minh được phiên và quyền xử lý yêu cầu."
+Engine e_mask 1.7.0: có ví dụ chạy thử DEMO chưa đạt.
+
+=== Kiểm độc lập — chốt cuối — mã thoát 0 ===
+[ĐẠT] Gói độc lập, không có tham chiếu bị cấm hoặc tệp biên dịch.

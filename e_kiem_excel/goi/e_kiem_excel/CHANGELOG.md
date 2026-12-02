@@ -1,5 +1,17 @@
 # Thay đổi
 
+## 0.2.0 — 02/12/2026 (MAN)
+
+- Nâng tương thích SDK lên `>=2.7.0 <3.0.0`, kiểm bằng SDK 2.8.0; giữ
+  lock/wheels và hai năng lực, không đổi xử lý việc.
+- Phân loại toàn bộ UI là trình soạn Cài đặt bước D2, không có màn hoặc
+  thao tác quản trị để bật. Giữ nguyên ba tệp UI; không khai cửa quản trị
+  thay cho D2. SDK 2.7/2.8 chưa có cửa nạp trình soạn tùy biến vào bước.
+- Chuyển nguyên bản `KHAI-SDK-2.1.json` ra `e_kiem_excel/LUU-TRU/MAN/`;
+  cập nhật công cụ cài sạch SDK 2.8.0, bằng chứng DEMO và kiểm kê.
+- Cập nhật hồi quy MIME theo SDK 2.8.0: `.xlsm` nhận cả chữ hoa/thường,
+  vẫn từ chối MIME ngoài danh sách; không sửa manifest MIME hoặc mã xử lý.
+
 ## 0.1.3 — 22/11/2026
 
 - SDK25: dùng cửa công khai SDK, bỏ lớp bọc nhật ký/MIME; chấp nhận câu lỗi

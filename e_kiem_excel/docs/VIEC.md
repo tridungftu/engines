@@ -14,7 +14,85 @@ Trạng thái dùng một trong: **Chờ làm / Đang làm / Chờ Anh / Chờ C
 | 7 | Ghim nguồn, cài máy sạch, đo thời gian/bộ nhớ trên bản hoàn chỉnh, chốt `thoi_han_giay` | EX-6 | Xong — 19/11/2026 (mã + kiểm cục bộ) | 3 | PR: chờ lead mở. CLI 5/5; pytest 240 passed; độc lập mã 0; cài sạch offline đạt. CI Linux 3.11 và Windows CMD chờ chạy; chi tiết cuối sổ |
 | 8 | Trình soạn ô đích, bộ nhóm và khuôn cột cho Cài đặt bước | TS-EX | Xong — 21/11/2026 (mã + kiểm CoreGia) | 4 | PR: chờ lead mở. CLI 5/5; pytest 241 passed, 0 skipped; độc lập mã 0; UI 12/12; 3 ảnh DEMO. Core nạp màn qua cửa D2 còn chờ; chi tiết cuối sổ |
 | 9 | Chạy bằng SDK Core cấp, kiểm lock/wheels, bỏ phụ thuộc SDK nội bộ | SDK25 | Xong — 22/11/2026 (mã + kiểm CoreGia) | 2–4 | PR: chờ lead mở. CLI 5/5; pytest 263 passed, 0 skipped; độc lập mã 0; UI 12/12; cài sạch Windows offline đạt. MIME chờ Core; chi tiết SDK25 bên dưới |
-| | **Tổng** | | | **35–37** | |
+| 10 | Rà màn quản trị, nâng SDK và phân loại D2 | MAN | Xong phần engine / Chờ Core D2 — 02/12/2026 | 2–4 | PR: chờ lead mở. Gói 0.2.0; không có màn/thao tác quản trị để bật. Pytest 267 passed; CLI 5/5; UI 12/12; 4 ảnh; chi tiết bên dưới |
+| | **Tổng** | | | **37–41** | |
+
+## MAN — thực hiện 02/12/2026, PR: chờ lead mở
+
+**Kết luận: Đạt phần engine theo nhánh phân loại (b) của phiếu MAN; trình
+soạn Cài đặt bước D2 tiếp tục Chờ Core. Không có màn quản trị nào được bật.**
+Đã kiểm bằng Core giả (CoreGia); chưa nối Core thật. Gói 0.2.0, SDK kiểm 2.8.0,
+tương thích `>=2.7.0 <3.0.0`; không commit/push.
+
+Phân loại sau khi đọc mẫu AI-15, khai D2, toàn bộ UI và Python:
+
+| Thành phần | Loại / nơi sử dụng | Kết quả MAN |
+|---|---|---|
+| `ui/tham_so.js`: ô đích, nhãn ô đích, bộ nhóm, kiểm nguồn KL | Cài đặt bước `excel.toan_ven@1` trong quy trình/module | Giữ nguyên; chờ cửa nhúng D2 |
+| `ui/tham_so.js`: khuôn đọc bảng, khuôn cột, tiền tệ | Cài đặt bước `excel.doc_bang@1` trong quy trình/module | Giữ nguyên; chờ cửa nhúng D2 |
+| `ui/du_lieu.js`, `ui/kieu_dang.js` | Kiểm dữ liệu/bố cục của D2 | Giữ nguyên bytes; test băm hồi quy |
+| Màn cấu hình/trạng thái engine, hàm quản trị Python | Không có; engine không cấu hình/ngăn/dịch vụ ngoài | Không khai `giao_dien_quan_tri`/`thao_tac_quan_tri`; không thêm thao tác giả |
+
+SDK 2.7/2.8 có tham số `doi_tuong`/`danh_sach` và màn quản trị, chưa có cửa
+nạp trình soạn D2 tùy biến vào bước. Do đó không chuyển điểm vào D2 thành
+`hienThi`, không đổi CSS nhúng đang có, không thay tham số JSON chuỗi bằng
+kiểu mới. Kiểm quản trị qua `CoreGia.chay_thao_tac`, lỗi/quá hạn dịch vụ,
+signal và quét tĩnh tài nguyên màn quản trị: **không áp dụng**, vì không có
+thao tác/màn quản trị được khai. Bộ UI D2 hiện hành vẫn kiểm CAS, lỗi đọc/lưu,
+trần, không mạng/XSS và dữ liệu xuất chạy thật qua CoreGia.
+
+Đã làm:
+
+- Nâng minor 0.1.3 → 0.2.0 trong manifest, `__init__`, README và test đầu ra;
+  không đổi `chay.py`, hai năng lực, tham số hay lock/wheels.
+- Chuyển nguyên bản `KHAI-SDK-2.1.json` ra `e_kiem_excel/LUU-TRU/MAN/`;
+  SHA-256 giữ `c13cac36753383fc6ae32abbd674ba3c5a677e1873ffa9bbc7bf2bd18558f096`.
+- Dựng `.venv` trong worktree, cài SDK 2.8.0 và ba wheel runtime offline.
+  SHA SDK khớp tệp phát hành: `070700e4690643d48e4a1a20d9e69b9d9b201c0b35a15942c562197398149598`.
+  Công cụ pytest 9.1.1 và năm dependency được chép từ bản đã cài trên máy vào
+  venv (không mạng, không bật system-site-packages); không thêm vào gói/lock.
+- Cập nhật script cài máy sạch Windows/Linux dùng wheel SDK 2.8.0 và băm mới;
+  không gọi hàm riêng hoặc khóa `__version__` SDK.
+- SDK 2.8.0 đã nhận MIME `.xlsm` chữ hoa/thường; cập nhật kỳ vọng test cũ,
+  thêm hai ca từ chối `text/plain` với `LOAI_TEP_KHONG_NHAN`. Không sửa runtime
+  hoặc danh sách MIME của engine. Ghi nhận SDK25/MIME dưới đây là lịch sử.
+- README có mục “Màn quản trị trên Core — MAN”; CHANGELOG, NGUON và bảng băm
+  27 tệp được cập nhật. Bốn ảnh DEMO mới và `ket-qua.json` ở `docs/anh-man/`,
+  rộng 1180 px/hẹp 390 px cho cả hai chế độ; không tràn ngang, đã xem ảnh.
+
+Kết quả kiểm thật trên Windows x64, Python 3.13.14, SDK 2.8.0:
+
+```text
+.venv\Scripts\python -B -m kho_tri_thuc_sdk.thu e_kiem_excel/goi/e_kiem_excel
+  5/5 [ĐẠT]; mã thoát 0; gói 0.2.0.
+.venv\Scripts\python -B -m pytest e_kiem_excel/tests -q
+  267 passed in 7.28s; 0 skipped; mã thoát 0.
+.venv\Scripts\python -B e_kiem_excel/tests/kiem_doc_lap.py
+  [ĐẠT] AST, cây gói, import cô lập; CoreGia 5/5 DEMO XONG; mã thoát 0.
+node --test e_kiem_excel/tests/ui/tham_so.test.mjs
+  12 passed, 0 failed, 0 skipped; mã thoát 0.
+node e_kiem_excel/tests/ui/chup_man.mjs
+  4 ảnh DEMO D2 chờ Core, không tràn ngang, nút kiểm DOM thật đạt; mã thoát 0.
+cmd.exe /d /c e_kiem_excel\tests\KIEM-MAY-SACH.cmd
+  Cài sạch SDK 2.8.0 + ba thư viện offline; SHA 27/27; dependency đạt;
+  CLI 5/5 và kiểm độc lập đạt; mã thoát 0.
+sh -n e_kiem_excel/tests/kiem_may_sach.sh
+  Không lỗi cú pháp; mã thoát 0; chưa chạy Linux.
+.venv\Scripts\python -B _chung/cong-cu/sinh_danh_muc_engine.py --kiem
+  Mã thoát 1: danh mục chung chưa cập nhật; chờ lead sinh khi tích hợp.
+git diff --check
+  Không lỗi; mã thoát 0.
+```
+
+Lệch khỏi phiếu / quyết định tạm: áp dụng đúng nhánh (b), không tự chế cửa D2.
+Không có năng lực mới. Không sửa `_chung/**` theo phạm vi MAN; lead cần sinh
+lại danh mục engine sau khi gộp manifest mới (chi tiết mục Cần Core).
+Chưa chạy Linux trên máy này; script Linux chỉ kiểm cú pháp, không coi là CI đã chạy.
+
+Thời gian thực tế: **12:38–12:47 ngày 02/12/2026, 9 phút (~0,15 giờ)**;
+ước tính phiếu: **2–4 giờ**. Ít hơn ước tính vì engine chỉ có D2, không có
+màn/thao tác quản trị cần chuyển. Cần Core / Chờ Anh: cửa D2 và MIME Core
+thật như mục dưới; không có câu chặn mới cần Anh trả lời.
 
 ## SDK25 — thực hiện 22/11/2026, PR: chờ lead mở
 
@@ -78,6 +156,20 @@ câu chặn mới cần Anh trả lời.
 - Phụ lục A, hai chỗ lệch nhỏ so với mã gốc (nhóm 6 xét cả nhãn dòng; `dai|rong|cao` khớp chứa chuỗi): EX-2 báo kết quả đo, Anh duyệt nếu muốn chặt hơn.
 
 ## Cần Core
+- **MAN (02/12/2026) — D2 tiếp tục chờ, thay ghi nhận TS-EX về vị trí khai:**
+  hai chế độ của `ui/tham_so.js` dùng ở Cài đặt bước `excel.toan_ven@1` và
+  `excel.doc_bang@1` trong màn quy trình/module. Cần cửa khai/nạp trình soạn
+  theo năng lực, cấp tham số bước, callback đọc/lưu có quyền/CAS, phiên bản
+  bước và sheet từ tệp mẫu. SDK 2.7/2.8 chưa có cửa này; không dùng
+  `giao_dien_quan_tri` thay thế. Khai dự kiến được giữ nguyên tại
+  `e_kiem_excel/LUU-TRU/MAN/KHAI-SDK-2.1.json`; ba tệp UI giữ trong gói.
+- **MAN — MIME:** SDK 2.8.0 đã nhận `.xlsm` `macroEnabled.12` và
+  `macroenabled.12` qua cả đầu vào gửi kèm/tải riêng; lỗi SDK25 không còn
+  tái hiện. Vẫn chờ xác nhận MIME/quyền trên Core thật; không tuyên bố đã nối.
+- **MAN — việc lead khi tích hợp:** manifest đổi phiên bản nên danh mục chung
+  cần sinh lại bằng `python _chung/cong-cu/sinh_danh_muc_engine.py`. Phiếu MAN
+  cấm sửa `_chung/**`, nên worktree này không ghi danh mục. Lead sinh/commit
+  danh mục cùng PR sau khi gộp các engine; không có năng lực/chuỗi mẫu mới.
 - **SDK25 (22/11/2026) — MIME, thay ghi nhận EX0-SDK-02:** SDK 2.5.0 vẫn
   từ chối MIME `.xlsm` chứa `macroEnabled.12` do CoreGia tự gán, trả
   `DAU_VAO_KHONG_HOP_LE`; dạng `macroenabled.12` được nhận. Đã kiểm bằng Core

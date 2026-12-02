@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import {moduleUrl,dulieu,DEMO} from './core_gia.mjs';
 const browser = process.env.KTT_TRINH_DUYET || resolve(process.env['PROGRAMFILES(X86)'] || process.env.PROGRAMFILES, 'Microsoft/Edge/Application/msedge.exe');
 const thuMuc = resolve('.venv',`chup-TS-EX-${Date.now()}`);
-const ra = resolve('e_kiem_excel/docs/anh-TS-EX');
+const ra = resolve('e_kiem_excel/docs/anh-man');
 await mkdir(thuMuc,{recursive:true}); await mkdir(ra,{recursive:true});
 const proc=spawn(browser,['--headless=new','--no-sandbox','--disable-gpu','--no-first-run','--no-default-browser-check',
   '--disable-background-networking','--disable-component-update','--disable-extensions',
@@ -35,12 +35,13 @@ try {
   for (const [ten,rong,nangLuc,thamSo] of [
     ['toan-ven-desktop',1180,'excel.toan_ven@1',DEMO],
     ['khuon-cot-desktop',1180,'excel.doc_bang@1',{khuon:'tong_quat',tien_te:'VND',khuon_cot_json:JSON.stringify(dulieu.MAU.khuon_cot_json)}],
-    ['toan-ven-mobile',390,'excel.toan_ven@1',DEMO]
+    ['toan-ven-mobile',390,'excel.toan_ven@1',DEMO],
+    ['khuon-cot-mobile',390,'excel.doc_bang@1',{khuon:'tong_quat',tien_te:'VND',khuon_cot_json:JSON.stringify(dulieu.MAU.khuon_cot_json)}]
   ]) {
     const html=`<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
       <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; img-src data:">
-      <title>DEMO TS-EX · KttCore giả</title><style>body{margin:0;padding:24px;background:#f4f6fa}header{font:14px 'Segoe UI',sans-serif;max-width:1120px;margin:auto auto 12px;color:#64758a}@media(max-width:680px){body{padding:12px}}</style>
-      <header>DEMO · Công ty DEMO Ánh Dương · 21/11/2026 · KttCore giả</header><main id="goc"></main>
+      <title>DEMO MAN · Trình soạn D2 chờ Core</title><style>body{margin:0;padding:24px;background:#f4f6fa}header{font:14px 'Segoe UI',sans-serif;max-width:1120px;margin:auto auto 12px;color:#64758a}@media(max-width:680px){body{padding:12px}}</style>
+      <header>DEMO · Công ty DEMO Ánh Dương · 02/12/2026 · Core giả · Trình soạn D2 chờ Core</header><main id="goc"></main>
       <script type="module">import nap from '${moduleUrl}';
       const KttCore={engine(ma){if(ma!=='e_kiem_excel')throw Error('Sai engine');return {};}};
       let phien=7,ts=${JSON.stringify(thamSo)};
@@ -73,7 +74,7 @@ try {
     await goi('Target.closeTarget',{targetId});
   }
   await writeFile(resolve(ra,'ket-qua.json'),JSON.stringify(kq,null,2)+'\n','utf8');
-  console.log('ĐẠT: 3 ảnh desktop/mobile, không tràn ngang, nút kiểm DOM thật hoạt động.');
+  console.log('ĐẠT: 4 ảnh desktop/mobile của D2 chờ Core, không tràn ngang, nút kiểm DOM thật hoạt động.');
 } finally {
   if(ws?.readyState===WebSocket.OPEN){await goi('Browser.close').catch(()=>{});ws.close();}
   proc.kill();

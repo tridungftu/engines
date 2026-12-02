@@ -1,0 +1,36 @@
+✔ đọc đủ phân trang; cửa sổ đúng 30 ngày, trừ cả trang đang giữ; ẩn mã (39.878ms)
+✔ lưu tất cả trường bằng CAS, giữ tiếng Việt và phiên mới (4.4905ms)
+✔ CAS xung đột: giữ nội dung, khóa lưu tới khi tải lại; không lộ lỗi kỹ thuật (4.693ms)
+✔ từ chối số ngoài trần và không gửi API (2.0579ms)
+✔ trạng thái từ engine, không suy từ công tắc; hết hạn phải báo chưa cập nhật (3.8063ms)
+✔ cấu hình mới dùng phiên null; lỗi đọc không cho ghi đè (2.4937ms)
+✔ nội dung lạ chỉ vào ô chữ, mã màn không dùng mạng hoặc thực thi HTML (1.0935ms)
+✔ KttCore giả từ chối bảng pháp nhân thiếu ngữ cảnh (1.5781ms)
+✔ lỗi riêng abbyy không làm mất hai phần khác; tải lại khôi phục (2.048ms)
+✔ lỗi riêng han_muc_ngay không làm mất hai phần khác; tải lại khôi phục (2.3616ms)
+✔ lỗi riêng chua_ro không làm mất hai phần khác; tải lại khôi phục (2.0366ms)
+✔ ngôn ngữ là ô chọn đúng enum; từ chối giá trị ngoài danh sách (2.8785ms)
+✔ Kiểm tra Hot Folder: gửi bản nháp đúng nhóm, không lưu, có thành công và thất bại (1.8595ms)
+✔ Kiểm tra Hot Folder: lỗi Core không lộ ngoại lệ, bấm lại được (0.9214ms)
+✔ Kiểm tra Tesseract: gửi bản nháp đúng nhóm, không lưu, có thành công và thất bại (0.7691ms)
+✔ Kiểm tra Tesseract: lỗi Core không lộ ngoại lệ, bấm lại được (0.5703ms)
+✔ lỗi từng trường khi nhập; số trống, thiếu thư mục, đường dẫn quá dài không gọi Core (0.9676ms)
+✔ kiểm đang chạy chặn bấm trùng; đổi ô bỏ kết quả cũ và cho kiểm lại (1.4783ms)
+✔ CAS dạng HTTP 409 và lỗi lưu thông thường không mất nội dung (2.0062ms)
+✔ Core chưa có thao tác, sai phong bì hoặc quá hạn không báo thành công giả (3.7748ms)
+✔ OCR không có ô bí mật: không đọc két, không hiện hay gửi giá trị bí mật ngoài schema (1.7653ms)
+✔ schema mọi cấp có mô tả, ví dụ; annotation không đổi hợp đồng xử lý (0.6384ms)
+✔ MAN: ba thẻ, bàn phím, CSS khai ngoài và sdk Core cấp (1.5924ms)
+✔ MAN: kiem_hot_folder đang chạy/lỗi/quá hạn không báo đạt, không gửi trùng (3.5325ms)
+✔ MAN: kiem_tesseract đang chạy/lỗi/quá hạn không báo đạt, không gửi trùng (4.1593ms)
+✔ MAN: signal hủy SDK, timer, sự kiện và bỏ phản hồi thao tác đến muộn (0.8876ms)
+✔ MAN: hủy khi đang khởi tạo không dựng lại màn hoặc tạo timer (0.3742ms)
+✔ MAN: hủy khi đang lưu không vẽ thông báo hay đọc ngăn tiếp (0.6327ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 303.1242

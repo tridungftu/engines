@@ -253,8 +253,8 @@ def test_huy_khong_ghi():
 
 def test_khong_them_nang_luc_hay_decorator_sdk_gia():
     assert len(chay.app.phieu["nang_luc"]) == 7
-    assert "thao_tac_quan_tri" not in chay.app.phieu
-    assert not hasattr(chay.app, "thao_tac_quan_tri")
+    assert chay.app.phieu["thao_tac_quan_tri"] == []
+    assert callable(chay.app.thao_tac_quan_tri)  # Cửa công khai SDK 2.7+, chưa đăng ký duyệt.
     assert "hoc_loi_ocr" not in chay.app.cau_hinh
     schema = json.loads((GOI/'cau_hinh.schema.json').read_text(encoding='utf-8'))
     assert "default" not in schema["properties"]["hoc_loi_ocr"]

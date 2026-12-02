@@ -1,6 +1,6 @@
-# Nguồn và giấy phép — SDK25, 22/11/2026
+# Nguồn và giấy phép — MAN, 02/12/2026
 
-Trạng thái hiện hành: SDK25 trên SDK 2.5.0, đủ EX-0…EX-6; các mục EX-0…EX-5 dưới đây là lịch sử
+Trạng thái hiện hành: MAN 0.2.0 kiểm trên SDK 2.8.0, đủ EX-0…EX-6; các mục EX-0…EX-5 dưới đây là lịch sử
 chuyển mã theo từng lát. Bảng tổng hợp và SHA-256 hiện hành ở cuối tệp.
 
 Chỉ dùng dữ liệu DEMO giả. EX-1 chuyển thuật toán từ nguồn đã ghim dưới đây;
@@ -11,7 +11,7 @@ không sửa nguồn tham chiếu và không thêm dependency runtime.
 | [openpyxl trên PyPI](https://pypi.org/project/openpyxl/3.1.5/) | 3.1.5 / MIT | Nạp hai workbook công thức/giá trị trong RAM; `5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2` |
 | [et_xmlfile trên PyPI](https://pypi.org/project/et-xmlfile/2.0.0/) | 2.0.0 / MIT | Dependency openpyxl; `7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa` |
 | [defusedxml trên PyPI](https://pypi.org/project/defusedxml/0.7.1/) | 0.7.1 / PSF License | openpyxl tự chọn bộ phân tích chống thực thể; `a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61` |
-| SDK kiểm trong `docs/goi-gui-engine/sdk-2.5.0/`; khi chạy Core cấp | 2.5.0 / nội bộ | `b235b513deb557f65f5a90c81e1d81e9b51799093fdaefb3bb5c5e1e954d2b55` |
+| SDK kiểm trong `docs/goi-gui-engine/sdk-2.8.0/`; khi chạy Core cấp | 2.8.0 / nội bộ | `070700e4690643d48e4a1a20d9e69b9d9b201c0b35a15942c562197398149598` |
 
 Tên wheel: `openpyxl-3.1.5-py2.py3-none-any.whl`,
 `et_xmlfile-2.0.0-py3-none-any.whl`, `defusedxml-0.7.1-py2.py3-none-any.whl`.
@@ -148,7 +148,7 @@ SHA nguồn ở đầu tệp tính với LF đúng git; test chỉ đổi CRLF�
 | `master_hd.py` 1–42, 74–627, 767–1234 | Không chuyển | Import/AI/hợp đồng/master/CLI cũ không thuộc engine |
 | Phiếu §4.1.1 | `e_kiem_excel/bo_nhom.py` | Mã mới: kiểm bộ nhóm và matcher chung |
 | Phiếu §4.2 | `e_kiem_excel/doc_tong_quat.py` | Mã mới: khuôn tổng quát, dùng chung matcher |
-| API v1, cửa công khai SDK (kiểm 2.5.0) và mẫu Hóa đơn đã ghim | `e_kiem_excel/chay.py`, `e_kiem_excel/__init__.py` | Mã nối SDK, kiểm hủy và trả tệp |
+| API v1, cửa công khai SDK (kiểm 2.8.0) và mẫu Hóa đơn đã ghim | `e_kiem_excel/chay.py`, `e_kiem_excel/__init__.py` | Mã nối SDK, kiểm hủy và trả tệp |
 | Phiếu §6 và thư viện chuẩn Python | `e_kiem_excel/nhan_dien.py` | Mã mới: chặn ZIP/XML/ô/vùng trước openpyxl |
 | Phiếu/SDK và công cụ DEMO nội bộ | `engine.json`, `README.md`, `CHANGELOG.md`, `requirements.lock`, `NGUON.md`, `demo/*.xlsx` | Metadata, hướng dẫn, dependency và dữ liệu giả |
 
@@ -191,17 +191,25 @@ Không chép thư viện UI, không nguồn ngoài hoặc dependency mới. Cấ
 không đổi các tệp Python đó. `KHAI-SDK-2.1.json` ghi hợp đồng D2 dự kiến.
 Kiểm kê sau đây đã sinh lại cho toàn bộ gói, gồm các tệp TS-EX.
 
+### MAN — 02/12/2026
+
+Gói 0.2.0 kiểm bằng SDK 2.8.0, tương thích SDK `>=2.7.0 <3.0.0`.
+Không đổi thuật toán, lock/wheels hoặc ba tệp UI TS-EX. Không có màn hay
+thao tác quản trị; UI là D2 của bước quy trình, tiếp tục chờ cửa Core.
+`KHAI-SDK-2.1.json` chuyển nguyên bytes ra `e_kiem_excel/LUU-TRU/MAN/`
+ngoài gói. Bảng băm dưới đây sinh sau cùng bằng `tests/kiem_bam_goi.py`.
+
 <!-- BAT-DAU-SHA256-EX6 -->
 
 | Tệp trong gói | Bytes | SHA-256 |
 |---|---:|---|
-| `CHANGELOG.md` | 5427 | `f0c18b41a2e97500cc0df7a13742301e60c82cac56530704ffcc1abb5966454f` |
+| `CHANGELOG.md` | 6226 | `c0a88489a8f5ea71a31a1a77ca0a3abd5b88366ec7c5b184fb21cca847b83d5d` |
 | `demo/bang-kl-DEMO.xlsx` | 4508 | `9e14f6142c32faedf1ca60a01f64a43cd3004b237cea27373ea2383d2f66d0ab` |
 | `demo/bao-gia-DEMO.xlsx` | 2048 | `ac25a7b8e36cd0fa0e5c9e67f04d23c19afbde654c21d029beb83f66ec9cffb2` |
 | `demo/gia-thanh-DEMO.xlsx` | 1811 | `010ffccbb70784a09fab3247a39e5c23425d335e9421fd50305216c16d6226bf` |
 | `demo/K1-K8-DEMO.xlsx` | 4831 | `e6da3f0932bffe5e2451a2dcb65261d24682bc1b1cb937fb211af4f8809743cb` |
 | `demo/sach-DEMO.xlsx` | 1438 | `20a53e89a4a5cb22e58879b4fa7b82a2e47e24f9914944ee3c4d831c7851da6b` |
-| `e_kiem_excel/__init__.py` | 73 | `263ee64fdff5df021cfd6a2fcf0788675b784c3aa86cc7982914690a1d51c4b1` |
+| `e_kiem_excel/__init__.py` | 73 | `a28968172e9392be83b5b942c8d1456f8132b05c7ffd2c1b024df3f544673af0` |
 | `e_kiem_excel/bao_cao.py` | 12602 | `735ae0dafabace05c7aab838de0c4d21e907d85185524b9870a222fab4c422e6` |
 | `e_kiem_excel/bo_nhom.py` | 5910 | `63ed37b33c4c2663e8aa90d0cd19643bcda3e5ef25cad21ea9b9ebabe22fcd0e` |
 | `e_kiem_excel/chay.py` | 2968 | `6abc44d461182372fcd62fd4702c77e33f5a3364319b5bf02abddfa3960194a3` |
@@ -212,9 +220,8 @@ Kiểm kê sau đây đã sinh lại cho toàn bộ gói, gồm các tệp TS-EX
 | `e_kiem_excel/nhan_dien.py` | 6696 | `9365db7e0b5094b7defa4761a00d621fe119a53c0db5a90d2f69d201c2abb6a7` |
 | `e_kiem_excel/so_do.py` | 4802 | `5be9894b22ff44c1ac3b55f8230b0aaf2f0e25f8d5381839c504fe7a801ba25b` |
 | `e_kiem_excel/tham_chieu.py` | 3712 | `820b34509482de02dde7fe3f2643ad0ee3afa09c17832ee03ddaf3755f19f19f` |
-| `engine.json` | 10399 | `272df4d88beb8e2ca9fb05006065e7f6e712030e3727e716840de53f848f019b` |
-| `KHAI-SDK-2.1.json` | 1954 | `c13cac36753383fc6ae32abbd674ba3c5a677e1873ffa9bbc7bf2bd18558f096` |
-| `README.md` | 14233 | `de49c9f35a3914dcbb76008f6e0d6b086077a6145ec5631d80b283a5e242fbc6` |
+| `engine.json` | 10399 | `95978b8916cde91304a649660308cc5f0ac9b69ce862ac18021d216e90a4bd63` |
+| `README.md` | 15729 | `f76b395e0cb31eb0b5d4d9a35d2119ff78c014bcc00126d5d86401b8ca68f622` |
 | `requirements.lock` | 566 | `199436aeaeb11a9927fe898cdc9c5dfad2ed512fc21880f522093fedd721f460` |
 | `ui/du_lieu.js` | 8960 | `185545b12d803edf4283840bab2f829dee81ca466c28642327dc30ede088ec08` |
 | `ui/kieu_dang.js` | 3157 | `a00bb04527ca52fdbf7ad913c3106353c96196ac9926f583c4f74688f58bbac8` |

@@ -1,5 +1,11 @@
 # Thay đổi
 
+## 1.1.0 — 02/12/2026 — MAN
+
+- Bật màn quản trị ba thẻ qua `ui/index.js`, SDK >=2.7.0 <3.0.0; CSS ngoài, đủ tài nguyên và cleanup theo signal.
+- Đăng ký hai thao tác kiểm nguồn sẵn có (15 giây), nhận phong bì quản trị; chuyển đọc cấu hình/ngăn UI sang API 2.7, giữ CAS và số liệu hạn mức.
+- Lưu khai dự kiến nguyên vẹn vào `LUU-TRU/MAN/` ngoài gói; kiểm bằng SDK 2.8.0 và CoreGia, Node/Chromium DEMO. Không đổi năng lực hoặc xử lý việc, lock/wheels giữ nguyên.
+
 ## 1.0.12 — 24/11/2026
 
 - OCR-10: văn bản thuần không dò bảng, không phát sinh lỗi/cảnh báo bảng ở lớp chữ, ABBYY hoặc Tesseract; dùng cờ nội bộ `giu_bang` trên đường đọc chung.

@@ -3,11 +3,11 @@
   "loai": "engine",
   "ma": "e_ocr",
   "ten": "Nhận dạng văn bản",
-  "phien_ban": "1.0.12",
+  "phien_ban": "1.1.0",
   "tuong_thich": {
     "core": ">=2.0.0 <3.0.0",
     "api": "v1",
-    "sdk": ">=2.4.0 <3.0.0"
+    "sdk": ">=2.7.0 <3.0.0"
   },
   "che_do_chay": "cuc_bo",
   "diem_vao": {
@@ -382,5 +382,26 @@
       "tep_kiem_ke": "sql/kiem_ke.json",
       "phien_ban_du_lieu": 1
     }
+  },
+  "thao_tac_quan_tri": [
+    {
+      "ma": "kiem_hot_folder",
+      "ten": "Kiểm tra Hot Folder",
+      "thoi_han_giay": 15
+    },
+    {
+      "ma": "kiem_tesseract",
+      "ten": "Kiểm tra Tesseract",
+      "thoi_han_giay": 15
+    }
+  ],
+  "giao_dien_quan_tri": {
+    "diem_vao": "ui/index.js",
+    "tai_nguyen": [
+      "ui/index.js",
+      "ui/cau_hinh.js",
+      "ui/style.css"
+    ],
+    "quyen": "admin"
   }
 }

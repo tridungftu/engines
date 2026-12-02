@@ -5,12 +5,12 @@ ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 BANH=${1:-"$ROOT/e_kiem_excel/goi/e_kiem_excel/wheels"}
 # Đổi sang đường tuyệt đối trước khi rời repo.
 BANH=$(CDPATH= cd -- "$BANH" && pwd)
-WHEEL="$ROOT/docs/goi-gui-engine/sdk-2.5.0/kho_tri_thuc_sdk-2.5.0-py3-none-any.whl"
+WHEEL="$ROOT/docs/goi-gui-engine/sdk-2.8.0/kho_tri_thuc_sdk-2.8.0-py3-none-any.whl"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONUTF8=1
 unset PYTHONPATH PYTHONHOME
 python3 -B -c 'import sys; assert sys.version_info >= (3, 11), "Cần Python từ 3.11 trở lên."'
-python3 -B -c 'import hashlib,sys; assert hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest()=="b235b513deb557f65f5a90c81e1d81e9b51799093fdaefb3bb5c5e1e954d2b55"' "$WHEEL"
+python3 -B -c 'import hashlib,sys; assert hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest()=="070700e4690643d48e4a1a20d9e69b9d9b201c0b35a15942c562197398149598"' "$WHEEL"
 TMP_DEMO=$(mktemp -d "${TMPDIR:-/tmp}/kiem-excel-DEMO-XXXXXXXX")
 # Chỉ xóa môi trường test vừa tạo, không xóa bất kỳ tệp repo nào.
 trap 'rm -rf -- "$TMP_DEMO"' EXIT

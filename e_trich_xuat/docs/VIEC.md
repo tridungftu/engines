@@ -1,5 +1,35 @@
 # VIỆC — danh sách việc duy nhất của project `e_trich_xuat`
 
+## TX-19 — Nạp Excel kết quả đã soát (15/12/2026)
+
+Bản 0.7.0, chưa mở PR theo yêu cầu. Đã triển khai và **đã kiểm bằng Core giả (CoreGia)**.
+Chưa đạt đủ cổng kiểm chung. Phiếu không ước tính giờ.
+
+- Thêm quy trình một bước `trich.doc_excel_ket_qua@1` cho hai nút nạp HD/PL theo TX19-1.
+  Dùng bộ E1 do trình soạn hiện có của module cung cấp. Không sửa module hoặc gọi AI.
+  Dùng chung đường xuất và năm trường trả về. Danh mục sinh lại kèm chuỗi mẫu theo AGENTS.
+- Theo TX19-2, E1 chưa có kiểu riêng nên giữ `van_ban`, chưa chuyển kiểu như hậu kiểm.
+  Phải giữ trang Nguồn để đối chiếu bộ và khôi phục metadata. Đánh dấu `nguon.nguon`
+  là `nap_excel`. Không lấy phản hồi AI, giữ khóa bắt buộc `phan_hoi_ai` với giá trị null.
+- Vòng 2 kiểm cả hai tệp DEMO lưu lại bằng openpyxl. Tệp lưu nguyên khớp toàn bộ
+  kết quả vòng tròn. Tệp sửa D2 chỉ đổi giá trị TT-01 thành DEMO-002. Đã kiểm thêm
+  ô số, ô bị lược, ô chỉ giữ định dạng, hàng trống cuối bảng và chuỗi chung nhiều đoạn.
+- Kiểm 18/18 ca TX-19 đạt trên Mac, SDK 2.8.0. CLI 5/6, mã thoát 1 do C-TX-06
+  (hậu kiểm thiếu hồ sơ phụ, DANG_CHAY). Nạp bằng `nap_ho_so_demo` rồi chạy
+  `CoreGia.chay_thu_demo` được 6/6 XONG. Kiểm độc lập đạt.
+- Pytest 569 đạt, 0 bỏ qua, 2 lỗi mở cổng máy chủ giả 127.0.0.1 trong test_tx6_http
+  do sandbox chặn bind. Mẫu DOCX trong test cố định mã hệ điều hành tạo ZIP theo Windows
+  để khớp từng byte trên Mac/Linux. Không sửa bản vàng. Màn quản trị giữ nguyên, chỉ
+  cập nhật phiên bản kiểm kê, không chụp lại ảnh.
+
+### Cần Core
+
+Schema chung v1 bắt buộc có dẫn chứng nếu giá trị khác null. TX-19 yêu cầu giữ
+giá trị khi thiếu dẫn chứng. Chỉ đường nạp Excel chấp nhận ngoại lệ này, buộc
+`can_soat=true` và thêm “Không có dẫn chứng trong tệp nạp”. JSON của trường hợp
+này không đạt ràng buộc minItems của schema v1. Cần thống nhất ngoại lệ với Core
+trước khi bên nhận kiểm nghiêm theo schema. Không sửa contract hay nới bước xuất cũ.
+
 ## LX-TX — lock chung và wheel Linux (28/11/2026)
 
 **Trạng thái: đạt phạm vi LX-TX; CLI SDK chung còn C-TX-06 đã có. PR: chờ lead mở.**

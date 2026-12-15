@@ -62,6 +62,7 @@ def goi_docx(noi_dung=None, *, numbering=None, styles=None, them=None, raw_xml=N
     with zipfile.ZipFile(f, "w") as z:
         for ten, v in ds.items():
             i = zipfile.ZipInfo(ten, date_time=(2026, 10, 30, 0, 0, 0))
+            i.create_system = 0  # Mẫu vàng được tạo trên Windows, kể cả khi kiểm trên Mac/Linux.
             i.compress_type = nen
             z.writestr(i, v.encode("utf-8") if isinstance(v, str) else v)
     return f.getvalue()

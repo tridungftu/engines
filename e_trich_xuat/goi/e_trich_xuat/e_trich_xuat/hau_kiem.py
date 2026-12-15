@@ -328,7 +328,10 @@ def _vi_tri_dung(v, nguon):
     return (nguon != "docx" or v["loai"] == "doan" and v["so_trang"] is None and v["hop"] is None)
 
 
-def kiem_bang(phong_bi):
+THIEU_DAN_CHUNG = "Không có dẫn chứng trong tệp nạp"
+
+
+def kiem_bang(phong_bi, *, nap_excel=False):
     """Bộ kiểm đề xuất bằng Python; chưa phải schema contract đã duyệt."""
     ma = "KET_QUA_KHONG_HOP_LE"
     raw = _json_co_tran(phong_bi, ma)
@@ -366,7 +369,8 @@ def kiem_bang(phong_bi):
                  and _ds_chu(r["kiem_tra_logic"]) and isinstance(r["dan_chung"], list), ma)
             _can(r["can_soat"] == bool(r["ly_do"]) and all(x in r["ly_do"] for x in r["kiem_tra_logic"]), ma)
             _can(r["gia_tri"] is not None or r["can_soat"], ma)
-            _can(r["gia_tri"] is None or bool(r["dan_chung"]), ma)
+            _can(r["gia_tri"] is None or bool(r["dan_chung"])
+                 or (nap_excel and r["can_soat"] and THIEU_DAN_CHUNG in r["ly_do"]), ma)
             for q in r["dan_chung"]:
                 _can(_chu(q["cau"]) and type(q["bat_dau"]) is int and type(q["ket_thuc"]) is int
                      and 0 <= q["bat_dau"] < q["ket_thuc"]

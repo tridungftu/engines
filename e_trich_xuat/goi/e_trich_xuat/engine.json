@@ -3,7 +3,7 @@
   "loai": "engine",
   "ma": "e_trich_xuat",
   "ten": "Trích thông tin hợp đồng",
-  "phien_ban": "0.6.0",
+  "phien_ban": "0.7.0",
   "tuong_thich": {
     "core": ">=2.0.0 <3.0.0",
     "api": "v1",
@@ -167,6 +167,63 @@
       },
       "huy_duoc": true,
       "tham_so": []
+    },
+    {
+      "ma": "trich.doc_excel_ket_qua@1",
+      "ten": "Đọc Excel kết quả trích đã soát",
+      "nhan": [
+        "tep"
+      ],
+      "tra": "truong",
+      "gioi_han": {
+        "tep_toi_da_mib": 20,
+        "mime": [
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        ],
+        "thoi_han_giay": 120
+      },
+      "huy_duoc": true,
+      "tham_so": [
+        {
+          "ma": "bo_tham_so_json",
+          "ten": "Bộ tham số đã ghim của việc (JSON)",
+          "kieu": "van_ban",
+          "mac_dinh": ""
+        },
+        {
+          "ma": "bam_bo_tham_so",
+          "ten": "Mã kiểm tra snapshot bộ tham số",
+          "kieu": "van_ban",
+          "mac_dinh": ""
+        }
+      ],
+      "truong_ra": [
+        {
+          "ma": "tep_json",
+          "ten": "Tệp JSON",
+          "kieu": "tep"
+        },
+        {
+          "ma": "tep_excel",
+          "ten": "Tệp Excel",
+          "kieu": "tep"
+        },
+        {
+          "ma": "so_tham_so",
+          "ten": "Số tham số",
+          "kieu": "so"
+        },
+        {
+          "ma": "so_can_soat",
+          "ten": "Số cần soát",
+          "kieu": "so"
+        },
+        {
+          "ma": "co_can_cu",
+          "ten": "Có căn cứ",
+          "kieu": "co_khong"
+        }
+      ]
     }
   ],
   "loai_du_lieu_rieng": [
@@ -311,6 +368,18 @@
       "tham_so": {}
     },
     {
+      "nang_luc": "trich.doc_excel_ket_qua@1",
+      "ten": "Nạp lại Excel kết quả DEMO",
+      "dau_vao": {
+        "loai": "tep",
+        "tep_demo": "demo/DEMO-ket-qua.xlsx"
+      },
+      "tham_so": {
+        "bo_tham_so_json": "{\"cac_dong\":[{\"bat_buoc\":\"\",\"bk\":\"\",\"dung\":true,\"loai_tru\":\"\",\"luon_cloud\":false,\"ma\":\"TT-01\",\"mo_ta\":\"Số hợp đồng DEMO\",\"muc\":2,\"nhom\":\"Thông tin DEMO\",\"tk\":\"\"},{\"bat_buoc\":\"\",\"bk\":\"\",\"dung\":true,\"loai_tru\":\"\",\"luon_cloud\":false,\"ma\":\"TT-02\",\"mo_ta\":\"Giá trị hợp đồng, giữ nguyên đơn vị\",\"muc\":2,\"nhom\":\"Thông tin DEMO\",\"tk\":\"\"},{\"bat_buoc\":\"\",\"bk\":\"\",\"dung\":false,\"loai_tru\":\"\",\"luon_cloud\":false,\"ma\":\"TT-03\",\"mo_ta\":\"Dòng DEMO ngừng dùng, vẫn giữ trong snapshot\",\"muc\":2,\"nhom\":\"Thông tin DEMO\",\"tk\":\"\"}],\"loai_hop_dong\":\"HD_DEMO\",\"module\":\"crm_demo\",\"phien_ban\":1,\"phien_ban_bo\":\"DEMO-1\",\"quy_tac\":[{\"dieu_kien\":\"\",\"doi_chieu\":\"TT-02\",\"kieu\":\"Có thì phải có\",\"ma_tham_so\":[\"TT-01\"]}]}",
+        "bam_bo_tham_so": "sha256:599ef178fa65953a0311d387643aca5bf2334ba544c520416e570cd3db2d50b4"
+      }
+    },
+    {
       "nang_luc": "trich.xuat_ket_qua@1",
       "ten": "Xuất đủ JSON và Excel DEMO",
       "dau_vao": {
@@ -326,7 +395,7 @@
           "bam_tep_goc": null,
           "ma_prompt": "crm_demo.trich_hd",
           "phien_ban_prompt": "DEMO-1",
-          "phien_ban_engine": "e_trich_xuat 0.6.0",
+          "phien_ban_engine": "e_trich_xuat 0.7.0",
           "ma_truong_can_trich": [
             "TT-01",
             "TT-02"

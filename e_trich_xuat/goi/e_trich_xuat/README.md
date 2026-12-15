@@ -1,4 +1,4 @@
-# Trích thông tin hợp đồng — bản 0.6.0 (SDK ≥ 2.7.0)
+# Trích thông tin hợp đồng — bản 0.7.0 (SDK ≥ 2.7.0)
 
 LX-TX: lock dùng chung Windows/Linux; ba wheel biên dịch Linux ở
 `../../wheels-linux/`, ngoài gói Windows. Công cụ đóng gói của lead thay
@@ -13,6 +13,29 @@ Gói công bố **`trich.doc_docx@1`** (`tep` DOCX → `van_ban_tai_lieu`) và
 Đã đăng ký **`trich.hau_kiem@1`** (`tra_loi_ai` → `bang_trich_xuat`) và
 **`trich.xuat_ket_qua@1`** (`bang_trich_xuat` → `truong` tĩnh).
 Phần đã chạy test: **đã kiểm bằng Core giả (CoreGia)**; chưa nối Core thật.
+
+## Nạp Excel đã soát — TX-19
+
+Admin gắn quy trình một bước `trich.doc_excel_ket_qua@1` vào nút
+`nap_tham_so_hd_excel` hoặc `nap_tham_so_pl_excel`. Dùng trình soạn bộ tham số
+của module như bước chuẩn bị trích. Truyền `bo_tham_so_json` bắt buộc và
+`bam_bo_tham_so` tùy chọn. Engine luôn đối chiếu băm bộ với trang Nguồn.
+
+1. Mở tệp .xlsx từ bước xuất. Giữ nguyên tiêu đề, trang Nguồn, mã, tên,
+   kiểu và thứ tự các dòng. E1 hiện xuất kiểu `van_ban` chưa chuyển.
+2. Sửa Giá trị, Đơn vị nguyên văn, Cần soát (`true` hoặc `false`), Ghi chú
+   và trang Dẫn chứng. Giữ mã có số 0 đầu ở dạng văn bản. Ô trống hoặc
+   chữ `null` được hiểu là thiếu giá trị. Chỉ dùng VND. Không nhập công thức.
+3. Nạp tệp tối đa 20 MiB, giải nén tối đa 50 MiB, mỗi trang tối đa 2.000
+   dòng dữ liệu, cả tệp tối đa 500.000 nút XML. Bộ E1 tối đa 200 mã dùng.
+   Nhận lại JSON và Excel cùng ba trường tổng hợp như bước xuất, không gọi AI.
+
+JSON ghi `nguon.nguon = "nap_excel"` để giữ thông tin nguồn gốc.
+`phan_hoi_ai` là `null`. Dẫn chứng chỉ được kiểm cấu trúc và độ dài,
+chưa đối chiếu tài liệu gốc. Khi thiếu dẫn chứng cho giá trị, engine giữ
+giá trị và buộc soát với lý do “Không có dẫn chứng trong tệp nạp”.
+Riêng dòng này không qua được điều kiện `minItems: 1` của schema chung v1.
+Không dùng bước xuất lần nữa cho trường hợp này, hãy bổ sung dẫn chứng rồi nạp lại.
 
 ## Chuẩn bị yêu cầu AI — TX-2
 

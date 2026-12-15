@@ -23,7 +23,7 @@ def test_phieu_man_va_thanh_phan_cho_core():
     phieu = json.loads((GOI / "engine.json").read_text(encoding="utf-8"))
     assert kiem_phieu(phieu, GOI) == []
     assert [n["ma"] for n in phieu["nang_luc"]] == [
-        "trich.doc_docx@1", "trich.chuan_bi@1", "trich.hau_kiem@1", "trich.xuat_ket_qua@1"]
+        "trich.doc_docx@1", "trich.chuan_bi@1", "trich.hau_kiem@1", "trich.xuat_ket_qua@1", "trich.doc_excel_ket_qua@1"]
     assert phieu["tuong_thich"]["sdk"] == ">=2.7.0 <3.0.0"
     assert phieu["cau_hinh"] == {"schema": "cau_hinh.schema.json"}
     assert "ngan_du_lieu" not in phieu and "du_lieu" not in phieu

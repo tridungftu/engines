@@ -58,6 +58,11 @@ def tao_app():
         from .xuat import xuat_ket_qua
         return xuat_ket_qua(viec)
 
+    @app.nang_luc("trich.doc_excel_ket_qua@1")
+    def nap_excel(viec):
+        from .doc_excel import doc_excel
+        return doc_excel(viec)
+
     return app
 
 

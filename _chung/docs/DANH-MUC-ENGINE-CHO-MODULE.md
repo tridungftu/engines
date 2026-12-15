@@ -2,11 +2,11 @@
 
 *Tệp **sinh tự động** bằng `python _chung/cong-cu/sinh_danh_muc_engine.py` từ `engine.json` của mọi gói; không sửa tay. Muốn đổi ghi chú hay chuỗi mẫu: sửa `GHI_CHU`/`CHUOI` trong script rồi chạy lại. Kiểm tự động trên GitHub báo đỏ khi tệp chưa cập nhật theo `engine.json` hoặc một chuỗi mẫu nối sai.*
 
-*Phiên bản gói lúc sinh: `e_ocr` 1.1.0, `e_hoi_ai` 0.14.0, `e_mask` 1.7.0, `e_trich_xuat` 0.6.0, `e_hoa_don` 1.2.0, `e_kiem_excel` 0.2.0, `e_phan_luong` 0.1.0, `e_doi_chieu` 0.10.0, `e_tra_cuu` 0.3.0.*
+*Phiên bản gói lúc sinh: `e_ocr` 1.1.0, `e_hoi_ai` 0.14.0, `e_mask` 1.7.0, `e_trich_xuat` 0.7.0, `e_hoa_don` 1.2.0, `e_kiem_excel` 0.2.0, `e_phan_luong` 0.1.0, `e_doi_chieu` 0.10.0, `e_tra_cuu` 0.3.0.*
 
 ## 1. Kết luận
 
-- **9 engine, 45 năng lực.** Tất cả mới **kiểm bằng Core giả (CoreGia)**, chưa nối Core thật, nên chưa engine nào "SẴN SÀNG". Module lập trình và test bằng dữ liệu DEMO.
+- **9 engine, 46 năng lực.** Tất cả mới **kiểm bằng Core giả (CoreGia)**, chưa nối Core thật, nên chưa engine nào "SẴN SÀNG". Module lập trình và test bằng dữ liệu DEMO.
 - **Module không gọi engine.** Module khai **nút** trong phiếu module. Admin tạo **quy trình** (chuỗi bước engine) gắn vào nút trên Core. Kết quả bước cuối về **ngăn** của module.
 - Tải gói: mục **Releases** của repo `tridungftu/engines`; chọn bản có tệp `<engine>-<phiên bản gói>.zip` khớp cột "Gói" dưới đây. Mỗi bản có `SHA256SUMS.txt`, `DANH-SACH-GOI.json`, `HUONG-DAN-CAI-NGHIEM-THU.md` và wheel SDK.
 
@@ -15,7 +15,7 @@
 | `e_ocr` | Nhận dạng văn bản | 1.1.0 | 3 | PDF scan, ảnh → chữ có vị trí, văn bản thuần, Word giữ bảng | ABBYY trước, Tesseract dự phòng; ABBYY thật chưa chạy thử |
 | `e_hoi_ai` | Hỏi AI | 0.14.0 | 4 | Hỏi AI về tài liệu có trích dẫn; bước AI giữa chuỗi của engine khác | **Chỉ Local AI**; chưa có năng lực Cloud; prompt thuộc module |
 | `e_mask` | Che định danh | 1.7.0 | 8 | Che/mở che tên, MST, địa chỉ… trước khi đưa ra ngoài | Kho bí danh tạm giữ trong bộ nhớ (mất khi khởi động lại); mở che cần `ma_yeu_cau` |
-| `e_trich_xuat` | Trích thông tin hợp đồng | 0.6.0 | 4 | Trích tham số hợp đồng theo bộ tham số của module | Bộ tham số + mã băm truyền qua Cài đặt bước |
+| `e_trich_xuat` | Trích thông tin hợp đồng | 0.7.0 | 5 | Trích tham số hợp đồng theo bộ tham số của module | Bộ tham số + mã băm truyền qua Cài đặt bước |
 | `e_hoa_don` | Đọc XML hóa đơn | 1.2.0 | 4 | Đọc XML, ZIP hóa đơn điện tử; lập bảng kê XLSX | Chưa có PDF, chưa tải cổng thuế |
 | `e_kiem_excel` | Kiểm và đọc file Excel | 0.2.0 | 2 | Kiểm toàn vẹn file Excel (K1–K8); đọc bảng nhiều tầng tiêu đề | Ô đích, bộ nhóm, khuôn cột do module truyền |
 | `e_phan_luong` | Phân luồng kiểm tra | 0.1.0 | 5 | Phân luồng kiểm tra theo khâu, ngưỡng PM/TE/SAD và chọn mẫu | Nhận JSON, Excel/CSV theo khuôn cột, chuỗi Local AI và XML/ZIP hóa đơn; ghi kết quả kiểm; trả danh sách Đỏ Excel. Màn Admin bảng tỷ lệ chờ Core (CC-5) |
@@ -59,15 +59,16 @@ Script đã kiểm mọi chuỗi dưới đây nối đúng `nhan`/`tra` trong `
 | 6 | Hỏi AI về hợp đồng Word | `trich.doc_docx@1` → `ai.hoi_tai_lieu@1` | như trên |
 | 7 | Trích tham số hợp đồng Word | `trich.doc_docx@1` → `trich.chuan_bi@1` → `ai.hoi_theo_yeu_cau@1` → `trich.hau_kiem@1` → `trich.xuat_ket_qua@1` | tệp JSON, tệp Excel, số tham số, số ô cần soát, có căn cứ |
 | 8 | Trích tham số hợp đồng PDF | `ocr.doc_tai_lieu@1` → `trich.chuan_bi@1` → `ai.hoi_theo_yeu_cau@1` → `trich.hau_kiem@1` → `trich.xuat_ket_qua@1` | như trên |
-| 9 | Đọc một hóa đơn XML | `hoa_don.doc_xml@2` | các trường hóa đơn (số, ngày, MST, tiền…) |
-| 10 | Đọc gói ZIP hóa đơn | `hoa_don.doc_zip@1` | số tệp, đọc được, lỗi, trùng… |
-| 11 | Phân luồng kiểm tra hóa đơn XML/ZIP theo khâu | `hoa_don.doc_xml@2` / `hoa_don.doc_zip@1` → `audit.phan_luong_hoa_don@1` | luồng, lý do, số đếm, tổng tiền Đỏ, tệp JSON, mã lượt và băm |
-| 12 | Lập bảng kê XLSX | `hoa_don.doc_xml@2` / `hoa_don.doc_zip@1` → `hoa_don.bang_ke_xlsx@1` | tệp bảng kê + số đếm |
-| 13 | Kiểm toàn vẹn file Excel | `excel.toan_ven@1` | số cờ Cao/Trung bình, ô đích, báo cáo Excel, JSON |
-| 14 | Đọc bảng Excel (BOQ, hồ sơ đợt, báo giá…) | `excel.doc_bang@1` | sheet, số dòng, giá trị HĐ, giá trị đề nghị, JSON |
-| 15 | Che tệp Word/Excel bằng Local AI, giữ định dạng | `mask.chuan_bi_tep_ai_cuc_bo@1` → `ai.hoi_mask_cuc_bo@1` → `mask.hau_kiem_tep_giu_dinh_dang@1` | tệp đã che, mã yêu cầu, phần còn sót, kiểm tiền/ngày |
-| 16 | Đối chiếu bản ký | `doi_chieu.nhan_cap@1` → `doi_chieu.so_van_ban@1` → `doi_chieu.phat_hien_sua_tay@1` → `doi_chieu.chuan_bi_ai@1` → `ai.hoi_theo_yeu_cau@1` → `doi_chieu.phan_loai_diem_lech@1` → `doi_chieu.xuat_ket_qua@1` | kết luận, số điểm nghiêm trọng, đề nghị chặn, JSON, PDF |
-| 17 | Tra cứu tài liệu | `tra_cuu.nhan_yeu_cau@1` → `tra_cuu.cat_doan@1` → `tra_cuu.chuan_bi_ai@1` → `ai.hoi_theo_yeu_cau@1` → `tra_cuu.phan_loai_tai_lieu@1` / `tra_cuu.phan_tich_cau_hoi@1` / `tra_cuu.xep_hang_lai@1` / `tra_cuu.soan_tra_loi@1` → `tra_cuu.xuat_ket_qua@1` | trả lời, nhãn, tầng, có căn cứ, có mâu thuẫn, cần duyệt, JSON |
+| 9 | Nạp Excel kết quả trích đã soát | `trich.doc_excel_ket_qua@1` | tệp JSON, tệp Excel, số tham số, số ô cần soát, có căn cứ |
+| 10 | Đọc một hóa đơn XML | `hoa_don.doc_xml@2` | các trường hóa đơn (số, ngày, MST, tiền…) |
+| 11 | Đọc gói ZIP hóa đơn | `hoa_don.doc_zip@1` | số tệp, đọc được, lỗi, trùng… |
+| 12 | Phân luồng kiểm tra hóa đơn XML/ZIP theo khâu | `hoa_don.doc_xml@2` / `hoa_don.doc_zip@1` → `audit.phan_luong_hoa_don@1` | luồng, lý do, số đếm, tổng tiền Đỏ, tệp JSON, mã lượt và băm |
+| 13 | Lập bảng kê XLSX | `hoa_don.doc_xml@2` / `hoa_don.doc_zip@1` → `hoa_don.bang_ke_xlsx@1` | tệp bảng kê + số đếm |
+| 14 | Kiểm toàn vẹn file Excel | `excel.toan_ven@1` | số cờ Cao/Trung bình, ô đích, báo cáo Excel, JSON |
+| 15 | Đọc bảng Excel (BOQ, hồ sơ đợt, báo giá…) | `excel.doc_bang@1` | sheet, số dòng, giá trị HĐ, giá trị đề nghị, JSON |
+| 16 | Che tệp Word/Excel bằng Local AI, giữ định dạng | `mask.chuan_bi_tep_ai_cuc_bo@1` → `ai.hoi_mask_cuc_bo@1` → `mask.hau_kiem_tep_giu_dinh_dang@1` | tệp đã che, mã yêu cầu, phần còn sót, kiểm tiền/ngày |
+| 17 | Đối chiếu bản ký | `doi_chieu.nhan_cap@1` → `doi_chieu.so_van_ban@1` → `doi_chieu.phat_hien_sua_tay@1` → `doi_chieu.chuan_bi_ai@1` → `ai.hoi_theo_yeu_cau@1` → `doi_chieu.phan_loai_diem_lech@1` → `doi_chieu.xuat_ket_qua@1` | kết luận, số điểm nghiêm trọng, đề nghị chặn, JSON, PDF |
+| 18 | Tra cứu tài liệu | `tra_cuu.nhan_yeu_cau@1` → `tra_cuu.cat_doan@1` → `tra_cuu.chuan_bi_ai@1` → `ai.hoi_theo_yeu_cau@1` → `tra_cuu.phan_loai_tai_lieu@1` / `tra_cuu.phan_tich_cau_hoi@1` / `tra_cuu.xep_hang_lai@1` / `tra_cuu.soan_tra_loi@1` → `tra_cuu.xuat_ket_qua@1` | trả lời, nhãn, tầng, có căn cứ, có mâu thuẫn, cần duyệt, JSON |
 
 **Lưu ý:**
 - **Mask:**
@@ -280,7 +281,7 @@ Loại dữ liệu riêng: `yeu_cau_ai`, `van_ban_tai_lieu`, `tra_loi_ai`, `van_
 | `trang_thai_ma_yeu_cau` | Trạng thái yêu cầu | văn bản |
 | `tra_loi_ai_da_mo_json` | Trả lời AI đã mở JSON | văn bản |
 
-### e_trich_xuat — Trích thông tin hợp đồng (gói 0.6.0)
+### e_trich_xuat — Trích thông tin hợp đồng (gói 0.7.0)
 
 Loại dữ liệu riêng: `van_ban_tai_lieu`, `yeu_cau_ai`, `tra_loi_ai`, `bang_trich_xuat`. Số việc đồng thời: 1.
 
@@ -317,6 +318,27 @@ Loại dữ liệu riêng: `van_ban_tai_lieu`, `yeu_cau_ai`, `tra_loi_ai`, `bang
 
 - **Nhận:** `bang_trich_xuat` → **Trả:** `truong` (ghép được vào cột ngăn)
 - **Giới hạn:** tệp ≤ 20 MiB; thời hạn 120 giây; hủy được: có
+- **Trường trả ra (ghép vào cột ngăn của module):**
+
+| Mã | Tên | Kiểu |
+|---|---|---|
+| `tep_json` | Tệp JSON | tệp |
+| `tep_excel` | Tệp Excel | tệp |
+| `so_tham_so` | Số tham số | số |
+| `so_can_soat` | Số cần soát | số |
+| `co_can_cu` | Có căn cứ | có/không |
+
+#### `trich.doc_excel_ket_qua@1` — Đọc Excel kết quả trích đã soát
+
+- **Nhận:** `tep` → **Trả:** `truong` (ghép được vào cột ngăn)
+- **Giới hạn:** tệp ≤ 20 MiB; thời hạn 120 giây; loại tệp: `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`; hủy được: có
+- **Cài đặt bước:**
+
+| Mã | Tên | Kiểu | Bắt buộc | Mặc định | Lựa chọn / trần |
+|---|---|---|---|---|---|
+| `bo_tham_so_json` | Bộ tham số đã ghim của việc (JSON) | văn bản | không | trống | — |
+| `bam_bo_tham_so` | Mã kiểm tra snapshot bộ tham số | văn bản | không | trống | — |
+
 - **Trường trả ra (ghép vào cột ngăn của module):**
 
 | Mã | Tên | Kiểu |

@@ -1,6 +1,17 @@
 # Nguồn gói TX-1 / TX-2 / TX-3 / TX-3b
 
-## MAN — nguồn hiện hành, 02/12/2026
+## TX-19 — 0.7.0 ngày 15/12/2026
+
+Bộ đọc dùng zipfile và ElementTree của Python. Kiểm hợp đồng bằng jsonschema đã ghim.
+Mẫu DEMO dựng bằng cac_sheet và write_xlsx từ ví dụ xuất trong phiếu.
+
+| Tệp | SHA-256 |
+|---|---|
+| `e_trich_xuat/doc_excel.py` | `203d6c7797aaf1e6ad7d4a56c74aeb7c9e192eae032c2988b377c70a79105a54` |
+| `demo/DEMO-ket-qua.xlsx` | `47608b6a8cf4f676013fa7b51d3832a72b76d92870d2fd4b8e71377137d90221` |
+| `e_trich_xuat/tests/test_doc_excel.py` | `ca14e03d85c97971b61e1db5a432a6f125a9e3b3a8c6a8b6dfc4fbfcc7778dc6` |
+
+## MAN — nguồn, 02/12/2026
 
 Gói **0.6.0** dùng SDK do Core cấp, đã kiểm với wheel **2.8.0** trong
 `docs/goi-gui-engine/sdk-2.8.0/` và SHA256SUMS đi kèm. Khoảng manifest
@@ -138,10 +149,10 @@ Hai tệp mẫu ngăn trong gói không được sửa, kể cả để đổi x
 
 | Tệp | SHA-256 |
 |---|---|
-| `CHANGELOG.md` | `cd1502f34bdb76fe323af300c5e428b3d4b7a70f6fcaf6e6dc3c70145a261d61` |
+| `CHANGELOG.md` | `202c8c5fd9c7b993605c662e2af7234df9dd46d899c136cbaf9ea7f84d72b3c9` |
 
 | `cau_hinh.schema.json` | `d169a619f7968469ddc25422e793b9e4b5ec83caa420b4a8f8fdc4eb1e6ba9de` |
-| `CHANGELOG.md` | `cd1502f34bdb76fe323af300c5e428b3d4b7a70f6fcaf6e6dc3c70145a261d61` |
+| `CHANGELOG.md` | `202c8c5fd9c7b993605c662e2af7234df9dd46d899c136cbaf9ea7f84d72b3c9` |
 | `contract/van_ban_tai_lieu.schema.json` | `81a4e0852004e3fac5ee7e2ed23d07b5d704decaeecc2bce170dafd56042b977` |
 | `contract/yeu_cau_ai.schema.json` | `36933e5ec293ff8eed64350a47df37e719f1fadd615e67b37b5a3891b7756d4d` |
 | `demo/DEMO-hop-dong.docx` | `22030fe7fa1a65384e696b3fdfdd9506cca22fac7f268000d579d208cb8ec471` |
@@ -150,14 +161,14 @@ Hai tệp mẫu ngăn trong gói không được sửa, kể cả để đổi x
 | `e_trich_xuat/__init__.py` | `132fde790e8e65934171f4d441cfd174ede92d8944e80c8ccdb23d8c5093f126` |
 | `e_trich_xuat/LUU-TRU/TX-7/cau_hinh.py` | `7fa55d80426ddfe67359009b1a8cde02ef2a85984ad0bad9658442cec75e2252` |
 | `e_trich_xuat/cau_truc.py` | `1a44e428a8dc2e1e5a5d52524baaafa12e6dddc6e1dc026b17cc519470760459` |
-| `e_trich_xuat/chay.py` | `88ebb26106b48bbbe4bd725b350342750e657c315fee6706db9248866c5bcc61` |
+| `e_trich_xuat/chay.py` | `5b08e845d4c822154c5b7fe3e3290d1e40d329df6fb9a23590196b6243042e34` |
 | `e_trich_xuat/docx.py` | `4290748070f8d5a8deee8a051c9ccdb384b1cb3ee8780e833d2781e5f84f1653` |
 | `e_trich_xuat/LUU-TRU/TX-7/ngan.py` | `2a2d7468e034717c93e15385833209026c56e59b6007e23c538d4a31125947e0` |
 | `e_trich_xuat/tham_so.py` | `2106cece109ca86272e94717abd6b6e6e0489e95c0ac49f33c0f71fa617cbc12` |
 | `e_trich_xuat/tich_hop.py` | `26fa7299a3a2d992bfdeb44536031a367b06f1ad20b6575818332edbb2463d1a` |
-| `engine.json` | `23eef859bcaa84724f03a22c94d5a231604cf5a630d97ae4c99f3141b8fbf0ab` |
+| `engine.json` | `4391187cae4036d40f4f264ac26420f20627db1456f15e44cbd9fff49c2d2e6d` |
 | `e_trich_xuat/LUU-TRU/TX-7/KHAI-SDK-2.1.json` | `9dc34efb03293ab8f314d4b7610c60bff5dc231835cb733c4add06bbc4741619` |
-| `README.md` | `6c210af5231f25b38722aad04a426d68b2e9343e2d4335bc1bbdcd5bd2eff6ed` |
+| `README.md` | `dc7e89a2703140ba6e7b7742aa1bf5d3125889103964828dd7c4b6bbcd00051f` |
 | `requirements.lock` | `026bf692635d589fcbb230e13d89ac9613a5950575cc3292a8f9e8f8499671be` |
 | `ui/cau_hinh.js` | `0463ad5f41cbb26622eb11187e4d587d01071d2b19eeb6dbdecb46103454ff6e` |
 
@@ -167,19 +178,19 @@ Hai tệp mẫu ngăn trong gói không được sửa, kể cả để đổi x
 |---|---|
 | `e_trich_xuat/LUU-TRU/TX-7/ngan.py` | `2a2d7468e034717c93e15385833209026c56e59b6007e23c538d4a31125947e0` |
 | `e_trich_xuat/LUU-TRU/TX-7/cau_hinh.py` | `7fa55d80426ddfe67359009b1a8cde02ef2a85984ad0bad9658442cec75e2252` |
-| `e_trich_xuat/tests/test_goi.py` | `259b2758d216eac9f683ba43c81275270f98953c7ff4c3e8d496253f005420bc` |
+| `e_trich_xuat/tests/test_goi.py` | `2cd782167e793951177b6420d1c32f684516d589207c289a6cededd5ea47e169` |
 
-| `e_trich_xuat/tests/test_goi.py` | `259b2758d216eac9f683ba43c81275270f98953c7ff4c3e8d496253f005420bc` |
+| `e_trich_xuat/tests/test_goi.py` | `2cd782167e793951177b6420d1c32f684516d589207c289a6cededd5ea47e169` |
 | `e_trich_xuat/tests/test_ngan_cau_hinh.py` | `d95b96a7932f6cb5c6e534b21e1400937b29608705c95f3894b623c9e2ba3d13` |
-| `e_trich_xuat/tests/test_docx.py` | `da9f46457b135d1085be447dc953bb5b86f22e91e39d8b0b94c4d50ec0babf28` |
-| `e_trich_xuat/tests/test_chuan_bi.py` | `e1c721d80c0ac54513fab3b58d64305f3a906447f83a9fe059572a255bb7bd6f` |
+| `e_trich_xuat/tests/test_docx.py` | `223cac2cf38efea0ac595390c8afcfe099c2a6301c36da2a0a0efeb0697d1999` |
+| `e_trich_xuat/tests/test_chuan_bi.py` | `e697089d6b2e694a65a0b00b55743612b784b351987ef757eb6a1f0d2410f4f4` |
 | `e_trich_xuat/tests/test_cong_sdk.py` | `065c8fd3003da0d0ee486e20ebb3f72b48539e991822c7a899af5836634748c8` |
 | `e_trich_xuat/LUU-TRU/TX-7/chay_demo_voi_ngan_gia.py` | `01158473b3a466637814088c58b08b10c02ea22531b45c4239831cce2a2c5bc2` |
 | `e_trich_xuat/tests/requirements.lock` | `c3e1a435ede212a2b290d6f423ee32d48e2667dc52d1336e91f11deca6466da8` |
 | `e_trich_xuat/docs/TX-1-PHAM-VI.md` | `ddf797115058e114d79cddb17547740416c27003c28b5b7396c7c15149e97850` |
-| `e_trich_xuat/docs/VIEC.md` | `2c43f2d860458f5177b490fec1696331d2d4b119c3f5f8de11f07fb022233787` |
+| `e_trich_xuat/docs/VIEC.md` | `7bc73b2cbb236b503cac4f4cb423ad42b27ef1f815d25506fe7aca69d29c54ab` |
 
-| `e_trich_xuat/docs/VIEC.md` | `2c43f2d860458f5177b490fec1696331d2d4b119c3f5f8de11f07fb022233787` |
+| `e_trich_xuat/docs/VIEC.md` | `7bc73b2cbb236b503cac4f4cb423ad42b27ef1f815d25506fe7aca69d29c54ab` |
 
 
 ## Nguồn và phạm vi TX-3 — chưa đăng ký runtime
@@ -233,13 +244,13 @@ Chi tiết review tại `../../docs/TX-3-REVIEW.md`; bằng chứng/lệnh/giờ
 | `e_trich_xuat/ma-nguon/vendor/review/xlsx_mini.py` | `a29ed16811637daa756fcb2640557ec817734d3d2ee617c30deca51d3799857b` |
 | `_chung/contract/tra_loi_ai.schema.json` | `5ff270d3b997c5d5498be0f2b29cd851ad06cf8dbff81dab571b8eaaf97ca76f` |
 | `contract/tra_loi_ai.schema.json` | `5ff270d3b997c5d5498be0f2b29cd851ad06cf8dbff81dab571b8eaaf97ca76f` |
-| `e_trich_xuat/hau_kiem.py` | `d2212553a215ca1fa047c4d81f99b806c08c9b0ff03ae4150b6ed7174efde6f3` |
+| `e_trich_xuat/hau_kiem.py` | `47685d4c6947366ac19eafcfc7e8a6e258a8ccd8e2b68d8942c1d38bc20fba48` |
 | `e_trich_xuat/kiem_tra.py` | `17a988f374d591b7d1b9b6ef31c8b86faf6352c3a53025c6701ee4d4c767fcf9` |
 | `e_trich_xuat/logic.py` | `66f6befde686bc3d86cb234889a61af0655d4c92b7b1be09e86d177fcb152950` |
 | `e_trich_xuat/xlsx_mini.py` | `b139d90d6adb186d658ad00f7970f7647f351178a035459b0913cf4298edc5e3` |
-| `e_trich_xuat/xuat.py` | `a4cc1ff456b1235ff01ecd010f588eb89e04ce2dd6eefa7b6fc856e8dc0f431c` |
+| `e_trich_xuat/xuat.py` | `fc5b83baecc18df15a34bc4829714eb38cfc20503df812f938de0335175458fd` |
 | `e_trich_xuat/tests/mau_tx3.py` | `bf877e267ea9ce83a7fec22e5be619aa93d75129d437d5d5982293fb7a6792e5` |
-| `e_trich_xuat/tests/test_hau_kiem.py` | `ac5568e78e7669bdafb02c99bcf284a0f47caec60c4b32325b458ee4000d7ac1` |
+| `e_trich_xuat/tests/test_hau_kiem.py` | `0963b8e40b11515b9fe772fd37a5ba84de9b87dc1f50f5583cab82e244a31fac` |
 | `e_trich_xuat/tests/test_xuat.py` | `cb8f926ec94213dbb3d0a8a13dc4f86956422e05bccc4d409919de41f8907c35` |
 | `e_trich_xuat/docs/TX-3-REVIEW.md` | `a1e35601bdd9e7dfe7aa2a6232430d808929666ce7b4bd25b3156cb8a5832b38` |
 
@@ -319,10 +330,10 @@ Chi tiết review tại `../../docs/TX-3-REVIEW.md`; bằng chứng/lệnh/giờ
 | `docs/goi-gui-engine/sdk-2.2.0/kho_tri_thuc_sdk-2.2.0-py3-none-any.whl` | `0294ec69148313784e233913d60d402efdede4c14a44ff2fe424344839534984` |
 | `e_trich_xuat/cong-cu/README.md` | `bc696a733b958096eab0ad48712ff6c2bcef798894f10248e10b50357d8c9192` |
 | `e_trich_xuat/docs/CHANGELOG.md` | `2c8a8a16277d15215b36160df2fd7731290b2435838e76ab4d9baa997d64b2e5` |
-| `CHANGELOG.md` | `cd1502f34bdb76fe323af300c5e428b3d4b7a70f6fcaf6e6dc3c70145a261d61` |
+| `CHANGELOG.md` | `202c8c5fd9c7b993605c662e2af7234df9dd46d899c136cbaf9ea7f84d72b3c9` |
 
 | `cau_hinh.schema.json` | `d169a619f7968469ddc25422e793b9e4b5ec83caa420b4a8f8fdc4eb1e6ba9de` |
-| `CHANGELOG.md` | `cd1502f34bdb76fe323af300c5e428b3d4b7a70f6fcaf6e6dc3c70145a261d61` |
+| `CHANGELOG.md` | `202c8c5fd9c7b993605c662e2af7234df9dd46d899c136cbaf9ea7f84d72b3c9` |
 | `contract/bang_trich_xuat.schema.json` | `f36314d7e3958281966a5c4c24ca3cd9a01df507d7a07d0b96a0aebafe4ea82f` |
 | `contract/tra_loi_ai.schema.json` | `5ff270d3b997c5d5498be0f2b29cd851ad06cf8dbff81dab571b8eaaf97ca76f` |
 | `contract/van_ban_tai_lieu.schema.json` | `81a4e0852004e3fac5ee7e2ed23d07b5d704decaeecc2bce170dafd56042b977` |
@@ -333,18 +344,18 @@ Chi tiết review tại `../../docs/TX-3-REVIEW.md`; bằng chứng/lệnh/giờ
 | `demo/README.md` | `1832b57855397f8618590ccc8100c4232ea515da65405a4d35109dcd885b37d2` |
 | `e_trich_xuat/__init__.py` | `132fde790e8e65934171f4d441cfd174ede92d8944e80c8ccdb23d8c5093f126` |
 | `e_trich_xuat/cau_truc.py` | `1a44e428a8dc2e1e5a5d52524baaafa12e6dddc6e1dc026b17cc519470760459` |
-| `e_trich_xuat/chay.py` | `88ebb26106b48bbbe4bd725b350342750e657c315fee6706db9248866c5bcc61` |
+| `e_trich_xuat/chay.py` | `5b08e845d4c822154c5b7fe3e3290d1e40d329df6fb9a23590196b6243042e34` |
 | `e_trich_xuat/demo.py` | `117ea143d6d286516ee39408b11229279da522bb8cbfbe030750eaf875d155e0` |
 | `e_trich_xuat/docx.py` | `4290748070f8d5a8deee8a051c9ccdb384b1cb3ee8780e833d2781e5f84f1653` |
-| `e_trich_xuat/hau_kiem.py` | `d2212553a215ca1fa047c4d81f99b806c08c9b0ff03ae4150b6ed7174efde6f3` |
+| `e_trich_xuat/hau_kiem.py` | `47685d4c6947366ac19eafcfc7e8a6e258a8ccd8e2b68d8942c1d38bc20fba48` |
 | `e_trich_xuat/kiem_tra.py` | `17a988f374d591b7d1b9b6ef31c8b86faf6352c3a53025c6701ee4d4c767fcf9` |
 | `e_trich_xuat/logic.py` | `66f6befde686bc3d86cb234889a61af0655d4c92b7b1be09e86d177fcb152950` |
 | `e_trich_xuat/tham_so.py` | `2106cece109ca86272e94717abd6b6e6e0489e95c0ac49f33c0f71fa617cbc12` |
 | `e_trich_xuat/tich_hop.py` | `26fa7299a3a2d992bfdeb44536031a367b06f1ad20b6575818332edbb2463d1a` |
 | `e_trich_xuat/xlsx_mini.py` | `b139d90d6adb186d658ad00f7970f7647f351178a035459b0913cf4298edc5e3` |
-| `e_trich_xuat/xuat.py` | `a4cc1ff456b1235ff01ecd010f588eb89e04ce2dd6eefa7b6fc856e8dc0f431c` |
-| `engine.json` | `23eef859bcaa84724f03a22c94d5a231604cf5a630d97ae4c99f3141b8fbf0ab` |
-| `README.md` | `6c210af5231f25b38722aad04a426d68b2e9343e2d4335bc1bbdcd5bd2eff6ed` |
+| `e_trich_xuat/xuat.py` | `fc5b83baecc18df15a34bc4829714eb38cfc20503df812f938de0335175458fd` |
+| `engine.json` | `4391187cae4036d40f4f264ac26420f20627db1456f15e44cbd9fff49c2d2e6d` |
+| `README.md` | `dc7e89a2703140ba6e7b7742aa1bf5d3125889103964828dd7c4b6bbcd00051f` |
 | `requirements.lock` | `026bf692635d589fcbb230e13d89ac9613a5950575cc3292a8f9e8f8499671be` |
 | `ui/cau_hinh.js` | `0463ad5f41cbb26622eb11187e4d587d01071d2b19eeb6dbdecb46103454ff6e` |
 | `e_trich_xuat/LUU-TRU/TX-7/cau_hinh.py` | `7fa55d80426ddfe67359009b1a8cde02ef2a85984ad0bad9658442cec75e2252` |
@@ -358,20 +369,20 @@ Chi tiết review tại `../../docs/TX-3-REVIEW.md`; bằng chứng/lệnh/giờ
 | `e_trich_xuat/tests/kiem_e6.py` | `a8986f410a07e9e5f60c92ca32694baa7032fff6d6f47600498d7620daa02990` |
 | `e_trich_xuat/tests/kiem_may_sach.py` | `02d0493f0df7cb4189b1ab24133474496b5370c52093dc85b2cb35c0ff4ef4f1` |
 | `e_trich_xuat/tests/kiem_may_sach.sh` | `600a87981a00f93b5ae1b2512d3f233937890adb737cf205008d94865178708a` |
-| `e_trich_xuat/tests/mau_docx.py` | `28c34a8f9b5d3d728f6b8306273cee1b2862f6a7e7e5261a0dad505578443afc` |
+| `e_trich_xuat/tests/mau_docx.py` | `8e55e294666c3d03d2f09f2187aaebe70184e08421bcc2fba569f463960d064e` |
 | `e_trich_xuat/tests/mau_tx3.py` | `bf877e267ea9ce83a7fec22e5be619aa93d75129d437d5d5982293fb7a6792e5` |
 | `e_trich_xuat/tests/requirements.lock` | `c3e1a435ede212a2b290d6f423ee32d48e2667dc52d1336e91f11deca6466da8` |
 | `e_trich_xuat/tests/tao_demo_e6.py` | `5908b0e7b22101601cfbaece37bb2c7a3b242062f6fbb0efd68e41d86d5c9760` |
-| `e_trich_xuat/tests/test_chuan_bi.py` | `e1c721d80c0ac54513fab3b58d64305f3a906447f83a9fe059572a255bb7bd6f` |
+| `e_trich_xuat/tests/test_chuan_bi.py` | `e697089d6b2e694a65a0b00b55743612b784b351987ef757eb6a1f0d2410f4f4` |
 | `e_trich_xuat/tests/test_cong_cu_tx6.py` | `e627564bd44cd1555fff63af66b41d92cbf8fb9f5b6556c85e525f54cfa4f3fb` |
 | `e_trich_xuat/tests/test_cong_sdk.py` | `065c8fd3003da0d0ee486e20ebb3f72b48539e991822c7a899af5836634748c8` |
 | `e_trich_xuat/tests/test_dang_ky_tx3b.py` | `f49f8592496e1898977e1d834cc511fbbc9dcd6c4fd342deb73fca74c7756701` |
-| `e_trich_xuat/tests/test_docx.py` | `da9f46457b135d1085be447dc953bb5b86f22e91e39d8b0b94c4d50ec0babf28` |
+| `e_trich_xuat/tests/test_docx.py` | `223cac2cf38efea0ac595390c8afcfe099c2a6301c36da2a0a0efeb0697d1999` |
 | `e_trich_xuat/tests/test_e6.py` | `d2a8e5783a69de379de72a0868452b1c681dd85ef526210744713ee76756df85` |
-| `e_trich_xuat/tests/test_goi.py` | `259b2758d216eac9f683ba43c81275270f98953c7ff4c3e8d496253f005420bc` |
+| `e_trich_xuat/tests/test_goi.py` | `2cd782167e793951177b6420d1c32f684516d589207c289a6cededd5ea47e169` |
 
-| `e_trich_xuat/tests/test_goi.py` | `259b2758d216eac9f683ba43c81275270f98953c7ff4c3e8d496253f005420bc` |
-| `e_trich_xuat/tests/test_hau_kiem.py` | `ac5568e78e7669bdafb02c99bcf284a0f47caec60c4b32325b458ee4000d7ac1` |
+| `e_trich_xuat/tests/test_goi.py` | `2cd782167e793951177b6420d1c32f684516d589207c289a6cededd5ea47e169` |
+| `e_trich_xuat/tests/test_hau_kiem.py` | `0963b8e40b11515b9fe772fd37a5ba84de9b87dc1f50f5583cab82e244a31fac` |
 | `e_trich_xuat/tests/test_ngan_cau_hinh.py` | `d95b96a7932f6cb5c6e534b21e1400937b29608705c95f3894b623c9e2ba3d13` |
 | `e_trich_xuat/tests/test_nguon_tx6.py` | `40ca034d920a35504e9968dca31eafe6b23d34be281bcb80e65273002a165cbd` |
 | `e_trich_xuat/tests/test_tx5_ban_giao.py` | `48a09d3976df29942ba6ca0a03effe117cbd12a46f8954a4d67bf94ba5b1cfc7` |
@@ -451,7 +462,7 @@ chuẩn hóa CRLF→LF; ảnh/wheel/DOCX/XLSX băm nguyên bytes.
 | `docs/goi-gui-engine/sdk-2.8.0/kho_tri_thuc_sdk-2.8.0-py3-none-any.whl` | `070700e4690643d48e4a1a20d9e69b9d9b201c0b35a15942c562197398149598` |
 | `ui/index.js` | `b460cbf73f0e24cb3dc19d30b77dca2c210a55d6d0a8d44bb38fcd42494db361` |
 | `ui/quan_tri.css` | `8aed188250669d0531bdf9e7adce2c7c9011e5d4df3c4cf9659e2549641b6502` |
-| `e_trich_xuat/tests/test_man.py` | `6e90d9a6dad4c589c64de3bf956da4f719981f3d6b5de34c13fc7dd303e28ece` |
+| `e_trich_xuat/tests/test_man.py` | `2f11b2c70ba64bf1b8dc4dbad9665b0db8e2bb03221651f3bb0d6ffca1201190` |
 | `e_trich_xuat/tests/ui/cau_hinh.test.mjs` | `5ca02a18243ec60a3d244fe31ed7062ae918c9ea4d6fe0dd89a9da2f99b93d59` |
 | `e_trich_xuat/tests/ui/man.test.mjs` | `4bf69da98b4779dcf728472ce4ff6e48ae2c865046ff15d12f9aa898729e2176` |
 | `e_trich_xuat/tests/ui/dung_anh_man.mjs` | `2933a978ed3c0ebb4157f079c8893ca5d7da0807dc54417d3156d4c46169316d` |
@@ -460,7 +471,7 @@ chuẩn hóa CRLF→LF; ảnh/wheel/DOCX/XLSX băm nguyên bytes.
 | `e_trich_xuat/docs/anh-man/demo.js` | `b08b6e41819844fdfa4f8782bb97d68532d35cabb1e6bba809cc0f316def03ef` |
 | `e_trich_xuat/docs/anh-man/index.html` | `e6265f2b77f67e2a2b2d6ce0ab04001a1646be4c587964a766e8081c81098688` |
 | `e_trich_xuat/docs/anh-man/khung.css` | `2f82930989f288497548e4cb5ceba84a121ba091f6093b10bdb0404ccc8e66d5` |
-| `e_trich_xuat/docs/anh-man/kiem_ke.json` | `d99bc52e6daa4d9b2a7f2e74d8694ef36b3ded3723258e00e64f3adb27fccc5b` |
+| `e_trich_xuat/docs/anh-man/kiem_ke.json` | `0f740432da524d70979154dede2765eaf17b990d7d038058eebd806444c20a11` |
 | `e_trich_xuat/docs/anh-man/MAN-chua-cau-hinh.png` | `7871a9e255d9d502ae3d98be079ecbe38a81224eaa1b257e653c15100355db4f` |
 | `e_trich_xuat/docs/anh-man/MAN-hep.png` | `a4e97e0b8fdc3d7ff097a344dda7388f60f62e95ace390ed3ae0a80e6a330b76` |
 | `e_trich_xuat/docs/anh-man/MAN-loi-doc.png` | `e787399bac17f6e1e575ccd4aa1276ff6994a24ca50ed89a87cbcdeec56e7476` |

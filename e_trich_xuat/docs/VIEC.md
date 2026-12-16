@@ -1,5 +1,7 @@
 # VIỆC — danh sách việc duy nhất của project `e_trich_xuat`
 
+TX-20 (16/12/2026) — 0.7.1, chưa mở PR. Đã định vị lại 41/41 câu DEMO, 0/37 ô cần soát ở bước kiểm ô, đã kiểm bằng Core giả (CoreGia). Vòng 2 đã kiểm riêng tiền tố phiên bản, cả hai mẫu Excel TX-19 đạt. Pytest đạt 589/591 (sandbox chặn 2 ca HTTP cục bộ), CLI đạt 5/6 (C-TX-06), kiểm độc lập đạt.
+
 ## TX-19 — Nạp Excel kết quả đã soát (15/12/2026)
 
 Bản 0.7.0, chưa mở PR theo yêu cầu. Đã triển khai và **đã kiểm bằng Core giả (CoreGia)**.

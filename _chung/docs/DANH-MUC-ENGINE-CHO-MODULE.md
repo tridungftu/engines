@@ -2,7 +2,7 @@
 
 *Tệp **sinh tự động** bằng `python _chung/cong-cu/sinh_danh_muc_engine.py` từ `engine.json` của mọi gói; không sửa tay. Muốn đổi ghi chú hay chuỗi mẫu: sửa `GHI_CHU`/`CHUOI` trong script rồi chạy lại. Kiểm tự động trên GitHub báo đỏ khi tệp chưa cập nhật theo `engine.json` hoặc một chuỗi mẫu nối sai.*
 
-*Phiên bản gói lúc sinh: `e_ocr` 1.1.0, `e_hoi_ai` 0.14.0, `e_mask` 1.7.0, `e_trich_xuat` 0.7.0, `e_hoa_don` 1.2.0, `e_kiem_excel` 0.2.0, `e_phan_luong` 0.1.0, `e_doi_chieu` 0.10.0, `e_tra_cuu` 0.3.0.*
+*Phiên bản gói lúc sinh: `e_ocr` 1.1.0, `e_hoi_ai` 0.14.0, `e_mask` 1.7.0, `e_trich_xuat` 0.7.1, `e_hoa_don` 1.2.0, `e_kiem_excel` 0.2.0, `e_phan_luong` 0.1.0, `e_doi_chieu` 0.10.0, `e_tra_cuu` 0.3.0.*
 
 ## 1. Kết luận
 
@@ -15,7 +15,7 @@
 | `e_ocr` | Nhận dạng văn bản | 1.1.0 | 3 | PDF scan, ảnh → chữ có vị trí, văn bản thuần, Word giữ bảng | ABBYY trước, Tesseract dự phòng; ABBYY thật chưa chạy thử |
 | `e_hoi_ai` | Hỏi AI | 0.14.0 | 4 | Hỏi AI về tài liệu có trích dẫn; bước AI giữa chuỗi của engine khác | **Chỉ Local AI**; chưa có năng lực Cloud; prompt thuộc module |
 | `e_mask` | Che định danh | 1.7.0 | 8 | Che/mở che tên, MST, địa chỉ… trước khi đưa ra ngoài | Kho bí danh tạm giữ trong bộ nhớ (mất khi khởi động lại); mở che cần `ma_yeu_cau` |
-| `e_trich_xuat` | Trích thông tin hợp đồng | 0.7.0 | 5 | Trích tham số hợp đồng theo bộ tham số của module | Bộ tham số + mã băm truyền qua Cài đặt bước |
+| `e_trich_xuat` | Trích thông tin hợp đồng | 0.7.1 | 5 | Trích tham số hợp đồng theo bộ tham số của module | Bộ tham số + mã băm truyền qua Cài đặt bước |
 | `e_hoa_don` | Đọc XML hóa đơn | 1.2.0 | 4 | Đọc XML, ZIP hóa đơn điện tử; lập bảng kê XLSX | Chưa có PDF, chưa tải cổng thuế |
 | `e_kiem_excel` | Kiểm và đọc file Excel | 0.2.0 | 2 | Kiểm toàn vẹn file Excel (K1–K8); đọc bảng nhiều tầng tiêu đề | Ô đích, bộ nhóm, khuôn cột do module truyền |
 | `e_phan_luong` | Phân luồng kiểm tra | 0.1.0 | 5 | Phân luồng kiểm tra theo khâu, ngưỡng PM/TE/SAD và chọn mẫu | Nhận JSON, Excel/CSV theo khuôn cột, chuỗi Local AI và XML/ZIP hóa đơn; ghi kết quả kiểm; trả danh sách Đỏ Excel. Màn Admin bảng tỷ lệ chờ Core (CC-5) |
@@ -281,7 +281,7 @@ Loại dữ liệu riêng: `yeu_cau_ai`, `van_ban_tai_lieu`, `tra_loi_ai`, `van_
 | `trang_thai_ma_yeu_cau` | Trạng thái yêu cầu | văn bản |
 | `tra_loi_ai_da_mo_json` | Trả lời AI đã mở JSON | văn bản |
 
-### e_trich_xuat — Trích thông tin hợp đồng (gói 0.7.0)
+### e_trich_xuat — Trích thông tin hợp đồng (gói 0.7.1)
 
 Loại dữ liệu riêng: `van_ban_tai_lieu`, `yeu_cau_ai`, `tra_loi_ai`, `bang_trich_xuat`. Số việc đồng thời: 1.
 

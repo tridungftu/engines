@@ -12,7 +12,7 @@ import re
 from kho_tri_thuc_sdk.engine import LoiDuongTruyen, LoiNghiepVu
 
 from .cau_truc import build_structure, doc_tai_lieu
-from .kiem_tra import kiem_o
+from .kiem_tra import kiem_o_va_dem
 from .logic import kiem_tra_logic, kiem_quy_tac_bo
 from .tham_so import (BAM, MA, bam_bytes, chon_tham_so, doc_bo, doc_json,
                       json_bytes, kiem_hoi_them)
@@ -239,12 +239,15 @@ def hau_kiem(viec, *, phien_ban_engine="e_trich_xuat 0.3.0"):
     data = _kiem_du_lieu(ai, hs["ma_truong_can_trich"])
     viec.tien_do(20, "Đã kiểm hồ sơ đối chiếu đã ghim.")
     bang, cho_logic = [], {}
+    so_dinh_vi_lai = 0
     trong = {"gia_tri": None, "don_vi": None, "ghi_chu": None, "trich_dan": []}
     for p in params:
         viec.kiem_huy()
         ma = p["ma"]
         o = data.get(ma, trong)
-        ck = kiem_o(o, hs["tai_lieu"], hs["cau_truc"], bo_sot=ma not in data and ai["du_lieu"] is not None)
+        ck, so_cau = kiem_o_va_dem(o, hs["tai_lieu"], hs["cau_truc"],
+                                   bo_sot=ma not in data and ai["du_lieu"] is not None)
+        so_dinh_vi_lai += so_cau
         bang.append({"ma": ma, "ten": p["ten"], "kieu": "van_ban", "kieu_da_chuyen": False,
                      **ck, "nguyen_van": o["gia_tri"], "don_vi_nguyen_van": o["don_vi"],
                      "ghi_chu": o["ghi_chu"], "phan_hoi_ai": deepcopy(data.get(ma)),
@@ -283,6 +286,10 @@ def hau_kiem(viec, *, phien_ban_engine="e_trich_xuat 0.3.0"):
         "canh_bao": (["Chưa phân trang Word; vị trí theo đoạn/Điều/Khoản."]
                      if hs["tai_lieu"]["nguon_doc"] == "docx" else []),
     }}
+    if so_dinh_vi_lai:
+        kq["bang_trich_xuat"]["canh_bao"].append(
+            f"Đã tự định vị lại {so_dinh_vi_lai} câu dẫn chứng do AI ghi sai hoặc thiếu vị trí ký tự. "
+            "Nội dung câu khớp nguyên văn.")
     kiem_bang(kq)
     viec.tien_do(100, "Đã hậu kiểm từng ô của bảng kết quả.")
     viec.kiem_huy()

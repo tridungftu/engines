@@ -1,4 +1,4 @@
-# Trích thông tin hợp đồng — bản 0.7.0 (SDK ≥ 2.7.0)
+# Trích thông tin hợp đồng — bản 0.7.1 (SDK ≥ 2.7.0)
 
 LX-TX: lock dùng chung Windows/Linux; ba wheel biên dịch Linux ở
 `../../wheels-linux/`, ngoài gói Windows. Công cụ đóng gói của lead thay
@@ -74,7 +74,8 @@ Khuôn draft 2020-12 dùng `$defs`, bắt buộc đúng mọi mã được chọ
 `gia_tri, don_vi, ghi_chu, trich_dan` trong mỗi ô. Dẫn chứng gồm `cau`
 nguyên văn và offset Unicode `[bat_dau, ket_thuc)` trong đúng toàn văn;
 không dùng byte/UTF-16 hoặc bịa trang. Chưa có căn cứ thì giá trị `null`,
-dẫn chứng `[]`. Chuẩn bị chưa chứng nhận kết quả model; TX-3 kiểm lại từng ô.
+dẫn chứng `[]`. Hậu kiểm giữ vị trí đúng và tìm lại câu nguyên văn khi
+AI ghi sai hoặc thiếu vị trí.
 
 | Giới hạn TX-2 | Giá trị |
 |---|---:|
@@ -203,6 +204,14 @@ Payload có offset `unicode` theo code point Python; `dau_kiem_tam_e6`
 chỉ là dấu kiểm tạm đối chiếu E6. `phan_hoi_ai` **chỉ kiểm toán**, có thể
 chứa dẫn chứng giả/nội dung tài liệu: module không hiển thị mặc định và
 không ghép cột từ đây. Dữ liệu chuẩn là `gia_tri` và `dan_chung` đã kiểm.
+
+Từ TX-20, nếu câu không rỗng xuất hiện đúng một lần thì dùng vị trí đó.
+Nếu câu lặp, chỉ chọn lần gần `bat_dau` nhất khi mốc này là số nguyên
+và không có hai lần gần nhất cách đều. So khớp tuyệt đối, giữ nguyên
+chữ hoa, dấu và khoảng trắng. Câu không xác định được vẫn khiến ô cần soát.
+Mỗi bảng có câu được định vị lại sẽ có một cảnh báo tổng số câu.
+Việc định vị lại tự nó không khiến ô cần soát. Giá trị vẫn phải có
+nguyên văn trong câu đã kiểm. Trang và hộp OCR lấy theo vị trí đã kiểm.
 
 Hậu kiểm giữ `kieu=van_ban`, `kieu_da_chuyen=false` vì snapshot E1 chưa
 khai quy tắc chuyển kiểu. Không tự đoán tiền/ngày hoặc tính TT-21.

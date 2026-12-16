@@ -127,7 +127,7 @@ def quet_man(ten, nguon):
 def test_manifest_tai_nguyen_va_quet_tinh():
     phieu = json.loads((GOI / "engine.json").read_text(encoding="utf-8"))
     assert kiem_phieu(phieu, GOI) == []
-    assert phieu["phien_ban"] == "0.7.0"
+    assert phieu["phien_ban"] == "0.7.1"
     assert phieu["tuong_thich"]["sdk"] == ">=2.7.0 <3.0.0"
     assert phieu["thao_tac_quan_tri"] == [{"ma": "soan_bo_tham_so", "ten": "Nhập và kiểm bộ tham số E1", "thoi_han_giay": 30}]
     man = phieu["giao_dien_quan_tri"]

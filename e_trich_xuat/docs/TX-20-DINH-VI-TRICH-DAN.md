@@ -57,3 +57,8 @@ Lệnh nào không chạy được trong sandbox thì ghi "chưa chạy được
 ## Giả định tạm
 - TX20-1: Định vị lại theo nguyên văn tuyệt đối không giảm độ chặt, vì giá trị vẫn phải nằm trong câu cắt đúng từ tài liệu. Nếu Core/Anh muốn mọi câu định vị lại phải `can_soat`, chỉ cần thêm lý do ở bước 1, không đổi cấu trúc.
 - TX20-2: Khi câu lặp và cách đều, không đoán. Ô đó vẫn cần soát.
+
+## Vòng 2 (lead, 16/12)
+Lead chạy lại ngoài sandbox: 589 đạt, 2 lỗi `test_doc_excel.py::test_luu_lai_bang_phan_mem_bang_tinh`. Nguyên nhân: 2 tệp DEMO TX-19 lưu `phien_ban_engine` "e_trich_xuat 0.7.0", còn bản so sánh sinh bằng 0.7.1.
+1. Lead duyệt sửa thêm `e_trich_xuat/tests/test_doc_excel.py` (tệp test thứ 6). Sửa test để không phụ thuộc phiên bản: so sánh mọi khóa trừ `phien_ban_engine`, và kiểm riêng `phien_ban_engine` bắt đầu bằng "e_trich_xuat ". Không sửa 2 tệp DEMO `du_lieu_tx19`, không sửa mã `doc_excel.py`.
+2. Tự kiểm lại đủ các lệnh trên.

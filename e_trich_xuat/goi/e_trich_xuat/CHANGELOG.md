@@ -1,5 +1,9 @@
 # Thay đổi
 
+## 0.7.1 — 16/12/2026, TX-20
+
+- Hậu kiểm tìm lại câu đúng nguyên văn khi AI ghi sai hoặc thiếu vị trí. Câu lặp chỉ được chọn khi có một vị trí gần nhất với mốc bắt đầu hợp lệ. Bảng cảnh báo tổng số câu đã định vị lại.
+
 ## 0.7.0 — 15/12/2026, TX-19
 
 - Thêm `trich.doc_excel_ket_qua@1` và tệp DEMO. Nạp kết quả Excel đã soát, kiểm bộ tham số và xuất lại JSON, Excel cùng số đếm. Không gọi AI.

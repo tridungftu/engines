@@ -60,8 +60,9 @@ def test_luu_lai_bang_phan_mem_bang_tinh(ten, gia_tri):
     goc, _ = nap(ghi(cac_sheet(BANG)))
     next(r for r in goc["bang"] if r["ma"] == "TT-01")["gia_tri"] = gia_tri
     b, raw = nap(mau.read_bytes())
-    assert b == goc
-    assert nap(raw)[0] == goc
+    assert b["phien_ban_engine"].startswith("e_trich_xuat ")
+    assert b == dict(goc, phien_ban_engine=b["phien_ban_engine"])
+    assert nap(raw)[0] == b
 
 
 def test_sua_va_thieu_dan_chung():

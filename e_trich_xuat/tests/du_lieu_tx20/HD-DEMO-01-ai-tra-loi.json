@@ -1,0 +1,618 @@
+{
+ "du_lieu": {
+  "TC-01": {
+   "gia_tri": "DEMO-HD-01",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 1 — Số hợp đồng (TC-01): DEMO-HD-01.",
+     "bat_dau": 163,
+     "ket_thuc": 205
+    }
+   ]
+  },
+  "TC-02": {
+   "gia_tri": "2026-01-05",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 2 — Ngày ký (TC-02): 2026-01-05.",
+     "bat_dau": 206,
+     "ket_thuc": 248
+    }
+   ]
+  },
+  "TC-03": {
+   "gia_tri": "Gói thi công DEMO 1",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 3 — Gói thầu (TC-03): Gói thi công DEMO 1.",
+     "bat_dau": 249,
+     "ket_thuc": 296
+    }
+   ]
+  },
+  "TC-04": {
+   "gia_tri": "Nhà xưởng DEMO 1",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 4 — Dự án (TC-04): Nhà xưởng DEMO 1.",
+     "bat_dau": 297,
+     "ket_thuc": 343
+    }
+   ]
+  },
+  "TC-05": {
+   "gia_tri": "Khu đất DEMO",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 5 — Địa điểm (TC-05): Khu đất DEMO.",
+     "bat_dau": 344,
+     "ket_thuc": 388
+    }
+   ]
+  },
+  "TC-06": {
+   "gia_tri": "Công ty DEMO Chủ đầu tư 1",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 6 — Bên A (giao thầu) (TC-06): Công ty DEMO Chủ đầu tư 1.",
+     "bat_dau": 389,
+     "ket_thuc": 446
+    }
+   ]
+  },
+  "TC-07": {
+   "gia_tri": "Công ty DEMO Xây dựng 1",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 7 — Bên B (nhận thầu) (TC-07): Công ty DEMO Xây dựng 1.",
+     "bat_dau": 447,
+     "ket_thuc": 504
+    }
+   ]
+  },
+  "TC-08": {
+   "gia_tri": "2026-01-05",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 8 — Hiệu lực hợp đồng (TC-08): 2026-01-05.",
+     "bat_dau": 505,
+     "ket_thuc": 552
+    }
+   ]
+  },
+  "TC-09": {
+   "gia_tri": "Thi công xây dựng",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 9 — Loại hợp đồng theo phạm vi công việc (TC-09): Thi công xây dựng.",
+     "bat_dau": 553,
+     "ket_thuc": 621
+    }
+   ]
+  },
+  "TT-01": {
+   "gia_tri": "đơn giá cố định",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 10 — Loại hợp đồng (TT-01): đơn giá cố định.",
+     "bat_dau": 622,
+     "ket_thuc": 671
+    }
+   ]
+  },
+  "TT-02": {
+   "gia_tri": "231000000",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 11 — Giá trị hợp đồng (TT-02): 231000000.",
+     "bat_dau": 672,
+     "ket_thuc": 722
+    }
+   ]
+  },
+  "TT-03": {
+   "gia_tri": "Có",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 12 — Giá trị HĐ đã gồm VAT (TT-03): Có.",
+     "bat_dau": 723,
+     "ket_thuc": 771
+    }
+   ]
+  },
+  "TT-04": {
+   "gia_tri": "10%",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 13 — Thuế suất GTGT (TT-04): 10%.",
+     "bat_dau": 772,
+     "ket_thuc": 818
+    }
+   ]
+  },
+  "TT-05": {
+   "gia_tri": "KL nghiệm thu thực tế",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 14 — Cơ sở thanh toán khối lượng (TT-05): KL nghiệm thu thực tế.",
+     "bat_dau": 819,
+     "ket_thuc": 887
+    }
+   ]
+  },
+  "TT-10": {
+   "gia_tri": "0%",
+   "don_vi": null,
+   "ghi_chu": "tính trên giá trị HĐ sau VAT",
+   "trich_dan": [
+    {
+     "cau": "Điều 15 — Tỷ lệ tạm ứng (TT-10): 0% trên giá trị HĐ sau VAT.",
+     "bat_dau": 888,
+     "ket_thuc": 946
+    }
+   ]
+  },
+  "TT-11": {
+   "gia_tri": "Không áp dụng",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 16 — Thu hồi tạm ứng (TT-11): Không áp dụng.",
+     "bat_dau": 947,
+     "ket_thuc": 997
+    }
+   ]
+  },
+  "TT-12": {
+   "gia_tri": "Không áp dụng",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 17 — Bảo lãnh tạm ứng (TT-12): Không áp dụng.",
+     "bat_dau": 998,
+     "ket_thuc": 1048
+    }
+   ]
+  },
+  "TT-20": {
+   "gia_tri": "100%",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 18 — Tỷ lệ thanh toán mỗi đợt (TT-20): 100%.",
+     "bat_dau": 1049,
+     "ket_thuc": 1100
+    }
+   ]
+  },
+  "TT-21": {
+   "gia_tri": "0%",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 19 — Tỷ lệ giữ lại mỗi đợt (TT-21): 0%.",
+     "bat_dau": 1101,
+     "ket_thuc": 1151
+    }
+   ]
+  },
+  "TT-22": {
+   "gia_tri": "15 ngày làm việc",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 20 — Thời hạn thanh toán (TT-22): 15 ngày làm việc.",
+     "bat_dau": 1152,
+     "ket_thuc": 1206
+    }
+   ]
+  },
+  "TT-30": {
+   "gia_tri": "100%",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 21 — Tỷ lệ thanh toán khi quyết toán (TT-30): 100%.",
+     "bat_dau": 1207,
+     "ket_thuc": 1263
+    }
+   ]
+  },
+  "TT-31": {
+   "gia_tri": "5%",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 22 — Tỷ lệ bảo hành / BL bảo hành (TT-31): 5%.",
+     "bat_dau": 1264,
+     "ket_thuc": 1315
+    }
+   ]
+  },
+  "TT-32": {
+   "gia_tri": "12 tháng",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 23 — Thời hạn bảo hành (TT-32): 12 tháng.",
+     "bat_dau": 1316,
+     "ket_thuc": 1363
+    }
+   ]
+  },
+  "TT-33": {
+   "gia_tri": "Bảo lãnh thực hiện bằng 5% giá trị hợp đồng sau VAT",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 24 — Bảo lãnh thực hiện hợp đồng (TT-33): Bảo lãnh thực hiện bằng 5% giá trị hợp đồng sau VAT.",
+     "bat_dau": 1364,
+     "ket_thuc": 1456
+    }
+   ]
+  },
+  "TT-40": {
+   "gia_tri": "Chỉ điều chỉnh đơn giá bằng phụ lục hai bên ký",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 25 — Điều chỉnh đơn giá (TT-40): Chỉ điều chỉnh đơn giá bằng phụ lục hai bên ký.",
+     "bat_dau": 1457,
+     "ket_thuc": 1535
+    }
+   ]
+  },
+  "TT-41": {
+   "gia_tri": "5%",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 26 — Ngưỡng điều chỉnh giá (TT-41): 5%.",
+     "bat_dau": 1536,
+     "ket_thuc": 1583
+    }
+   ]
+  },
+  "TT-42": {
+   "gia_tri": "Khối lượng phát sinh phải có phụ lục trước thanh toán",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 27 — Xử lý khối lượng phát sinh (TT-42): Khối lượng phát sinh phải có phụ lục trước thanh toán.",
+     "bat_dau": 1584,
+     "ket_thuc": 1675
+    }
+   ]
+  },
+  "TT-50": {
+   "gia_tri": "180 ngày",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 28 — Tiến độ thực hiện (TT-50): 180 ngày.",
+     "bat_dau": 1676,
+     "ket_thuc": 1726
+    }
+   ]
+  },
+  "TT-51": {
+   "gia_tri": "8%",
+   "don_vi": null,
+   "ghi_chu": "Phạt chất lượng tính trên giá trị phần vi phạm",
+   "trich_dan": [
+    {
+     "cau": "Điều 29 — Phạt vi phạm chất lượng (tối đa) (TT-51): 8%.",
+     "bat_dau": 1727,
+     "ket_thuc": 1781
+    },
+    {
+     "cau": "Phạt chất lượng tính trên giá trị phần vi phạm; mức 1 áp dụng 7 ngày đầu; mức 2 từ ngày thứ 8.",
+     "bat_dau": 2113,
+     "ket_thuc": 2200
+    }
+   ]
+  },
+  "TT-52": {
+   "gia_tri": "0.05%",
+   "don_vi": null,
+   "ghi_chu": "áp dụng 7 ngày đầu",
+   "trich_dan": [
+    {
+     "cau": "Điều 30 — Tạm giữ chậm tiến độ - mức 1 (TT-52): 0.05%.",
+     "bat_dau": 1782,
+     "ket_thuc": 1836
+    },
+    {
+     "cau": "Phạt chất lượng tính trên giá trị phần vi phạm; mức 1 áp dụng 7 ngày đầu; mức 2 từ ngày thứ 8.",
+     "bat_dau": 2113,
+     "ket_thuc": 2200
+    }
+   ]
+  },
+  "TT-53": {
+   "gia_tri": "0.1%",
+   "don_vi": null,
+   "ghi_chu": "áp dụng từ ngày thứ 8",
+   "trich_dan": [
+    {
+     "cau": "Điều 31 — Tạm giữ chậm tiến độ - mức 2 (TT-53): 0.1%.",
+     "bat_dau": 1837,
+     "ket_thuc": 1891
+    },
+    {
+     "cau": "Phạt chất lượng tính trên giá trị phần vi phạm; mức 1 áp dụng 7 ngày đầu; mức 2 từ ngày thứ 8.",
+     "bat_dau": 2113,
+     "ket_thuc": 2200
+    }
+   ]
+  },
+  "TT-54": {
+   "gia_tri": "0.1%",
+   "don_vi": null,
+   "ghi_chu": "tính trên giá trị HĐ mỗi ngày chậm",
+   "trich_dan": [
+    {
+     "cau": "Điều 32 — Phạt chậm tổng tiến độ (TT-54): 0.1%.",
+     "bat_dau": 1892,
+     "ket_thuc": 1941
+    },
+    {
+     "cau": "Phạt tổng tiến độ tính trên giá trị HĐ mỗi ngày chậm.",
+     "bat_dau": 2201,
+     "ket_thuc": 2254
+    }
+   ]
+  },
+  "TT-55": {
+   "gia_tri": "8%",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 33 — Trần phạt tiến độ (TT-55): 8%.",
+     "bat_dau": 1942,
+     "ket_thuc": 1987
+    }
+   ]
+  },
+  "TT-56": {
+   "gia_tri": "Khấu trừ tiền phạt vào đợt thanh toán kế tiếp",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 34 — Khấu trừ tiền phạt vào thanh toán (TT-56): Khấu trừ tiền phạt vào đợt thanh toán kế tiếp.",
+     "bat_dau": 1988,
+     "ket_thuc": 2065
+    }
+   ]
+  },
+  "TT-60": {
+   "gia_tri": "Đề nghị thanh toán; biên bản nghiệm thu; bảng KL; hóa đơn DEMO",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 35 — Hồ sơ thanh toán mỗi đợt (TT-60): Đề nghị thanh toán; biên bản nghiệm thu; bảng KL; hóa đơn DEMO.",
+     "bat_dau": 2066,
+     "ket_thuc": 2163
+    }
+   ]
+  },
+  "TT-61": {
+   "gia_tri": "Biên bản hoàn thành; bảng quyết toán; hóa đơn DEMO; bảo lãnh bảo hành",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 36 — Hồ sơ quyết toán (TT-61): Biên bản hoàn thành; bảng quyết toán; hóa đơn DEMO; bảo lãnh bảo hành.",
+     "bat_dau": 2164,
+     "ket_thuc": 2264
+    }
+   ]
+  },
+  "TT-62": {
+   "gia_tri": "3",
+   "don_vi": null,
+   "ghi_chu": null,
+   "trich_dan": [
+    {
+     "cau": "Điều 37 — Số bộ hồ sơ thanh toán (TT-62): 3.",
+     "bat_dau": 2265,
+     "ket_thuc": 2311
+    }
+   ]
+  }
+ },
+ "truong": [
+  {
+   "gia_tri": "DEMO-HD-01",
+   "trich_dan": "Điều 1 — Số hợp đồng (TC-01): DEMO-HD-01."
+  },
+  {
+   "gia_tri": "2026-01-05",
+   "trich_dan": "Điều 2 — Ngày ký (TC-02): 2026-01-05."
+  },
+  {
+   "gia_tri": "Gói thi công DEMO 1",
+   "trich_dan": "Điều 3 — Gói thầu (TC-03): Gói thi công DEMO 1."
+  },
+  {
+   "gia_tri": "Nhà xưởng DEMO 1",
+   "trich_dan": "Điều 4 — Dự án (TC-04): Nhà xưởng DEMO 1."
+  },
+  {
+   "gia_tri": "Khu đất DEMO",
+   "trich_dan": "Điều 5 — Địa điểm (TC-05): Khu đất DEMO."
+  },
+  {
+   "gia_tri": "Công ty DEMO Chủ đầu tư 1",
+   "trich_dan": "Điều 6 — Bên A (giao thầu) (TC-06): Công ty DEMO Chủ đầu tư tư 1."
+  },
+  {
+   "gia_tri": "Công ty DEMO Xây dựng 1",
+   "trich_dan": "Điều 7 — Bên B (nhận thầu) (TC-07): Công ty DEMO Xây dựng 1."
+  },
+  {
+   "gia_tri": "2026-01-05",
+   "trich_dan": "Điều 8 — Hiệu lực hợp đồng (TC-08): 2026-01-05."
+  },
+  {
+   "gia_tri": "Thi công xây dựng",
+   "trich_dan": "Điều 9 — Loại hợp đồng theo phạm vi công việc (TC-09): Thi công xây dựng."
+  },
+  {
+   "gia_tri": "đơn giá cố định",
+   "trich_dan": "Điều 10 — Loại hợp đồng (TT-01): đơn giá cố định."
+  },
+  {
+   "gia_tri": "231000000",
+   "trich_dan": "Điều 11 — Giá trị hợp đồng (TT-02): 231000000."
+  },
+  {
+   "gia_tri": "Có",
+   "trich_dan": "Điều 12 — Giá trị HĐ đã gồm VAT (TT-03): Có."
+  },
+  {
+   "gia_tri": "10%",
+   "trich_dan": "Điều 13 — Thuế suất GTGT (TT-04): 10%."
+  },
+  {
+   "gia_tri": "KL nghiệm thu thực tế",
+   "trich_dan": "Điều 14 — Cơ sở thanh toán khối lượng (TT-05): KL nghiệm thu thực tế."
+  },
+  {
+   "gia_tri": "0%",
+   "trich_dan": "Điều 15 — Tỷ lệ tạm ứng (TT-10): 0% trên giá trị HĐ sau VAT."
+  },
+  {
+   "gia_tri": "Không áp dụng",
+   "trich_dan": "Điều 16 — Thu hồi tạm ứng (TT-11): Không áp dụng."
+  },
+  {
+   "gia_tri": "Không áp dụng",
+   "trich_dan": "Điều 17 — Bảo lãnh tạm ứng (TT-12): Không áp dụng."
+  },
+  {
+   "gia_tri": "100%",
+   "trich_dan": "Điều 18 — Tỷ lệ thanh toán mỗi đợt (TT-20): 100%."
+  },
+  {
+   "gia_tri": "0%",
+   "trich_dan": "Điều 19 — Tỷ lệ giữ lại mỗi đợt (TT-21): 0%."
+  },
+  {
+   "gia_tri": "15 ngày làm việc",
+   "trich_dan": "Điều 20 — Thời hạn thanh toán (TT-22): 15 ngày làm việc."
+  },
+  {
+   "gia_tri": "100%",
+   "trich_dan": "Điều 21 — Tỷ lệ thanh toán khi quyết toán (TT-30): 100%."
+  },
+  {
+   "gia_tri": "5%",
+   "trich_dan": "Điều 22 — Tỷ lệ bảo hành / BL bảo hành (TT-31): 5%."
+  },
+  {
+   "gia_tri": "12 tháng",
+   "trich_dan": "Điều 23 — Thời hạn bảo hành (TT-32): 12 tháng."
+  },
+  {
+   "gia_tri": "Bảo lãnh thực hiện bằng 5% giá trị hợp đồng sau VAT",
+   "trich_dan": "Điều 24 — Bảo lãnh thực hiện hợp đồng (TT-33): Bảo lãnh thực hiện bằng 5% giá trị hợp đồng sau VAT."
+  },
+  {
+   "gia_tri": "Chỉ điều chỉnh đơn giá bằng phụ lục hai bên ký",
+   "trich_dan": "Điều 25 — Điều chỉnh đơn giá (TT-40): Chỉ điều chỉnh đơn giá bằng phụ lục hai bên ký."
+  },
+  {
+   "gia_tri": "5%",
+   "trich_dan": "Điều 26 — Ngưỡng điều chỉnh giá (TT-41): 5%."
+  },
+  {
+   "gia_tri": "Khối lượng phát sinh phải có phụ lục trước thanh toán",
+   "trich_dan": "Điều 27 — Xử lý khối lượng phát sinh (TT-42): Khối lượng phát sinh phải có phụ lục trước thanh toán."
+  },
+  {
+   "gia_tri": "180 ngày",
+   "trich_dan": "Điều 28 — Tiến độ thực hiện (TT-50): 180 ngày."
+  },
+  {
+   "gia_tri": "8%",
+   "trich_dan": "Điều 29 — Phạt vi phạm chất lượng (tối đa) (TT-51): 8%."
+  },
+  {
+   "gia_tri": "0.05%",
+   "trich_dan": "Điều 30 — Tạm giữ chậm tiến độ - mức 1 (TT-52): 0.05%."
+  },
+  {
+   "gia_tri": "0.1%",
+   "trich_dan": "Điều 31 — Tạm giữ chậm tiến độ - mức 2 (TT-53): 0.1%."
+  },
+  {
+   "gia_tri": "0.1%",
+   "trich_dan": "Điều 32 — Phạt chậm tổng tiến độ (TT-54): 0.1%."
+  },
+  {
+   "gia_tri": "8%",
+   "trich_dan": "Điều 33 — Trần phạt tiến độ (TT-55): 8%."
+  },
+  {
+   "gia_tri": "Khấu trừ tiền phạt vào đợt thanh toán kế tiếp",
+   "trich_dan": "Điều 34 — Khấu trừ tiền phạt vào thanh toán (TT-56): Khấu trừ tiền phạt vào đợt thanh toán kế tiếp."
+  },
+  {
+   "gia_tri": "Đề nghị thanh toán; biên bản nghiệm thu; bảng KL; hóa đơn DEMO",
+   "trich_dan": "Điều 35 — Hồ sơ thanh toán mỗi đợt (TT-60): Đề nghị thanh toán; biên bản nghiệm thu; bảng KL; hóa đơn DEMO."
+  },
+  {
+   "gia_tri": "Biên bản hoàn thành; bảng quyết toán; hóa đơn DEMO; bảo lãnh bảo hành",
+   "trich_dan": "Điều 36 — Hồ sơ quyết toán (TT-61): Biên bản hoàn thành; bảng quyết toán; hóa đơn DEMO; bảo lãnh bảo hành."
+  },
+  {
+   "gia_tri": "3",
+   "trich_dan": "Điều 37 — Số bộ hồ sơ thanh toán (TT-62): 3."
+  }
+ ]
+}

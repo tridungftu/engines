@@ -50,6 +50,11 @@ export default async function cauHinh(goc, {sdk:api, signal} = {}) {
   timeout.el.min = '0.01'; timeout.el.max = '600'; timeout.el.step = 'any';
   const duongDan = o(luoiNC, 'Đường dẫn API', 'Giữ đường dẫn hiện tại khi sửa IP/cổng. Thường để địa chỉ gốc.', '/v1', 'select');
   for (const path of ['', '/', '/v1', '/v1/', '/v1/chat/completions']) tao('option', path || 'Địa chỉ gốc', duongDan.el).value = path;
+  const nhanTat = tao('label', undefined, nangCao, 'tat-suy-nghi');
+  const tatSuyNghi = tao('input', undefined, nhanTat);
+  tatSuyNghi.type = 'checkbox';
+  tao('span', 'Tắt suy nghĩ của model', nhanTat);
+  tao('small', 'Chỉ áp dụng cho Ollama. Bật để model trả lời thẳng, có thể nhanh hơn khi trích dữ liệu JSON dài.', nangCao);
   const cuoi = tao('div', undefined, than, 'hang-nut'), luu = tao('button', 'Lưu cấu hình', cuoi); luu.type = 'submit';
   const taiLai = nut(cuoi, 'Tải lại cấu hình', () => docLai());
   const thongBao = tao('p', '', than); thongBao.setAttribute('role','status'); thongBao.setAttribute('aria-live','polite');
@@ -153,7 +158,7 @@ export default async function cauHinh(goc, {sdk:api, signal} = {}) {
       r.duO.forEach((d,j) => { dat = bao(d,quyTac[i].du_phong[j] ? '' : `Dòng ${i+1}: chọn model dự phòng ${j+1} hoặc bỏ ô.`) && dat; });
     });
     if (!url || !dat) { thongDiep('Chưa lưu. Sửa các ô có thông báo lỗi.',true); return; }
-    const giaTri = {local_ai:{url,timeout_giay:giay},quy_tac_model:quyTac.map(q => ({...q,mau_ma_prompt:q.mau_ma_prompt.trim(),du_phong:[...q.du_phong]}))};
+    const giaTri = {local_ai:{url,timeout_giay:giay,tat_suy_nghi:tatSuyNghi.checked},quy_tac_model:quyTac.map(q => ({...q,mau_ma_prompt:q.mau_ma_prompt.trim(),du_phong:[...q.du_phong]}))};
     khoaNut(true); thongDiep('Đang lưu…');
     try { const kq = await api.cau_hinh.luu(giaTri,phienBan); if (signal?.aborted) return; phienBan = kq.phien_ban_cau_hinh; thongDiep('Đã lưu cấu hình.'); }
     catch (loi) {
@@ -172,6 +177,7 @@ export default async function cauHinh(goc, {sdk:api, signal} = {}) {
       if (signal?.aborted || luc !== ban) return;
       phienBan = kq.phien_ban_cau_hinh; quyTac = structuredClone(ch.quy_tac_model || []);
       if (ch.local_ai?.url) dienUrl(ch.local_ai.url); else { ip.el.value = ''; cong.el.value = '11434'; duongDan.el.value = ''; }
+      tatSuyNghi.checked = ch.local_ai?.tat_suy_nghi === true;
       timeout.el.value = String(ch.local_ai?.timeout_giay ?? 60); models = []; daKiem = false;
       if (ch.local_ai?.url) {
         let tiep = null; do {

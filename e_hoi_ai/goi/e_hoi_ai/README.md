@@ -1,6 +1,6 @@
 # e_hoi_ai — Hỏi AI (AI-15)
 
-Gói phiên bản 0.14.0, yêu cầu SDK ≥ 2.7.0 và < 3.0.0; đã kiểm trên SDK 2.8.0. Mã engine chỉ dùng thư viện chuẩn Python (Python ≥ 3.11) và SDK, kèm các phụ thuộc do SDK khai. Gọi Local theo API OpenAI-compatible hoặc Ollama native; mọi đường bản 1 chỉ dùng provider Local.
+Gói phiên bản 0.15.0, yêu cầu SDK ≥ 2.7.0 và < 3.0.0; đã kiểm trên SDK 2.8.0. Mã engine chỉ dùng thư viện chuẩn Python (Python ≥ 3.11) và SDK, kèm các phụ thuộc do SDK khai. Gọi Local theo API OpenAI-compatible hoặc Ollama native; mọi đường bản 1 chỉ dùng provider Local.
 
 - `ai.hoi_theo_prompt@1`: nhận prompt của module và tài liệu, trả câu trả lời nguyên văn, không thêm chữ vào nội dung gửi model.
 - `ai.hoi_tai_lieu@1`: có khung trích dẫn của engine, giữ để tương thích; nhận `van_ban` hoặc `van_ban_tai_lieu`, trả bộ trường `tra_loi`, `co_can_cu`, `trich_dan`, `model`, `ly_do_chon_model`.
@@ -124,6 +124,8 @@ Hậu kiểm nguyên văn và token số giống AI-1. Kiểm thêm mọi giá t
 Trần `chuyen_tiep` 64 KiB, khuôn 32 KiB, đo bằng byte JSON UTF-8 chuẩn hóa: khóa sắp xếp, không khoảng trắng phân cách, `ensure_ascii=false`, `allow_nan=false`. Đúng ngưỡng được nhận, vượt một byte trả `VUOT_GIOI_HAN` trước mạng, không cắt. `chuyen_tiep` được sao lại theo JSON và test so byte chuẩn hóa; không đưa trường này vào prompt, yêu cầu Local hoặc nhật ký.
 
 ## Cấu hình và ngăn SDK 2.2.0 — AI-11, 15/11/2026
+
+Trong **Máy AI → Nâng cao**, chọn **Tắt suy nghĩ của model** rồi lưu để yêu cầu Ollama trả lời thẳng. Tùy chọn này có thể rút ngắn thời gian trích JSON dài. Khi `local_ai.tat_suy_nghi` là `true`, engine chỉ gửi `"think": false` tới Ollama `/api/chat`. Khi bỏ chọn hoặc dùng cấu hình cũ, engine giữ mặc định của model. Các lượt `/v1` luôn bỏ khóa này. Engine chỉ lấy `message.content`, bỏ qua `message.thinking` cả trong kết quả và nhật ký.
 
 Cấu hình đọc từ bản chụp `viec.cau_hinh` do Core kiểm theo `cau_hinh.schema.json`; không còn bảng `cau_hinh`. `local_ai.url` và `local_ai.timeout_giay` bắt buộc cho việc cần Local AI (số dương, tối đa 600 giây), `quy_tac_model` mặc định `[]`. Chưa khai `local_ai` thì vẫn khởi động được; khi nhận việc trả `CHUA_CAU_HINH`, hướng dẫn Admin vào Quản lý engine › Hỏi AI › Cấu hình. Hook `@app.khi_doi_cau_hinh` xóa đệm discovery khi Core báo cấu hình thay đổi.
 

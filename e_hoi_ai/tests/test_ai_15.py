@@ -23,7 +23,7 @@ CAC_THAO_TAC = ("kiem_ket_noi", "lay_danh_sach_model")
 def test_dang_ky_thao_tac_metadata_va_cas_khong_doi_cau_hinh(ma):
     core = CoreGia(app)
     with LocalGia() as may:
-        ch = {"local_ai": {"url": may.url, "timeout_giay": 60}, "quy_tac_model": [
+        ch = {"local_ai": {"url": may.url, "timeout_giay": 60, "tat_suy_nghi": True}, "quy_tac_model": [
             {"mau_ma_prompt": "demo.*", "uu_tien": "model-demo", "du_phong": ["model-cu-demo"]}]}
         core.dat_cau_hinh(app.ma, ch)
         kq = core.chay_thao_tac(app.ma, ma, {})
@@ -145,7 +145,7 @@ def quet_man(ten, nguon):
 
 def test_phieu_tai_nguyen_va_quet_tinh_mo_phong_core():
     phieu = json.loads((GOI / "engine.json").read_text(encoding="utf-8"))
-    assert phieu["phien_ban"] == "0.14.0" and phieu["tuong_thich"]["sdk"] == ">=2.7.0 <3.0.0"
+    assert phieu["phien_ban"] == "0.15.0" and phieu["tuong_thich"]["sdk"] == ">=2.7.0 <3.0.0"
     assert {t["ma"]: t["thoi_han_giay"] for t in phieu["thao_tac_quan_tri"]} == {
         "kiem_ket_noi": 5, "lay_danh_sach_model": 5, "tim_may_ai": 30}
     man = phieu["giao_dien_quan_tri"]

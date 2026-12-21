@@ -4,6 +4,8 @@
     .ktt-may-ai h2{font-size:22px;margin:0;font-weight:600}.ktt-may-ai h3{font-size:18px;margin:22px 0 8px}.ktt-may-ai .than{padding:26px 30px}
     .ktt-may-ai .luoi{display:grid;grid-template-columns:1fr 1fr;gap:24px}.ktt-may-ai label{display:flex;flex-direction:column;gap:10px;font-weight:500}
     .ktt-may-ai input,.ktt-may-ai select{font:inherit;color:inherit;width:100%;min-width:0;padding:13px 15px;border:1px solid #cbd8eb;border-radius:7px;background:white}
+    .ktt-may-ai .tat-suy-nghi{flex-direction:row;align-items:center;margin-top:16px}
+    .ktt-may-ai input[type=checkbox]{width:18px;height:18px;margin:0}
     .ktt-may-ai small{display:block;color:#657a90;margin-top:8px;font-size:14px}.ktt-may-ai .loi-o{color:#a62727}
     .ktt-may-ai .nhan{padding:7px 12px;border-radius:6px;background:#f0f3f7;color:#596d80;font-size:14px}.ktt-may-ai .nhan[data-dat=true]{background:#edf8f0;color:#08736f}
     .ktt-may-ai .hang-nut{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 12px;align-items:center}

@@ -289,6 +289,8 @@ def hoi_local(cau_hinh, model, prompt, *, kiem_huy=lambda: None, khuon=None, nga
         ollama = loai_api == "ollama" and (khuon is not None or prompt_module)
         if ollama:
             url = goc + "/api/chat"
+            if cau_hinh.get("tat_suy_nghi") is True:
+                du_lieu["think"] = False
             du_lieu.pop("temperature")
             du_lieu["options"] = {"temperature": 0}
         if khuon is not None:

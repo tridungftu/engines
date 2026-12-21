@@ -1,3 +1,8 @@
+## 0.15.0 — 16/12/2026 — AI-27 (PR chờ lead mở)
+
+- Thêm ô **Tắt suy nghĩ của model** trong Máy AI → Nâng cao. Mặc định tắt, tương thích cấu hình cũ. Khi bật, chỉ Ollama `/api/chat` nhận `"think": false`.
+- Giữ trần 600 giây và ngân sách Mask. Kiểm thử phản hồi dài có `message.thinking` để bảo đảm phần này không vào kết quả hay nhật ký.
+
 ## 0.14.0 — 02/12/2026 — AI-15 (PR: chờ lead mở)
 
 - Khai và đăng ký ba thao tác quản trị SDK ≥ 2.7: kiểm kết nối/cập nhật model (5 giây), tự tìm máy (30 giây). Gọi các hàm metadata hiện có; ngân sách GET toàn lượt 4,5 giây, catalog cập nhật bằng CAS, không gửi prompt/tài liệu hoặc quét subnet.

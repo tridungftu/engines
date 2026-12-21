@@ -19,7 +19,7 @@ test('Đọc phân trang, tách IP/cổng, lưu và tăng CAS; giữ thứ tự 
   assert.equal(nhap(goc,'Địa chỉ IP').value,'127.0.0.1');assert.equal(nhap(goc,'Cổng').value,'11434');
   assert.match(chu(goc),/Máy AI/);assert.match(chu(goc),/lần kiểm trước/);
   await sua(goc,'Cổng','1234');await sua(goc,'Thời hạn chờ (giây)','25');await luu(goc);
-  assert.deepEqual(daLuu[0],{giaTri:{...DEMO,local_ai:{url:'http://127.0.0.1:1234',timeout_giay:25}},rv:7});
+  assert.deepEqual(daLuu[0],{giaTri:{...DEMO,local_ai:{url:'http://127.0.0.1:1234',timeout_giay:25,tat_suy_nghi:false}},rv:7});
   await luu(goc);assert.equal(daLuu[1].rv,8);assert.match(chu(goc),/Đã lưu cấu hình/);
 });
 test('CAS xung đột giữ dữ liệu và khóa lưu đến khi tải lại',async()=>{
@@ -136,4 +136,19 @@ test('Hủy trong lần đọc đầu tiên không dựng lại màn từ phản
   const controller=new AbortController();
   const pending=nap(goc,{sdk:ctx.core.engine('e_hoi_ai'),signal:controller.signal});
   controller.abort();xong();const don=await pending;don();assert.equal(goc.con.length,0);
+});
+
+test('Tắt suy nghĩ của model mặc định bỏ chọn, lưu và đọc lại được',async()=>{
+  const o = goc => tatCa(goc).find(n => n.type === 'checkbox');
+  const {goc,daLuu} = await dung();
+  assert.match(chu(goc), /Tắt suy nghĩ của model/);
+  assert.equal(o(goc).checked,false);
+  o(goc).checked = true;
+  await luu(goc);
+  assert.equal(daLuu[0].giaTri.local_ai.tat_suy_nghi,true);
+  const moi = await dung({cauHinh:daLuu[0].giaTri});
+  assert.equal(o(moi.goc).checked,true);
+  o(moi.goc).checked = false;
+  await luu(moi.goc);
+  assert.equal(moi.daLuu[0].giaTri.local_ai.tat_suy_nghi,false);
 });

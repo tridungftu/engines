@@ -62,3 +62,10 @@ Lệnh nào không chạy được trong sandbox thì ghi "chưa chạy được
 Lead chạy lại ngoài sandbox: 589 đạt, 2 lỗi `test_doc_excel.py::test_luu_lai_bang_phan_mem_bang_tinh`. Nguyên nhân: 2 tệp DEMO TX-19 lưu `phien_ban_engine` "e_trich_xuat 0.7.0", còn bản so sánh sinh bằng 0.7.1.
 1. Lead duyệt sửa thêm `e_trich_xuat/tests/test_doc_excel.py` (tệp test thứ 6). Sửa test để không phụ thuộc phiên bản: so sánh mọi khóa trừ `phien_ban_engine`, và kiểm riêng `phien_ban_engine` bắt đầu bằng "e_trich_xuat ". Không sửa 2 tệp DEMO `du_lieu_tx19`, không sửa mã `doc_excel.py`.
 2. Tự kiểm lại đủ các lệnh trên.
+
+## Vòng 3 (lead, 21/12) — gộp cùng AI-27
+Anh duyệt 21/12 gộp TX-19, TX-20, AI-27 vào main engines. Nhánh này đã gộp `codex/ai-27-tat-suy-nghi-ollama` (lead, commit `c963b3f`; danh mục engine sinh lại bằng `sinh_danh_muc_engine.py`).
+Sau khi gộp, `e_trich_xuat/tests/test_nguon_tx6.py::test_cac_bam_trong_nguon_khop_tai_nguyen_thuc` lỗi: AI-27 đổi `e_hoi_ai/goi/e_hoi_ai/e_hoi_ai/ai_cuc_bo.py`, sổ nguồn còn băm cũ `b8c0155f…`.
+1. Sửa **chỉ** `e_trich_xuat/goi/e_trich_xuat/NGUON.md`: cập nhật băm `ai_cuc_bo.py` theo bytes hiện hành (chuẩn hóa LF như test), thêm một câu ghi chú lý do (AI-27, e_hoi_ai 0.15.0) cạnh ghi chú băm Hỏi AI sẵn có. Không sửa `ai_cuc_bo.py`, test hay tệp khác. Nếu còn băm khác lệch thì dừng và báo, không tự sửa.
+2. Nếu gói `e_trich_xuat` có kiểm kê/băm bao gồm `NGUON.md` thì báo lead (không tự đổi phiên bản gói).
+3. Tự kiểm đủ: `python -m kho_tri_thuc_sdk.thu e_trich_xuat/goi/e_trich_xuat`, `python -m pytest e_trich_xuat/tests -q`, `python e_trich_xuat/tests/kiem_doc_lap.py`, `python -m pytest e_hoi_ai/tests -q`, `python _chung/cong-cu/sinh_danh_muc_engine.py --kiem`. Ghi "đã kiểm bằng Core giả (CoreGia)". Không commit, không push. Báo cáo ghi `/Users/nguyentridung/Claude/Module/var/codex/tx-20-vong3-ket-qua.md`.

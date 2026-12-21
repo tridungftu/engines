@@ -143,6 +143,35 @@ def trich_dan_dung(q, van_ban):
             and van_ban[q["bat_dau"]:q["ket_thuc"]] == q["cau"])
 
 
+def _tim_lai(q, van_ban):
+    """Tìm cả các lần xuất hiện chồng nhau, không đoán khi cách đều."""
+    cau = q.get("cau") if isinstance(q, dict) else None
+    if not isinstance(cau, str) or not cau:
+        return None
+    moc = q.get("bat_dau")
+    if type(moc) is not int:
+        dau = van_ban.find(cau)
+        if dau < 0 or van_ban.find(cau, dau + 1) >= 0:
+            return None
+    else:
+        # Chỉ hai lần gần mốc nhất ở mỗi phía có thể được chọn.
+        moc = max(0, min(moc, len(van_ban)))
+        trai = van_ban.rfind(cau, 0, moc + len(cau))
+        phai = van_ban.find(cau, moc + 1)
+        if trai < 0:
+            dau = phai
+        elif phai < 0:
+            dau = trai
+        elif moc - trai == phai - moc:
+            return None
+        else:
+            dau = trai if moc - trai < phai - moc else phai
+        if dau < 0:
+            return None
+    cuoi = dau + len(cau)
+    return {"cau": van_ban[dau:cuoi], "bat_dau": dau, "ket_thuc": cuoi}
+
+
 def co_nguyen_van(gia_tri, dan_chung):
     """Khớp trọn token/cụm; không cắt số qua dấu hoặc khoảng trắng nhóm số."""
     if not isinstance(gia_tri, str) or not gia_tri.strip():
@@ -222,10 +251,22 @@ def dan_chung_da_kiem(dung, tai_lieu, cau_truc):
     return out
 
 def kiem_o(item, tai_lieu, cau_truc, *, bo_sot=False):
-    """Ô sai về null/cần soát; dấu legacy chỉ để E6 đối chiếu."""
+    ket_qua, _ = kiem_o_va_dem(item, tai_lieu, cau_truc, bo_sot=bo_sot)
+    return ket_qua
+
+
+def kiem_o_va_dem(item, tai_lieu, cau_truc, *, bo_sot=False):
+    """Đếm câu định vị lại trước khi tách theo trang và khối OCR."""
     ly_do = ["AI bỏ sót mã cần trích."] if bo_sot else []
     q_ai = item["trich_dan"]
-    dung = [q for q in q_ai if trich_dan_dung(q, tai_lieu["van_ban"])]
+    dung = []
+    so_dinh_vi_lai = 0
+    for q in q_ai:
+        if trich_dan_dung(q, tai_lieu["van_ban"]):
+            dung.append(q)
+        elif (moi := _tim_lai(q, tai_lieu["van_ban"])) is not None:
+            dung.append(moi)
+            so_dinh_vi_lai += 1
     if len(dung) != len(q_ai):
         ly_do.append("Trích dẫn không khớp nguyên văn hoặc chỉ số Unicode.")
     v = item["gia_tri"]
@@ -243,4 +284,4 @@ def kiem_o(item, tai_lieu, cau_truc, *, bo_sot=False):
                           norm(tai_lieu["van_ban"]))
     return {"gia_tri": None if ly_do else v, "ly_do": ly_do,
             "dan_chung": dan_chung_da_kiem(dung, tai_lieu, cau_truc),
-            "dau_kiem_tam_e6": legacy}
+            "dau_kiem_tam_e6": legacy}, so_dinh_vi_lai

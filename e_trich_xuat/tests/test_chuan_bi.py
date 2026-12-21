@@ -536,7 +536,7 @@ def test_chuyen_tiep_64_kib_tu_choi_khong_cat_tham_chieu(monkeypatch):
 def test_demo_sdk_mac_dinh_du_cau_hinh_khong_con_cong_thay_the():
     app, core = tao_app(), CoreGia()
     ds = core.chay_thu_demo(app)
-    assert len(ds) == 5
+    assert len(ds) == 6
     assert ds[2]["trang_thai"] == "XONG"
     assert ds[3]["trang_thai"] == "DANG_CHAY"  # C-TX-06: CLI chưa nạp tệp phụ.
     assert core.xem_ngan(app.ma, "cau_hinh") == []

@@ -1,0 +1,43 @@
+Hợp đồng thi công DEMO DEMO-HD-01
+DEMO — DỮ LIỆU GIẢ phục vụ kiểm thử Review thanh toán khối lượng năm 2026.
+Bên A: Công ty DEMO Chủ đầu tư 1; MST 0000000011. Bên B: Công ty DEMO Xây dựng 1; MST 0000000012.
+Hai bên thống nhất thi công xây dựng công trình DEMO theo BOQ DEMO kèm hợp đồng.
+Điều 1 — Số hợp đồng (TC-01): DEMO-HD-01.
+Điều 2 — Ngày ký (TC-02): 2026-01-05.
+Điều 3 — Gói thầu (TC-03): Gói thi công DEMO 1.
+Điều 4 — Dự án (TC-04): Nhà xưởng DEMO 1.
+Điều 5 — Địa điểm (TC-05): Khu đất DEMO.
+Điều 6 — Bên A (giao thầu) (TC-06): Công ty DEMO Chủ đầu tư 1.
+Điều 7 — Bên B (nhận thầu) (TC-07): Công ty DEMO Xây dựng 1.
+Điều 8 — Hiệu lực hợp đồng (TC-08): 2026-01-05.
+Điều 9 — Loại hợp đồng theo phạm vi công việc (TC-09): Thi công xây dựng.
+Điều 10 — Loại hợp đồng (TT-01): đơn giá cố định.
+Điều 11 — Giá trị hợp đồng (TT-02): 231000000.
+Điều 12 — Giá trị HĐ đã gồm VAT (TT-03): Có.
+Điều 13 — Thuế suất GTGT (TT-04): 10%.
+Điều 14 — Cơ sở thanh toán khối lượng (TT-05): KL nghiệm thu thực tế.
+Điều 15 — Tỷ lệ tạm ứng (TT-10): 0% trên giá trị HĐ sau VAT.
+Điều 16 — Thu hồi tạm ứng (TT-11): Không áp dụng.
+Điều 17 — Bảo lãnh tạm ứng (TT-12): Không áp dụng.
+Điều 18 — Tỷ lệ thanh toán mỗi đợt (TT-20): 100%.
+Điều 19 — Tỷ lệ giữ lại mỗi đợt (TT-21): 0%.
+Điều 20 — Thời hạn thanh toán (TT-22): 15 ngày làm việc.
+Điều 21 — Tỷ lệ thanh toán khi quyết toán (TT-30): 100%.
+Điều 22 — Tỷ lệ bảo hành / BL bảo hành (TT-31): 5%.
+Điều 23 — Thời hạn bảo hành (TT-32): 12 tháng.
+Điều 24 — Bảo lãnh thực hiện hợp đồng (TT-33): Bảo lãnh thực hiện bằng 5% giá trị hợp đồng sau VAT.
+Điều 25 — Điều chỉnh đơn giá (TT-40): Chỉ điều chỉnh đơn giá bằng phụ lục hai bên ký.
+Điều 26 — Ngưỡng điều chỉnh giá (TT-41): 5%.
+Điều 27 — Xử lý khối lượng phát sinh (TT-42): Khối lượng phát sinh phải có phụ lục trước thanh toán.
+Điều 28 — Tiến độ thực hiện (TT-50): 180 ngày.
+Điều 29 — Phạt vi phạm chất lượng (tối đa) (TT-51): 8%.
+Điều 30 — Tạm giữ chậm tiến độ - mức 1 (TT-52): 0.05%.
+Điều 31 — Tạm giữ chậm tiến độ - mức 2 (TT-53): 0.1%.
+Điều 32 — Phạt chậm tổng tiến độ (TT-54): 0.1%.
+Điều 33 — Trần phạt tiến độ (TT-55): 8%.
+Điều 34 — Khấu trừ tiền phạt vào thanh toán (TT-56): Khấu trừ tiền phạt vào đợt thanh toán kế tiếp.
+Điều 35 — Hồ sơ thanh toán mỗi đợt (TT-60): Đề nghị thanh toán; biên bản nghiệm thu; bảng KL; hóa đơn DEMO.
+Điều 36 — Hồ sơ quyết toán (TT-61): Biên bản hoàn thành; bảng quyết toán; hóa đơn DEMO; bảo lãnh bảo hành.
+Điều 37 — Số bộ hồ sơ thanh toán (TT-62): 3.
+Phạt chất lượng tính trên giá trị phần vi phạm; mức 1 áp dụng 7 ngày đầu; mức 2 từ ngày thứ 8. Phạt tổng tiến độ tính trên giá trị HĐ mỗi ngày chậm.
+Đại diện hai bên Công ty DEMO xác nhận đây là tài liệu giả, không dùng giao dịch.

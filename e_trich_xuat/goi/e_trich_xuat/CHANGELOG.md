@@ -1,5 +1,16 @@
 # Thay đổi
 
+## 0.7.1 — 16/12/2026, TX-20
+
+- Hậu kiểm tìm lại câu đúng nguyên văn khi AI ghi sai hoặc thiếu vị trí. Câu lặp chỉ được chọn khi có một vị trí gần nhất với mốc bắt đầu hợp lệ. Bảng cảnh báo tổng số câu đã định vị lại.
+
+## 0.7.0 — 15/12/2026, TX-19
+
+- Thêm `trich.doc_excel_ket_qua@1` và tệp DEMO. Nạp kết quả Excel đã soát, kiểm bộ tham số và xuất lại JSON, Excel cùng số đếm. Không gọi AI.
+- Đọc lại bảng đã lưu bằng phần mềm bảng tính, kể cả ô trống chỉ giữ định dạng và hàng trống cuối bảng.
+- Giữ và đánh dấu cần soát khi thiếu dẫn chứng. Xem ngoại lệ schema v1 trong README.
+- Đã kiểm bằng Core giả (CoreGia).
+
 ## 0.6.0 — 02/12/2026, MAN; PR: chờ lead mở
 
 - Bật màn ngân sách qua `giao_dien_quan_tri`, điểm vào 2.7, signal/dọn màn;

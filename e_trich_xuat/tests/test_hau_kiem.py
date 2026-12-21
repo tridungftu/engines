@@ -64,7 +64,7 @@ def test_dung_du_o_thu_tu_tom_tat_bam_nguon_va_dang_ky_that():
     assert all(r["kieu_da_chuyen"] is False for r in b["bang"])
     assert all(r["dau_kiem_tam_e6"].startswith("OK") and "kiem_tra_legacy" not in r for r in b["bang"])
     assert [n["ma"] for n in PHIEU["nang_luc"]] == [
-        "trich.doc_docx@1", "trich.chuan_bi@1", "trich.hau_kiem@1", "trich.xuat_ket_qua@1"]
+        "trich.doc_docx@1", "trich.chuan_bi@1", "trich.hau_kiem@1", "trich.xuat_ket_qua@1", "trich.doc_excel_ket_qua@1"]
     goc = Path(__file__).resolve().parents[2]
     schema = json.loads((goc / "_chung/contract/bang_trich_xuat.schema.json").read_text(encoding="utf-8"))
     Draft202012Validator(schema).validate(pb)
@@ -82,13 +82,19 @@ def test_dung_du_o_thu_tu_tom_tat_bam_nguon_va_dang_ky_that():
     lambda q: q.update(ket_thuc=q["bat_dau"]),
     lambda q: q.update(bat_dau=True),
     lambda q: q.update(ket_thuc=1.0),
-    lambda q: q.update(cau="Câu bịa DEMO"),
     lambda q: q.update(bat_dau=q["bat_dau"] + 1, ket_thuc=q["ket_thuc"] + 1),
     lambda q: q.pop("bat_dau"),
 ])
-def test_cau_gia_ha_rieng_o_du_co_chung_true(doi):
+def test_sai_vi_tri_nhung_dung_nguyen_van(doi):
+    kq, _ = chay_ai(lambda ai: doi(ai["du_lieu"]["TT-02"]["trich_dan"][0]))
+    o = dat(kq)["bang"][1]
+    assert o["gia_tri"] == "1.000.000 VND" and not o["can_soat"]
+    assert o["dan_chung"][0]["cau"] == o["gia_tri"]
+
+
+def test_cau_gia_ha_rieng_o_du_co_chung_true():
     def sua(ai):
-        doi(ai["du_lieu"]["TT-02"]["trich_dan"][0])
+        ai["du_lieu"]["TT-02"]["trich_dan"][0]["cau"] = "Câu bịa DEMO"
     kq, _ = chay_ai(sua)
     b = dat(kq)
     assert b["bang"][0]["gia_tri"] == "DEMO-001"
@@ -211,7 +217,8 @@ def test_unicode_ngoai_bmp_va_dau_to_hop_offset_python():
     assert text[q["bat_dau"]:q["ket_thuc"]] == q["cau"]
     assert q["vi_tri"]["so_trang"] is q["vi_tri"]["hop"] is None
     ai["tra_loi_ai"]["du_lieu"]["TT-01"]["trich_dan"][0]["bat_dau"] += 1
-    assert dat(core.chay_thu(app, "trich.hau_kiem@1", ai))["bang"][0]["gia_tri"] is None
+    moi = dat(core.chay_thu(app, "trich.hau_kiem@1", ai))["bang"][0]
+    assert moi["gia_tri"] == o["gia_tri"] and moi["dan_chung"] == o["dan_chung"]
 
 
 def test_tien_ngay_giu_nguyen_van_tt21_suy_ra_chua_xac_nhan():

@@ -62,7 +62,11 @@ def cac_sheet(b):
 def xuat_ket_qua(viec):
     viec.kiem_huy()
     phong_bi = deepcopy(viec.dau_vao)
-    raw = kiem_bang(phong_bi)
+    return xuat_bang(viec, phong_bi)
+
+
+def xuat_bang(viec, phong_bi, *, nap_excel=False):
+    raw = kiem_bang(phong_bi, nap_excel=nap_excel)
     b = phong_bi["bang_trich_xuat"]
     viec.tien_do(15, "Đã kiểm bảng trước khi xuất.")
     # Không có tệp tạm trên đĩa. BytesIO đóng trong finally cả lỗi/hủy.

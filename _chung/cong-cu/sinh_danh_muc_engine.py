@@ -61,6 +61,8 @@ CHUOI = [
     ("Trích tham số hợp đồng PDF",
      ["ocr.doc_tai_lieu@1", "trich.chuan_bi@1", "ai.hoi_theo_yeu_cau@1", "trich.hau_kiem@1", "trich.xuat_ket_qua@1"],
      "như trên"),
+    ("Nạp Excel kết quả trích đã soát", ["trich.doc_excel_ket_qua@1"],
+     "tệp JSON, tệp Excel, số tham số, số ô cần soát, có căn cứ"),
     ("Đọc một hóa đơn XML", ["hoa_don.doc_xml@2"], "các trường hóa đơn (số, ngày, MST, tiền…)"),
     ("Đọc gói ZIP hóa đơn", ["hoa_don.doc_zip@1"], "số tệp, đọc được, lỗi, trùng…"),
     ("Phân luồng kiểm tra hóa đơn XML/ZIP theo khâu",

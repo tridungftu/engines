@@ -45,12 +45,12 @@ def doc(raw):
 def test_demo_sdk_phan_bo_dung_schema_va_khong_tu_cau_hinh():
     app, core = tao_app(), CoreGia()
     assert app.cac_nang_luc == ("trich.doc_docx@1", "trich.chuan_bi@1",
-                              "trich.hau_kiem@1", "trich.xuat_ket_qua@1")
+                              "trich.hau_kiem@1", "trich.xuat_ket_qua@1", "trich.doc_excel_ket_qua@1")
     assert core.xem_ngan(app.ma, "cau_hinh") == []
     from e_trich_xuat.demo import nap_ho_so_demo
     nap_ho_so_demo(core, app)
     ds = core.chay_thu_demo(app)
-    assert len(ds) == 5
+    assert len(ds) == 6
     for kq in ds[:2]:
         assert kq["trang_thai"] == "XONG"
         BO_KIEM_SCHEMA.validate(kq["ket_qua"])

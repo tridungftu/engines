@@ -296,7 +296,7 @@ Chi tiết review tại `../../docs/TX-3-REVIEW.md`; bằng chứng/lệnh/giờ
 | `e_trich_xuat/ma-nguon/do_chinh_xac.py` | `bb37f8c8313706f7ed9c65bfc2afffe4f7946b4986f028f93da5230ce442c3e3` |
 | `e_trich_xuat/docs/TX-0-THIET-KE.md` | `95826b1cfa0cd0fa17dcef4245b7f444f642d0ddcdaf301ddec7c34690d921e9` |
 | `e_hoi_ai/cong-cu/thu_local_ai_that.py` | `6bd46ff6fffe39110122f082d14618c05906804936ff84014a427502c8f41e87` |
-| `e_hoi_ai/goi/e_hoi_ai/e_hoi_ai/ai_cuc_bo.py` | `b8c0155ff46b2ec6bfe472483c5015c4a90e8c743499f44bce14857fc007852a` |
+| `e_hoi_ai/goi/e_hoi_ai/e_hoi_ai/ai_cuc_bo.py` | `1e728a6f8e49f61faa1352193cf36fd0e9bf00e99951915e6e38086db0f61740` |
 | `e_hoi_ai/goi/e_hoi_ai/e_hoi_ai/chon_model.py` | `ace9854285187c6dfd6543cd297f306ef45ddd29b9168dabe917749bdd5a3f66` |
 | `e_hoi_ai/goi/e_hoi_ai/e_hoi_ai/cong_ai.py` | `99bef752985200e2a40760a55ecd33422e844b40fb7361fd63bba070bce16ae8` |
 | `e_hoi_ai/goi/e_hoi_ai/e_hoi_ai/hoi_yeu_cau.py` | `3162ba602025607ec8b6ca7de3321a76af78b43fccaf8af837d9dce524cd565c` |
@@ -428,6 +428,8 @@ Hai băm tham chiếu Hỏi AI trong bảng TX-6 đã cũ so với HEAD trước
 đã đối chiếu HEAD/worktree trùng bytes chuẩn hóa LF rồi cập nhật băm hiện
 hành cho `thu_local_ai_that.py` và `ai_cuc_bo.py`. Không sửa các nguồn này
 hoặc nguồn E6; chi tiết kiểm ở `../../docs/VIEC.md`.
+TX-20 vòng 3 cập nhật lại băm SHA-256 sau khi chuẩn hóa LF vì AI-27
+(`e_hoi_ai` 0.15.0) đã thay đổi `ai_cuc_bo.py`.
 
 | Tệp | SHA-256 (nguyên bytes) |
 |---|---|
